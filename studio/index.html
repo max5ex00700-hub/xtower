@@ -581,9 +581,9 @@
       <strong>웹앱은 눌러서 바로 실행</strong>되고, 안드로이드 앱은 <strong>구글 드라이브에서 내려받습니다</strong>.
     </p>
     <div class="stats">
-      <div class="stat"><b class="gold" id="statWeb">6</b><span>웹앱 바로 실행</span></div>
-      <div class="stat"><b class="mint" id="statApk">6</b><span>안드로이드 APK</span></div>
-      <div class="stat"><b id="statTotal">12</b><span>전체 프로젝트</span></div>
+      <div class="stat"><b class="gold" id="statWeb">8</b><span>웹앱 바로 실행</span></div>
+      <div class="stat"><b class="mint" id="statApk">11</b><span>안드로이드 APK</span></div>
+      <div class="stat"><b id="statTotal">19</b><span>전체 프로젝트</span></div>
     </div>
   </header>
 
@@ -601,7 +601,7 @@
       </div>
     </div>
   </div>
-  <div class="count">표시 중 <b id="shownCount">12</b>개 · 카드를 누르면 링크가 열립니다</div>
+  <div class="count">표시 중 <b id="shownCount">19</b>개 · 카드를 누르면 링크가 열립니다</div>
 
   <main id="list">
     <section class="group" data-group="web">
@@ -702,8 +702,22 @@
       url:BASE+"worldcup/",
       tags:["이상형","월드컵","이상형월드컵","토너먼트","worldcup","투표","랭킹","우승"]
     },
+    {
+      cat:"web", mark:"애", name:"애니 캐릭터 조합 엔진", ver:"v1.0",
+      tagline:"애니풍 캐릭터를 파츠 조합으로 만드는 엔진. 30개 슬롯에 시드 재현과 부분 리롤로 뽑고, PNG·프롬프트·JSON으로 내보냅니다.",
+      meta:"30슬롯 · 부분 리롤",
+      url:BASE+"anime-engine/",
+      tags:["애니","캐릭터","파츠","조합","랜덤","엔진","anime","prompt"]
+    },
 
     /* ───────── APK ───────── */
+    {
+      cat:"apk", mark:"네", name:"네온 서바이버", ver:"v1.2.12",
+      tagline:"섹시 사이버펑크 뱀서라이크. 요원 16명·펫 16종·카드 79장으로 10구역을 뚫고, 난이도 4단계에 구역 배율까지 곱해 최대 13,824배. 3분·무한 모드와 오버드라이브 필살기 컷인.",
+      meta:"267.6 MB · 2026-11-30",
+      url:DRIVE+"1Biy3HJQAGK_YuD0xGBJ23aLvMpTeL_0c/view?usp=drivesdk",
+      tags:["게임","뱀서","뱀서라이크","네온","서바이버","사이버펑크","godot","neon","survivor"]
+    },
     {
       cat:"apk", mark:"탑", name:"백팩 타워", ver:"v1.1.6",
       tagline:"여전사 3인으로 F층 × 10 스테이지 무한 등반. 전격·야수·기계 3각 상성, 무한 합성과 보스 축복으로 키우는 Godot 4 오토배틀 RPG.",
@@ -712,10 +726,10 @@
       tags:["게임","rpg","godot","백팩","타워","무한등반","오토배틀"]
     },
     {
-      cat:"apk", mark:"JK", name:"JoKeyboard", ver:"2.10.18",
-      tagline:"직접 만든 안드로이드 키보드. 기계식 3D·부드러운 3D 테마 2종과 타자 읽어주기(TTS) 온오프 옵션을 담았습니다.",
-      meta:"32.7 MB · 2026-11-22",
-      url:DRIVE+"15C0ov2-2WC_V1Jz3PSdvwBYfZVclFaHw/view?usp=drivesdk",
+      cat:"apk", mark:"JK", name:"JoKeyboard (조보드)", ver:"2.10.25",
+      tagline:"직접 만든 안드로이드 키보드. 기계식 3D·부드러운 3D 테마, 타자 읽어주기(TTS), 날짜별 무한 클립보드, 계산기·보안 차단 바로가기, 천지인 숫자까지.",
+      meta:"32.7 MB · 2026-11-29",
+      url:DRIVE+"1C8tutJBR-02JILXtDkwAUIp9Mym3Ps4u/view?usp=drivesdk",
       tags:["키보드","조보드","jokeyboard","한글","tts","테마","입력"]
     },
     {
@@ -745,6 +759,34 @@
       meta:"27.6 MB · 2026-11-17",
       url:DRIVE+"1xNnleg3nHfOMCaaS8O6G6CnMY8Bdav8d/view?usp=drivesdk",
       tags:["근로계약서","계약서","서명","apk","ksc","출력"]
+    },
+    {
+      cat:"apk", mark:"실", name:"조실드 (JoShield)", ver:"v1.0.0",
+      tagline:"루팅 없이 기기 안에서만 도는 광고 차단. 로컬 DNS 필터(312개 도메인)와 HTTPS SNI 분할 우회를 한 앱에 담았습니다.",
+      meta:"137 KB · 2026-11-30",
+      url:DRIVE+"1pywwf0s947fqiBsmX0X43wRw9bivdzs9/view?usp=drivesdk",
+      tags:["광고차단","dns","sni","우회","vpn","조실드","joshield"]
+    },
+    {
+      cat:"apk", mark:"뷰", name:"조뷰어 (JoViewer)", ver:"v1.0.0",
+      tagline:"인터넷 권한이 하나도 없는 완전 오프라인 문서 뷰어. PDF·XLSX·DOCX·HWPX·HWP·CSV까지 한 앱에서 열립니다.",
+      meta:"2.5 MB · 2026-11-30",
+      url:DRIVE+"1X0ijXyQRHBzTyf8aESRMBq_ojkgd68yq/view?usp=drivesdk",
+      tags:["문서","뷰어","pdf","엑셀","한글","hwp","docx","조뷰어","joviewer"]
+    },
+    {
+      cat:"apk", mark:"집", name:"조집 (JoZip)", ver:"v1.0.1",
+      tagline:"광고 없는 압축 관리자. ZIP·7Z·비밀번호(AES-256)에 분할 압축(10/50/100MB·직접 입력) 만들기와 풀기까지 됩니다.",
+      meta:"3.1 MB · 2026-11-30",
+      url:DRIVE+"1bpoYs6c87ZIM75TZpAB7K6jN9cZrpqhM/view?usp=drivesdk",
+      tags:["압축","zip","7z","분할압축","조집","jozip"]
+    },
+    {
+      cat:"apk", mark:"초", name:"SecAlarm", ver:"v1.0.0",
+      tagline:"초 단위 시각과 울리는 초(1~300초)를 지정하고, 입력한 멘트를 TTS로 읽어 주는 알람. 벨소리만·멘트만·둘 다 고를 수 있습니다.",
+      meta:"54 KB · 2026-11-26",
+      url:DRIVE+"1tbYBtNVDEg31bnncEJQk4oiBiG7l8pyC/view?usp=drivesdk",
+      tags:["알람","초","tts","타이머","secalarm"]
     }
   ];
 
