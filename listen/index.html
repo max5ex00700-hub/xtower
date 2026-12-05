@@ -1420,6 +1420,8 @@
     ta.setAttribute('aria-selected', mode === 'audio' ? 'true' : 'false');
     ty.setAttribute('aria-selected', mode === 'yt' ? 'true' : 'false');
     subEl.textContent = mode === 'yt' ? '링크 하나로 같은 영상, 같은 순간' : '링크 하나로 같은 노래, 같은 순간';
+    var pw = document.querySelector('#presence .pw');
+    if (pw) pw.textContent = mode === 'yt' ? ' 함께 보는 중' : ' 함께 듣는 중';
     tipEl.textContent = mode === 'yt'
       ? '통화·보이스톡 켜 둔 채 이 링크로 같이 보면 목소리도 나누면서 함께 봐요'
       : '통화·보이스톡 켜 둔 채 이 링크로 같이 들으면 목소리도 나누면서 함께 들어요';
