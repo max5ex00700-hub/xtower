@@ -1385,7 +1385,7 @@
     pending: null, suppress: 0, lastBeat: 0, driftHits: 0, tapT: 0, tries: 0,
     /* 직접 <iframe> 폴백 상태: iframe_api가 차단·지연돼도 영상은 보이게 */
     fb: false, fbEl: null, fbHost: 0, fbTime: 0, fbAt: 0, fbDur: 0, fbPlaying: false,
-    fbReady: false, fbStamp: 0, titleFetch: '', apiFail: false, _resolve: null
+    fbReady: false, fbStamp: 0, fbAlive: 0, titleFetch: '', apiFail: false, _resolve: null
   };
 
   function ytNowPos() { return yt.playing ? yt.pos + (Date.now() - yt.at) / 1000 : yt.pos; }
@@ -1556,18 +1556,20 @@
     yt.fbEl = f;
     yt.fbHost = idx;
     yt.fbReady = false;
+    yt.fbAlive = 0;
     yt.fbTime = start;
     yt.fbAt = Date.now();
     if (isNew) yt.fbDur = 0;
     yt.fbPlaying = !!playing;
     readYtTitleFallback();
-    /* 8초 안에 유튜브에서 아무 응답이 없으면(차단 의심) 다른 호스트로 한 번 더 시도 */
+    /* 7초 안에 유튜브에서 아무 응답이 없으면(차단 의심) 다른 호스트로 한 번 더 시도 */
     var stamp = ++yt.fbStamp;
     setTimeout(function () {
       if (!yt.fb || yt.fbStamp !== stamp || yt.fbReady) return;
+      if (yt.fbAlive && Date.now() - yt.fbAlive < 5000) return;
       if (idx + 1 < YT_FB_HOSTS.length) mountYtFallback(vid, ytpTime(), yt.playing, idx + 1);
       else showYtError('유튜브를 불러오지 못했어요', 'VPN·광고 차단 앱을 잠깐 끄거나 유튜브에서 직접 열어 주세요');
-    }, 8000);
+    }, 7000);
   }
 
   /* 폴백 iframe은 postMessage로 조작하고, 유튜브가 보내는 상태도 받아 쓴다 */
@@ -1610,6 +1612,7 @@
     var d = e.data;
     if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
     if (!d || !d.event) return;
+    yt.fbAlive = Date.now();
     if (d.event === 'onReady') { yt.fbReady = true; fbApply(); return; }
     if (d.event === 'onStateChange') { if (yt.fbReady) fbState(d.info); return; }
     if (d.event === 'onError') { onYtError({ data: Number(d.info) }); return; }
