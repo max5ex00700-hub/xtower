@@ -1552,8 +1552,8 @@
   function renderYtMeta() {
     if (mode !== 'yt') return;
     if (yt.err) {
-      titleEl.textContent = '이 영상을 같이 볼 수 없어요';
-      hintEl.textContent = '다른 영상 주소로 다시 시도해 주세요';
+      titleEl.textContent = yt.title || '이 영상을 같이 볼 수 없어요';
+      hintEl.textContent = yt.err;
       return;
     }
     if (!yt.vid) {
@@ -1624,6 +1624,7 @@
     yt.vid = vid;
     yt.err = '';
     playBtn.disabled = false;
+    try { art.setAttribute('data-vid', vid); } catch (e) {}
     yt.title = title || (same ? yt.title : '');
     state.url = 'yt:' + vid;
     state.title = yt.title;
