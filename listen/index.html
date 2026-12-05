@@ -1883,6 +1883,7 @@
     if (mode !== 'yt' || !yt.vid) return;
     renderYtMeta();
     if (!yt.ready || yt.err) return;
+    if (!yt.title) readYtTitle();
     var st = ytCode();
     if (yt.playing && st === 1) {
       if (leaderId === clientId) {
