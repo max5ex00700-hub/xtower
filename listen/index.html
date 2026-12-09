@@ -837,6 +837,7 @@
 
     if (duo && prevCount && n > prevCount) toast('✨ 함께 듣는 사람이 연결됐어요');
     prevCount = n;
+    roomPeople = n;
 
     computeLeader();
   }
@@ -1352,6 +1353,8 @@
 
         unlocked = true;
         trackFromPeer = false;
+        myUploads[path] = true;
+        dropMyStaleTracks(path);
         loadTrack(publicUrl, title);
         pendingSeek = 0;
         setWant(true, 0);
@@ -1374,6 +1377,87 @@
     barfill.style.width = '0%';
     toast(msg);
     setTimeout(function () { uploadBox.classList.remove('on'); }, 3200);
+  }
+
+  /* ============ 방 오디오 파일 자동 삭제 ============ */
+  /* 방을 나가거나 새 곡을 올릴 때, 이 방(room/) 안에 있는 listen-audio 파일을 지운다.
+     · 새 곡 업로드: 직전에 재생하던 곡 + 내가 앞서 올린 곡
+     · 방을 떠남(pagehide/beforeunload): 방에 나 혼자일 때만 방 전체 파일
+     삭제는 anon 키로 요청하며, 실패해도 재생은 막지 않는다. */
+  var myUploads = {};    // 내가 이 방에 올린 경로
+  var roomPeople = 1;    // Presence 인원
+  var leaving = false;
+
+  function storagePathOf(u) {
+    var marker = '/storage/v1/object/public/' + BUCKET + '/';
+    var i = (u || '').indexOf(marker);
+    if (i < 0) return '';
+    return decodeURIComponent(u.slice(i + marker.length).split('?')[0]);
+  }
+
+  function roomPathOnly(paths) {
+    var out = [], i, p;
+    for (i = 0; i < paths.length; i++) {
+      p = paths[i];
+      if (p && p.indexOf(room + '/') === 0 && out.indexOf(p) < 0) out.push(p);
+    }
+    return out;
+  }
+
+  function deleteRoomPaths(paths, keepalive) {
+    var list = roomPathOnly(paths || []);
+    if (!list.length) return;
+    try {
+      fetch(SUPABASE_URL + '/storage/v1/object/' + BUCKET, {
+        method: 'DELETE',
+        headers: {
+          'apikey': SUPABASE_ANON,
+          'Authorization': 'Bearer ' + SUPABASE_ANON,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ prefixes: list }),
+        keepalive: !!keepalive
+      })['catch'](function () {});
+    } catch (e) {}
+  }
+
+  function listRoomPaths() {
+    return fetch(SUPABASE_URL + '/storage/v1/object/list/' + BUCKET, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_ANON,
+        'Authorization': 'Bearer ' + SUPABASE_ANON,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ prefix: room, limit: 100 }),
+      keepalive: true
+    }).then(function (r) {
+      return r && r.ok ? r.json() : [];
+    }).then(function (items) {
+      var out = [];
+      (items || []).forEach(function (it) {
+        if (it && it.name && it.name.indexOf('.') > 0) out.push(room + '/' + it.name);
+      });
+      return out;
+    })['catch'](function () { return []; });
+  }
+
+  function dropMyStaleTracks(keepPath) {
+    var stale = [], prev = storagePathOf(state.url);
+    if (prev && prev !== keepPath) stale.push(prev);
+    Object.keys(myUploads).forEach(function (p) { if (p !== keepPath) stale.push(p); });
+    deleteRoomPaths(stale, false);
+  }
+
+  function leaveRoom() {
+    if (leaving) return;
+    leaving = true;
+    try { channel.untrack(); } catch (e) {}
+    if (roomPeople > 1) return;   // 다른 사람이 아직 듣고 있으면 지우지 않는다
+    var mine = [storagePathOf(state.url)];
+    Object.keys(myUploads).forEach(function (p) { mine.push(p); });
+    deleteRoomPaths(mine, true);
+    listRoomPaths().then(function (all) { deleteRoomPaths(all, true); });
   }
 
   /* ============ 유튜브 같이 보기 ============ */
@@ -2281,7 +2365,9 @@
     requestState();
     if (mode === 'yt' && yt.vid) applyYtIntent();
   });
-  window.addEventListener('pagehide', function () { try { channel.untrack(); } catch (e) {} });
+  window.addEventListener('pagehide', function (e) { if (e && e.persisted) return; leaveRoom(); });
+  window.addEventListener('beforeunload', leaveRoom);
+  window.addEventListener('pageshow', function () { leaving = false; });
 
   setMode('audio');
   paintProgress();
