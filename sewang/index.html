@@ -381,13 +381,6 @@ main{max-width:1000px;margin:0 auto;padding:18px 14px 26px}
 .rc-stamp:active{transform:scale(.98)}
 .receipt-pad.signed{border-color:rgba(62,207,142,.4)}
 
-/* 선택 · 대표이사 서명 */
-.opt-toggle{
-  width:100%;margin-top:11px;height:44px;border-radius:12px;
-  border:1px dashed rgba(96,160,255,.3);background:rgba(96,160,255,.05);
-  color:var(--gold-2);font-size:12px;font-weight:800;
-}
-.opt-pad{margin-top:10px}
 .pad{
   border:1px solid rgba(96,160,255,.16);border-radius:15px;overflow:hidden;
   background:rgba(9,17,30,.55);transition:border-color .2s,box-shadow .2s;
@@ -487,9 +480,6 @@ table.ct tr.party td.name{text-align:center;font-weight:700}
 .sig-slot img{display:block;object-fit:contain}
 .sig-slot.sm{width:19mm;height:6mm}
 .sig-slot.sm img{width:19mm;height:6mm;margin-bottom:-1mm}
-.sig-slot.ceo{width:17mm;height:7.4mm;margin:0 .6mm .3mm}
-.sig-slot.ceo img{width:17mm;height:7.4mm}
-.sig-slot.ceo:not(.has-ink){display:none}
 .sig-hint{color:#000;font-weight:700}
 .sh-date{
   border-top:0.6pt solid #000;text-align:center;font-weight:700;font-size:9.4pt;letter-spacing:.04em;
@@ -689,38 +679,7 @@ table.ct tr.party td.name{text-align:center;font-weight:700}
 }
 .warnbar.on{display:flex}
 
-/* ============ 출력 양식 선택 ============ */
-.theme-pick{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:13px}
-@media(min-width:660px){.theme-pick{grid-template-columns:1fr 1fr}}
-.tp{
-  display:flex;gap:12px;align-items:center;padding:12px 13px;text-align:left;
-  border:1px solid rgba(255,255,255,.1);border-radius:15px;
-  background:linear-gradient(180deg,rgba(23,37,60,.82),rgba(14,24,41,.82));
-  transition:border-color .18s,background .18s,box-shadow .18s,transform .12s;
-}
-.tp:active{transform:scale(.99)}
-.tp[aria-checked="true"]{
-  border-color:rgba(96,160,255,.55);
-  background:linear-gradient(180deg,rgba(96,160,255,.15),rgba(96,160,255,.04));
-  box-shadow:0 10px 26px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.07);
-}
-.tp .sw{position:relative;width:36px;height:46px;border-radius:5px;flex:0 0 auto;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.35)}
-.tp .sw::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 4px,rgba(20,32,47,.35) 4px 4.8px);opacity:.5}
-.tp .sw.o{background:#fff;border:1px solid #c9d2de}
-.tp .sw.o::before{content:'';position:absolute;left:4px;right:4px;top:4px;height:7px;background:#111;opacity:.85}
-.tp .sw.p{background:linear-gradient(#0e1b2f 0 42%,#ffffff 42% 100%)}
-.tp .sw.p::before{content:'';position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(115deg,#0b1728,#16294a);border-bottom:1.5px solid #5ea3ff}
-.tp .tt{min-width:0;flex:1}
-.tp .tt b{display:block;font-size:12.5px;font-weight:800;color:var(--text);letter-spacing:.01em}
-.tp .tt i{display:block;font-style:normal;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:3px;line-height:1.4}
-.tp[aria-checked="true"] .tt b{color:var(--gold-2)}
-.tp .tick{
-  width:18px;height:18px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-  border:1px solid rgba(255,255,255,.18);color:transparent;font-size:10px;font-weight:900;
-}
-.tp[aria-checked="true"] .tick{background:linear-gradient(160deg,#b8d6ff,#5ea3ff);border-color:transparent;color:#07152e}
-
-/* ============ 프리미엄 A4 양식 ============ */
+/* ============ 근로계약서 A4 양식 ============ */
 .sheet.premium{background:#fff;font-size:7.4pt;color:#14202f}
 .pm{display:flex;flex-direction:column;min-height:277mm;background:#fff}
 .pm-band{
@@ -979,7 +938,7 @@ body.worker-mode .mine-strip{display:flex}
   html,body{background:#fff!important;padding:0!important;margin:0!important;min-height:0}
   body::before{display:none!important}
   body{color:#000;font-size:0}
-  .splash,.topbar,.nav-bottom,.dock,#dockWorker,#toast,.warnbar,.pv-bar,.sig-card,.note-strip,.theme-pick,
+  .splash,.topbar,.nav-bottom,.dock,#dockWorker,#toast,.warnbar,.pv-bar,.sig-card,.note-strip,
   #modalWrap,.worker-banner,.cta-card,.app-footer,.panel:not(#panel-preview){display:none!important}
   main{max-width:none;margin:0;padding:0}
   #panel-preview{display:block!important;animation:none!important}
@@ -1248,25 +1207,6 @@ body.worker-mode .mine-strip{display:flex}
       <span><b>PDF 저장 / 인쇄</b> → 인쇄 대화상자에서 대상 <b>“PDF로 저장”</b>을 고르면 A4 한 장으로 저장됩니다.</span>
     </div>
 
-    <div class="theme-pick" role="radiogroup" aria-label="출력 양식">
-      <button class="tp" role="radio" aria-checked="true" data-theme="official">
-        <span class="sw o"></span>
-        <span class="tt">
-          <b>공식 세왕ENG 원본 양식</b>
-          <i>흰 종이 · 검정 표 · 원본 그대로</i>
-        </span>
-        <span class="tick">✓</span>
-      </button>
-      <button class="tp" role="radio" aria-checked="false" data-theme="premium">
-        <span class="sw p"></span>
-        <span class="tt">
-          <b>고급 디자인 양식</b>
-          <i>네이비 · 블루 프리미엄 서식</i>
-        </span>
-        <span class="tick">✓</span>
-      </button>
-    </div>
-
     <div class="sig-card" id="sigCard">
       <div class="sig-card-head">
         <h2>작성 · 이름과 서명</h2>
@@ -1311,12 +1251,6 @@ body.worker-mode .mine-strip{display:flex}
         </div>
       </div>
 
-      <button class="opt-toggle" id="ceoToggle">＋ (갑) 대표이사 서명 직접 쓰기 (선택)</button>
-      <div class="pad opt-pad" data-pad="ceo" id="ceoPadWrap" hidden>
-        <div class="pad-head"><span class="n">+</span><span class="t">(갑) 대표이사 서명</span><span class="ok">✓</span><button class="pad-clear" data-clear="ceo">지우기</button></div>
-        <div class="pad-paper"><span class="tick-b"></span><canvas id="padCeo"></canvas><span class="pad-baseline"></span></div>
-        <div class="pad-hint">직인과 함께 <b>대표이사 (인/서명)</b> 자리에 찍힙니다.</div>
-      </div>
     </div>
 
     <div class="sheet-wrap" id="sheetWrap">
@@ -1792,8 +1726,9 @@ function pmReceiptBlock(){
   </div>`;
 }
 
-let theme = Store.get('sewang.theme.v1','official');
-if(theme !== 'premium') theme = 'official';
+/* 양식은 하나입니다 — 항상 같은 A4 근로계약서로 출력합니다. */
+const theme = 'premium';
+try{ Store.set('sewang.theme.v1','premium'); }catch(e){}
 
 function buildModel(){
   const c = draft, co = company, C = clauseSet();
@@ -1843,184 +1778,13 @@ function buildModel(){
 function renderSheet(){
   const m = buildModel();
   const el = $('#sheet');
-  el.className = 'sheet ' + theme;
-  el.innerHTML = (theme === 'premium') ? sheetPremium(m) : sheetOfficial(m);
+  el.className = 'sheet premium';
+  el.innerHTML = sheetPremium(m);
   fitSheet();
   paintSignatures();
 }
 
-/* ---------- ① 공식 세왕ENG 원본 양식 ---------- */
-function sheetOfficial(m){
-  const {co, C, wageN, periodStart, periodEnd, monthsCell, placeCell, type, mark,
-         duty, payLine, name, rrn, addr, phone, email, bank, acct, holder, contractDate} = m;
-  const blank = (w='') => `<span class="fill blank${w}">&nbsp;</span>`;
-
-  return `
-  <div class="sheet-inner"><div class="sheet-frame">
-
-    <div class="sh-head">
-      <h1 class="sh-title">현 장 직 근 로 계 약 서</h1>
-      ${logoSVG()}
-    </div>
-
-    <div class="sh-preamble">아래와 같이 당사자간의 자유의사로 근로계약을 체결하고 이를 성실히 준수하여 이행하기로 서약한다.</div>
-
-    <table class="ct">
-      <colgroup><col style="width:8.5%"><col style="width:15%"><col style="width:30%"><col style="width:17%"><col style="width:29.5%"></colgroup>
-      <tr class="party">
-        <td class="lbl" rowspan="3">사용자<br>(갑)</td>
-        <td class="lbl">업체명</td>
-        <td class="name">${esc(co.name)}</td>
-        <td class="lbl">사업의 종류</td>
-        <td class="val" style="text-align:center">${esc(co.bizType)}</td>
-      </tr>
-      <tr class="party">
-        <td class="lbl">소재지</td>
-        <td class="val" colspan="3">${esc(co.addr)}${contactText(co) ? ` <span style="font-size:6.9pt;font-weight:600;color:#2b3a55">&nbsp;TEL ${esc(contactText(co))}</span>` : ''}</td>
-      </tr>
-      <tr class="party">
-        <td class="lbl">대표자</td>
-        <td class="name">${esc(co.ceo)}</td>
-        <td class="lbl">사업자 등록 번호</td>
-        <td class="val" style="text-align:center">${esc(co.bizNo)}</td>
-      </tr>
-      <tr class="party">
-        <td class="lbl" rowspan="3">근로자<br>(을)</td>
-        <td class="lbl">성명</td>
-        <td class="name">${name ? esc(name) : '&nbsp;'}</td>
-        <td class="lbl">주민등록번호</td>
-        <td class="val" style="text-align:center;font-weight:600">${rrn ? esc(rrn) : '&nbsp;'}</td>
-      </tr>
-      <tr class="party">
-        <td class="lbl">소재지</td>
-        <td class="val" colspan="3" style="font-weight:600">${addr ? esc(addr) : '&nbsp;'}</td>
-      </tr>
-      <tr class="party">
-        <td class="lbl">휴대폰번호</td>
-        <td class="val" style="text-align:center;font-weight:600">${phone ? esc(phone) : '&nbsp;'}</td>
-        <td class="lbl">이메일주소</td>
-        <td class="val" style="text-align:center;font-weight:600">${email ? esc(email) : '&nbsp;'}</td>
-      </tr>
-    </table>
-
-    <table class="tbl-2" style="margin-top:-0.6pt">
-      <colgroup><col style="width:19.5%"><col style="width:80.5%"></colgroup>
-
-      <tr>
-        <td class="lbl">1. 근로계약기간</td>
-        <td class="body tight">
-          <div style="line-height:1.65">${periodStart} 부터&nbsp;&nbsp;<span style="font-weight:700">${periodEnd}</span> 까지&nbsp;&nbsp;(&nbsp;${monthsCell}&nbsp;)개월&nbsp;&nbsp;<span style="font-size:7.2pt;font-weight:500">-기간 제한 없을 시 계약일만 기재</span></div>
-        </td>
-      </tr>
-
-      <tr><td class="lbl">2. 근무장소</td><td class="body tight clause-line">${placeCell}</td></tr>
-
-      <tr><td class="lbl">3. 담당직무</td><td class="body tight" style="font-weight:700">${duty ? esc(duty) : '&nbsp;'}</td></tr>
-
-      <tr>
-        <td class="lbl">4. 근무형태 및 근무시간</td>
-        <td class="body tight">
-          <div class="clause-line">1) 근무형태:&nbsp;&nbsp;&nbsp;${mark('전일제')} 전일제,&nbsp;&nbsp;&nbsp;${mark('2교대')} 2교대,&nbsp;&nbsp;&nbsp;${mark('기타')} 기타</div>
-          <div class="clause-line">2) 근무시간: 1일 기본 8시간(08:00~17:00)과 평일 연장근로 1시간을 1일 기본 근로시간으로 하고 "갑"과 "을" 쌍방 합의하에 체결한다.</div>
-        </td>
-      </tr>
-
-      <tr>
-        <td class="lbl">5. 식사 및 휴게시간</td>
-        <td class="body tight">
-          <div class="clause-line">1) 식사시간: △중식 12:00~13:00 △석식 18:00~19:00 △야식 24:00~01:00</div>
-          <div class="clause-line">2) 휴게시간: △주간: 10:00~10:10, 15:00~15:10 △야간: 22:00~22:10, 03:00~03:10 (2교대 시 03:30~04:30)</div>
-        </td>
-      </tr>
-
-      <tr><td class="lbl">6. 휴일 및 휴가</td><td class="body tight clause-line">1) 휴일 및 휴가는 당사 취업규칙에 정한 바에 따른다.</td></tr>
-
-      <tr>
-        <td class="lbl">7. 임금</td>
-        <td class="body">
-          <div class="pay-line">
-            <span class="left">급여형태: 일당 ( <b>${wageN ? won(wageN) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</b> 원)</span>
-            <span class="right">동의확인: ${sigImg('agree','sm')}(인/서명)</span>
-          </div>
-          <div class="small-note" style="margin-top:.5mm">${C.note7}</div>
-        </td>
-      </tr>
-
-      <tr>
-        <td class="lbl">8. 임금 산정기간 및 지급일</td>
-        <td class="body tight">
-          <div class="clause-line">${payLine}</div>
-          <div class="small-note">${C.pay2}</div>
-        </td>
-      </tr>
-
-      <tr>
-        <td class="lbl">9. 임금지급 방법</td>
-        <td class="body tight">
-          <div class="clause-line">"을"의 명의로 된 예금통장에 입금</div>
-          <div class="clause-line" style="display:flex;gap:2mm;flex-wrap:nowrap">
-            <span>은행:&nbsp;${bank ? `<b>${esc(bank)}</b>` : blank('')}</span>
-            <span style="margin-left:2mm">계좌번호:&nbsp;${acct ? `<b>${esc(acct)}</b>` : blank('wide')}</span>
-            <span style="margin-left:auto">예금주:&nbsp;${holder ? `<b>${esc(holder)}</b>` : blank('')}</span>
-          </div>
-        </td>
-      </tr>
-
-      <tr>
-        <td class="lbl">10. 안전관리</td>
-        <td class="body tight clause-line">"을"은 현장 안전수칙과 안전관리자 및 안전 담당자의 지시 사항을 필히 준수해야 하며, 제반 안전수칙을 이행하지 않음으로써 발생하는 재해는 "을"의 귀책 사유로 본다.</td>
-      </tr>
-
-      <tr><td class="lbl">11. 해고사유</td><td class="body tight clause-line">${C.fireLead}</td></tr>
-      <tr>
-        <td colspan="2" style="padding:.9mm 1.9mm 1.1mm">
-          <ol class="ol">${C.fire.map((t,i)=>`<li><span class="n">${'①②③④⑤⑥⑦'[i]}</span><span>${esc(t)}</span></li>`).join('')}</ol>
-        </td>
-      </tr>
-
-      <tr><td class="lbl">12. 손해배상</td><td class="body tight clause-line">${C.damage}</td></tr>
-
-      <tr>
-        <td class="lbl">13. 기타</td>
-        <td class="body tight">
-          <ol class="ol tight">${C.etc.map((t,i)=>`<li><span class="n">${'①②③④⑤⑥'[i]}</span><span>${esc(t)}</span></li>`).join('')}</ol>
-        </td>
-      </tr>
-    </table>
-
-    <div class="sh-date">${contractDate}</div>
-
-    <div class="sh-sign">
-      <div class="sign-main">
-        <div class="sign-line first">
-          <span class="cap">(갑) ${esc(co.name)}</span>
-          <span class="sign-led" style="min-width:6mm"></span>
-          <span class="cap">대표이사 : ${ceoSpaced(co.ceo)}</span>
-          ${sigImg('ceo','ceo')}
-          <span class="sig-hint">(인/서명)</span>
-        </div>
-        <div class="sign-line">
-          <span class="cap">(을) 근&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;로&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;자 :</span>
-          <span class="sign-name${name?'':' blank'}" data-sig="name">
-            <span class="nm-type"${sigs.name?' style="display:none"':''}>${name ? esc(name) : '&nbsp;&nbsp;&nbsp;&nbsp;'}</span>
-            <img alt="" class="nm-ink" src="${sigs.name || BLANK_IMG}"${sigs.name?'':' style="opacity:0"'}>
-          </span>
-          ${sigImg('worker','md')}
-          <span class="sig-hint">(인/서명)</span>
-        </div>
-      </div>
-      <div class="sign-stamp">
-        <div class="seal-box">${sealImg()}</div>
-        <div class="receipt-wrap">${receiptBlock()}</div>
-      </div>
-    </div>
-
-    <div class="sh-foot">상기 사항을 인지하였으며, 1부를 교부 받았으므로 "사본 수령함"을 위에 기입함.</div>
-
-  </div></div>`;
-}
-
-/* ---------- ② 고급 디자인 양식 ---------- */
+/* ---------- 근로계약서 양식 · A4 한 장 ---------- */
 function sheetPremium(m){
   const {co, C, wageN, periodStart, periodEnd, monthsCell, placeCell, type, mark,
          duty, payLine, name, rrn, addr, phone, email, bank, acct, holder, contractDateKo} = m;
@@ -2116,8 +1880,7 @@ function sheetPremium(m){
               <span class="cap">(갑) ${esc(co.name)}</span>
               <span class="pm-underline" style="max-width:16mm"></span>
               <span class="cap">대표이사 ${ceoSpaced(co.ceo)}</span>
-              ${sigImg('ceo','ceo')}
-              <span>(인/서명)</span>
+              <span>(인)</span>
             </div>
             <div class="pm-sign-row">
               <span class="cap">(을) 근로자</span>
@@ -2595,7 +2358,7 @@ function recordFromServer(row){
     savedAt: row.created_at || '',
     signedAt: row.signed_at || null,
     companySnapshot: E.company || null,
-    theme: (W && W.theme) || E.theme || 'official',
+    theme: 'premium',
     receipt: { mode: rc.mode === 'ink' ? 'ink' : 'text', text: String(rc.text == null ? '' : rc.text) },
     data: data,
     sigs: (W && W.sigs) || {},
@@ -2721,9 +2484,6 @@ function applyRecord(rec){
   currentId = rec.id;
   draft = Object.assign(blankDraft(), rec.data || {});
   company = Object.assign({}, DEFAULT_COMPANY, rec.companySnapshot || {});
-  theme = rec.theme === 'premium' ? 'premium' : 'official';
-  Store.set('sewang.theme.v1', theme);
-  $$('.tp').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.theme === theme)));
   clearPads();
   receiptMode = rec.receipt.mode === 'ink' ? 'ink' : 'text';
   receiptText = rec.receipt.text || '';
@@ -2833,10 +2593,10 @@ async function makeLink(){
     const id = randToken(16);
     const employerData = {
       company: clone(company),
-      theme: theme,
+      theme: 'premium',
       data: clone(draft),
       receipt: { mode: receiptMode, text: receiptText },
-      sigs: { ceo: sigs.ceo || null },
+      sigs: { ceo: null },   /* 사업주는 자필 서명 없이 법인인감 직인만 찍힙니다 */
       createdAt: new Date().toISOString()
     };
     const res = await sbRpc('create_contract', {
@@ -2974,7 +2734,6 @@ function openWorkerContract(row){
   workerSigned = row.status === 'signed';
   workerEmployer = E;
   company = Object.assign({}, DEFAULT_COMPANY, E.company || {});
-  theme = ((W && W.theme) || E.theme) === 'premium' ? 'premium' : 'official';
   draft = Object.assign(blankDraft(), E.data || {}, (W && W.data) || {});
   if(!draft.date) draft.date = todayISO();
   clearPads();
@@ -3095,7 +2854,7 @@ async function submitWorker(){
       data: clone(draft),
       sigs: sigsOut,
       receipt: { mode: receiptMode, text: receiptText },
-      theme: theme,
+      theme: 'premium',
       signedAt: new Date().toISOString()
     };
     const res = await sbRpc('submit_worker_signature', {
@@ -3164,20 +2923,6 @@ function init(){
   $('#yearChip').textContent = new Date().getFullYear();
 
   $$('.tab').forEach(t=>t.addEventListener('click', ()=>goTab(t.dataset.tab)));
-
-  /* 출력 양식 */
-  $$('.tp').forEach(btn=>{
-    btn.setAttribute('aria-checked', String(btn.dataset.theme === theme));
-    btn.addEventListener('click', ()=>{
-      const next = btn.dataset.theme;
-      if(next === theme || uiMode === 'worker') return;
-      theme = next;
-      Store.set('sewang.theme.v1', theme);
-      $$('.tp').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.theme === theme)));
-      renderSheet(); fitSheet();
-      toast(theme === 'premium' ? '고급 디자인 양식으로 전환했습니다' : '공식 세왕ENG 원본 양식으로 전환했습니다');
-    });
-  });
 
   $('#btnBack').addEventListener('click', ()=>goTab('form'));
   $('#btnPreview').addEventListener('click', ()=>{
@@ -3322,7 +3067,6 @@ function init(){
   setupPad($('#padWorker'), 'worker');
   setupPad($('#padName'), 'name');
   setupPad($('#padReceipt'), 'receipt');
-  setupPad($('#padCeo'), 'ceo');
 
   /* 이름 · 사본 수령함 */
   $('#pvName').addEventListener('input', (e)=>{
@@ -3347,13 +3091,6 @@ function init(){
     if(uiMode === 'worker' && workerSigned) return;
     receiptText = '사본 수령함';
     syncReceiptUI(); renderSheet(); paintSignatures();
-  });
-  $('#ceoToggle').addEventListener('click', ()=>{
-    const w = $('#ceoPadWrap');
-    const show = w.hidden;
-    w.hidden = !show;
-    $('#ceoToggle').textContent = show ? '－ (갑) 대표이사 서명 접기' : '＋ (갑) 대표이사 서명 직접 쓰기 (선택)';
-    if(show) setTimeout(()=>{ w.scrollIntoView({behavior:'smooth', block:'center'}); }, 80);
   });
   syncReceiptUI();
 
