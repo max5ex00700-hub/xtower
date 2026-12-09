@@ -932,13 +932,45 @@ body.worker-mode .mine-strip{display:flex}
 .sb-line .dotb{width:6px;height:6px;border-radius:50%;background:var(--eme);box-shadow:0 0 8px rgba(62,207,142,.7)}
 .sb-line.bad .dotb{background:var(--red);box-shadow:0 0 8px rgba(224,87,106,.7)}
 
+/* ============ 최근 입력 자동완성 ============ */
+.recent-pop{
+  position:fixed;left:0;top:0;z-index:105;
+  padding:6px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(23,36,60,.985),rgba(12,22,38,.985));
+  border:1px solid rgba(96,160,255,.45);
+  box-shadow:0 18px 42px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);
+  max-height:min(52vh,300px);overflow-y:auto;-webkit-overflow-scrolling:touch;
+  opacity:0;transition:opacity .12s ease;
+}
+.recent-pop.on{opacity:1}
+.recent-pop .rp-head{
+  padding:5px 9px 4px;font-size:11px;font-weight:800;letter-spacing:.08em;
+  color:rgba(159,176,201,.9);
+}
+.recent-pop .rp-sep{height:1px;margin:5px 8px;background:rgba(255,255,255,.09)}
+.recent-pop .rp-item{display:flex;align-items:stretch;border-radius:11px}
+.recent-pop .rp-item:hover{background:rgba(96,160,255,.1)}
+.recent-pop .rp-pick{
+  flex:1 1 auto;min-width:0;text-align:left;
+  padding:12px 11px;border-radius:11px;
+  font-size:15px;font-weight:700;color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.recent-pop .rp-pick:active{background:rgba(96,160,255,.2)}
+.recent-pop .rp-del{
+  flex:0 0 44px;width:44px;border-radius:11px;
+  font-size:17px;font-weight:700;line-height:1;
+  color:rgba(159,176,201,.72);
+}
+.recent-pop .rp-del:active{background:rgba(224,87,106,.2);color:#ffb1bc}
+
 /* ============ 인쇄 ============ */
 @page{ size:A4 portrait; margin:8mm; }
 @media print{
   html,body{background:#fff!important;padding:0!important;margin:0!important;min-height:0}
   body::before{display:none!important}
   body{color:#000;font-size:0}
-  .splash,.topbar,.nav-bottom,.dock,#dockWorker,#toast,.warnbar,.pv-bar,.sig-card,.note-strip,
+  #recentPop,.splash,.topbar,.nav-bottom,.dock,#dockWorker,#toast,.warnbar,.pv-bar,.sig-card,.note-strip,
   #modalWrap,.worker-banner,.cta-card,.app-footer,.panel:not(#panel-preview){display:none!important}
   main{max-width:none;margin:0;padding:0}
   #panel-preview{display:block!important;animation:none!important}
@@ -1466,7 +1498,7 @@ body.worker-mode .mine-strip{display:flex}
 
 <script>
 'use strict';
-/* build 2026-12-09 · 연락처 FAX 표기 수정 */
+/* build 2026-12-09 · 연락처 FAX 표기 수정 · 최근 입력 자동완성(근무장소·담당직무·일당·급여 지급일·은행) 추가 */
 /* =====================================================================
    (주)세왕이엔지 전자 근로계약서 — 단일 파일 오프라인 앱
    ===================================================================== */
@@ -2160,6 +2192,201 @@ function bindForm(){
   });
 }
 
+/* ---------- 최근 입력 자동완성 (사업주) ----------
+   사업주가 계약서를 되풀이해 쓸 때 손으로 다시 치는 항목만 모아 둔다.
+   근로자 개인정보(성명·주민번호·소재지·연락처·이메일·계좌)는 저장하지 않는다.
+   근로자 서명 링크(?id=…) 화면에서는 목록이 뜨지도, 저장되지도 않는다. */
+const KEY_RECENT    = 'sewang.recent.v1';
+const RECENT_LIMIT  = 6;
+const RECENT_FIELDS = ['workplace','duty','wage','payDay','bank'];   // 근무장소·담당직무·일당·급여 지급일·은행
+let recentStore = Store.get(KEY_RECENT, {});
+if(!recentStore || typeof recentStore !== 'object' || Array.isArray(recentStore)) recentStore = {};
+
+const recentFor = (k) => (Array.isArray(recentStore[k])
+  ? recentStore[k].filter(v => typeof v === 'string' && v.trim()).slice(0, RECENT_LIMIT)
+  : []);
+const recentEl = (k) => $(`[data-k="${k}"]`);
+
+/* 현재 입력값을 필드별 최대 6개까지 최신순으로 기록 */
+function saveRecent(){
+  if(uiMode === 'worker') return false;
+  let dirty = false;
+  RECENT_FIELDS.forEach(k=>{
+    const el = recentEl(k);
+    if(!el) return;
+    const v = String(el.value == null ? '' : el.value).trim();
+    if(!v) return;
+    const cur = recentFor(k);
+    const next = [v].concat(cur.filter(x => x !== v)).slice(0, RECENT_LIMIT);
+    if(next.length !== cur.length || next.some((x,i)=> x !== cur[i])){ recentStore[k] = next; dirty = true; }
+  });
+  if(dirty) Store.set(KEY_RECENT, recentStore);
+  return dirty;
+}
+
+/* 드롭다운 (한 개를 만들어 재사용) */
+let recentPop = null, recentTarget = null, recentTimer = 0, recentHold = 0, recentTyping = false;
+const recentExtra = {};        // 기존 datalist(담당직무·은행) 추천값
+
+function ensureRecentPop(){
+  if(recentPop && recentPop.isConnected) return recentPop;
+  const p = document.createElement('div');
+  p.id = 'recentPop';
+  p.className = 'recent-pop';
+  p.hidden = true;
+  p.setAttribute('role','listbox');
+  p.setAttribute('aria-label','최근 입력값');
+  p.addEventListener('pointerdown', onRecentDown);
+  p.addEventListener('mousedown', (e)=>{ if(e.target.closest('button')) e.preventDefault(); });
+  document.body.appendChild(p);
+  recentPop = p;
+  return p;
+}
+
+function hideRecent(){
+  clearTimeout(recentTimer);
+  recentTarget = null;
+  recentTyping = false;
+  if(!recentPop) return;
+  recentPop.classList.remove('on');
+  recentPop.hidden = true;
+}
+
+function renderRecent(){
+  const pop = recentPop, el = recentTarget;
+  if(!pop || !el) return false;
+  const k = el.dataset.k;
+  const q = recentTyping ? String(el.value == null ? '' : el.value).trim().toLowerCase() : '';
+  const all = recentFor(k);
+  const hits = q ? all.filter(v => v.toLowerCase().includes(q)) : all.slice();
+  const sugg = (recentExtra[k] || []).filter(v => !all.includes(v) && (!q || v.toLowerCase().includes(q)));
+  if(!hits.length && !sugg.length) return false;
+
+  pop.textContent = '';
+  const head = (t)=>{ const d = document.createElement('div'); d.className = 'rp-head'; d.textContent = t; pop.appendChild(d); };
+  const row = (v, canDel)=>{
+    const item = document.createElement('div'); item.className = 'rp-item';
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'rp-pick'; b.textContent = v; b.title = v; b.dataset.v = v;
+    item.appendChild(b);
+    if(canDel){
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'rp-del'; x.textContent = '×'; x.dataset.v = v; x.dataset.del = '1';
+      x.setAttribute('aria-label', '최근 입력에서 지우기: ' + v);
+      item.appendChild(x);
+    }
+    pop.appendChild(item);
+  };
+  if(hits.length){ head('최근 입력'); hits.forEach(v => row(v, true)); }
+  if(sugg.length){
+    if(hits.length){ const s = document.createElement('div'); s.className = 'rp-sep'; pop.appendChild(s); }
+    head('추천');
+    sugg.forEach(v => row(v, false));
+  }
+  return true;
+}
+
+function placeRecent(el){
+  const pop = recentPop;
+  if(!pop || pop.hidden) return;
+  const r  = el.getBoundingClientRect();
+  const vw = window.innerWidth  || document.documentElement.clientWidth  || 360;
+  const vh = window.innerHeight || document.documentElement.clientHeight || 640;
+  const w  = Math.max(180, Math.min(Math.round(r.width), vw - 20));
+  pop.style.width = w + 'px';
+  const h = pop.offsetHeight || 0;
+  const left = Math.max(10, Math.min(Math.round(r.left), vw - w - 10));
+  let top = Math.round(r.bottom) + 6;
+  if(top + h > vh - 10 && r.top - h - 6 >= 10) top = Math.round(r.top) - h - 6;   // 아래 자리가 없으면 위로
+  if(top < 10) top = 10;
+  pop.style.left = left + 'px';
+  pop.style.top  = top + 'px';
+}
+
+function showRecent(el){
+  if(uiMode === 'worker' || !el || el.disabled || el.readOnly) return;
+  const k = el.dataset.k;
+  if(!RECENT_FIELDS.includes(k)) return;
+  if(Date.now() < recentHold) return;
+  if(!recentFor(k).length && !(recentExtra[k] || []).length) return;
+  clearTimeout(recentTimer);
+  ensureRecentPop();
+  recentTarget = el;
+  recentTyping = false;
+  if(!renderRecent()){ hideRecent(); return; }
+  recentPop.hidden = false;
+  recentPop.classList.add('on');
+  placeRecent(el);
+}
+
+function applyRecent(el, v){
+  recentTarget = null;
+  hideRecent();
+  recentHold = Date.now() + 400;              // 값 채운 직후 목록이 곧바로 다시 뜨지 않게
+  if(el.value !== v) el.value = v;
+  el.dispatchEvent(new Event('input',  {bubbles:true}));   // 마스크·미리보기·계약서 본문 반영
+  el.dispatchEvent(new Event('change', {bubbles:true}));
+  saveRecent();
+  try{ el.focus({preventScroll:true}); }catch(e){ el.focus(); }
+}
+
+function onRecentDown(e){
+  const btn = e.target.closest && e.target.closest('button');
+  if(!btn || !recentPop || !recentPop.contains(btn)) return;
+  e.preventDefault();                          // 입력칸 포커스가 빠지기 전에 먼저 처리
+  clearTimeout(recentTimer);
+  const el = recentTarget;
+  const v  = btn.dataset.v;
+  if(!el || v == null) return;
+  if(btn.dataset.del){                         // 개별 항목 삭제
+    const k = el.dataset.k;
+    const left = recentFor(k).filter(x => x !== v);
+    if(left.length) recentStore[k] = left; else delete recentStore[k];
+    Store.set(KEY_RECENT, recentStore);
+    if(!renderRecent()){ hideRecent(); return; }
+    placeRecent(el);
+    return;
+  }
+  applyRecent(el, v);
+}
+
+function initRecent(){
+  RECENT_FIELDS.forEach(k=>{
+    const el = recentEl(k);
+    if(!el) return;
+    const dl = el.getAttribute('list');
+    if(dl){
+      const le = document.getElementById(dl);
+      if(le) recentExtra[k] = Array.from(le.querySelectorAll('option')).map(o => String(o.value || '').trim()).filter(Boolean);
+      el.removeAttribute('list');              // 브라우저 기본 목록과 겹치지 않게 (추천은 이 목록에 합쳐 보여 준다)
+    }
+    el.setAttribute('autocomplete','off');
+    el.addEventListener('focus', ()=> setTimeout(()=>{ if(document.activeElement === el) showRecent(el); }, 40));
+    el.addEventListener('click', ()=> showRecent(el));
+    el.addEventListener('input', ()=>{
+      if(recentTarget !== el) return;
+      recentTyping = true;
+      if(!renderRecent()){ hideRecent(); return; }
+      placeRecent(el);
+    });
+    el.addEventListener('change', saveRecent);
+    el.addEventListener('blur', ()=>{
+      if(recentTarget !== el) return;
+      clearTimeout(recentTimer);
+      recentTimer = setTimeout(hideRecent, 200);      // 항목 탭(pointerdown)이 먼저 끝날 시간을 준다
+    });
+    el.addEventListener('keydown', (e)=>{ if((e.key === 'Escape' || e.key === 'Enter') && recentTarget === el) hideRecent(); });
+  });
+  document.addEventListener('pointerdown', (e)=>{
+    if(!recentTarget) return;
+    if(recentPop && recentPop.contains(e.target)) return;
+    if(e.target === recentTarget) return;
+    hideRecent();
+  }, true);
+  window.addEventListener('scroll', ()=>{ if(recentTarget) placeRecent(recentTarget); }, {passive:true, capture:true});
+  window.addEventListener('resize', ()=>{ if(recentTarget) placeRecent(recentTarget); });
+}
+
 function syncPeriodUI(){
   const open = $('#cOpen');
   const endEl = $('#cEnd');
@@ -2532,6 +2759,7 @@ function syncDock(){
   b.textContent = pending ? '🔗 링크 복사' : '📤 서명 링크 만들기';
 }
 function goTab(name){
+  hideRecent();
   $$('.tab').forEach(t=>t.setAttribute('aria-selected', String(t.dataset.tab === name)));
   $$('.panel').forEach(p=>p.classList.toggle('active', p.id === 'panel-' + name));
   const inPv = name === 'preview';
@@ -2587,6 +2815,7 @@ function validateForLink(){
 
 async function makeLink(){
   if(!validateForLink()) return;
+  saveRecent();                                   // 링크를 만들 때 지금 입력값을 최근 목록에 남긴다
   const btns = [$('#btnMakeLink'), $('#btnMakeLink2')].filter(Boolean);
   btns.forEach(b=>{ b.dataset.t = b.dataset.t || b.textContent.trim(); b.disabled = true; b.textContent = '⏳ 만드는 중…'; });
   try{
@@ -2692,6 +2921,7 @@ const legacyRequest = () => /#req=([^&]+)/.test(location.hash || '');
 
 function setWorkerMode(on){
   uiMode = on ? 'worker' : 'employer';
+  if(on) hideRecent();          // 근로자 화면에서는 최근 입력 목록을 쓰지 않는다
   document.body.classList.toggle('worker-mode', !!on);
   $$(LOCK_SEL).forEach(el=>{ el.disabled = !!on; });
   $$('input[name="wtype"]').forEach(el=>{ el.disabled = !!on; });
@@ -2891,6 +3121,7 @@ async function submitWorker(){
 /* ---------- 새 계약 비우기 ---------- */
 function newDraft(){
   currentId = null; signedInfo = null;
+  hideRecent();
   draft = blankDraft();
   clearPads();
   fillForm(); renderSheet(); paintSignatures();
@@ -2928,6 +3159,7 @@ function init(){
   $('#btnPreview').addEventListener('click', ()=>{
     if(!(draft.name || '').trim()){ toast('근로자 성명을 먼저 입력해 주세요'); goTab('form'); $('#wName').focus(); return; }
     if(!num(draft.wage)){ toast('일당을 먼저 입력해 주세요'); goTab('form'); $('#cWage').focus(); return; }
+    saveRecent();
     renderSheet(); goTab('preview');
   });
   $('#btnSample').addEventListener('click', ()=>{
@@ -2942,7 +3174,7 @@ function init(){
     if((draft.name || '').trim() && !confirm('지금 작성 중인 내용을 지우고 새 계약서를 시작할까요?')) return;
     newDraft();
   });
-  $('#btnPrint').addEventListener('click', ()=>{ renderSheet(); setTimeout(()=>window.print(), 60); });
+  $('#btnPrint').addEventListener('click', ()=>{ saveRecent(); renderSheet(); setTimeout(()=>window.print(), 60); });
   $('#btnClearSigs').addEventListener('click', ()=>{
     clearPads(); renderSheet(); paintSignatures();
     toast('서명과 사본 수령함을 지웠습니다', 2200);
@@ -2959,6 +3191,7 @@ function init(){
   }));
 
   bindForm();
+  initRecent();
   draft.date = todayISO();
   $('#cDate').value = draft.date;
   updateWageBadge(); syncPeriodUI();
@@ -3131,6 +3364,7 @@ function init(){
     get signedInfo(){return signedInfo;}, get currentId(){return currentId;}, get workerId(){return workerId;},
     get ownerKey(){return getOwnerKey();},
     renderSheet, fitSheet, goTab, pads, sampleData, makeLink, submitWorker, refreshVault, openRecord, setWorkerMode, closeModal,
+    saveRecent, recentFor, hideRecent, showRecent,
     sbRpc, recordFromServer, showLinkModal, newDraft,
     splashDone: ()=>{ const s=$('#splash'); s.classList.add('hide'); setTimeout(()=>{ s.style.display='none'; }, 650); }
   };
