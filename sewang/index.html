@@ -1,0 +1,3334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1220">
+<meta name="color-scheme" content="dark">
+<title>세왕ENG 전자 근로계약서 · 현장직</title>
+<link rel="icon" href="data:,">
+<style>
+/* =====================================================================
+   (주)세왕이엔지 전자 근로계약서 — premium single-file app
+   ===================================================================== */
+:root{
+  --bg:#0a1220;
+  --bg-2:#0d1828;
+  --bg-3:#111c30;
+  --panel:rgba(20,32,54,.92);
+  --panel-2:rgba(26,40,66,.72);
+  --gold:#5ea3ff;
+  --gold-2:#b8d6ff;
+  --gold-3:#3b79e0;
+  --gold-line:rgba(96,160,255,.25);
+  --gold-line-soft:rgba(96,160,255,.14);
+  --text:#f3f6fb;
+  --text-2:#dbe4f0;
+  --muted:#9fb0c9;
+  --eme:#3ecf8e;
+  --eme-bg:rgba(62,207,142,.12);
+  --red:#e0576a;
+  --red-bg:rgba(224,87,106,.12);
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.05);
+  --radius:20px;
+  --r-sm:12px;
+  --shadow:0 22px 50px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.045);
+  --font:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic','맑은 고딕',system-ui,'Segoe UI',Roboto,sans-serif;
+  --serif:'Noto Serif KR',var(--font);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font);
+  color:var(--text);
+  background:
+    radial-gradient(1100px 520px at 50% -12%, #182944 0%, rgba(24,41,68,0) 62%),
+    linear-gradient(180deg,#0a1220 0%,#0b1526 45%,#091120 100%);
+  background-attachment:fixed;
+  -webkit-text-size-adjust:100%;
+  line-height:1.45;
+  font-size:15px;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+  min-height:100vh;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:
+    linear-gradient(rgba(96,160,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96,160,255,.045) 1px, transparent 1px);
+  background-size:64px 64px, 64px 64px;
+  mask-image:radial-gradient(120% 80% at 50% 0%, #000 0%, transparent 72%);
+  -webkit-mask-image:radial-gradient(120% 80% at 50% 0%, #000 0%, transparent 72%);
+}
+body.has-dock{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+main,header,nav,footer,.dock{position:relative;z-index:1}
+h1,h2,h3,p{margin:0}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:16px;color:var(--text)}
+::selection{background:rgba(96,160,255,.28)}
+input[type="date"]{color-scheme:dark}
+
+/* ============ 스플래시 (로딩) ============ */
+.splash{
+  position:fixed;inset:0;z-index:9999;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:
+    radial-gradient(900px 700px at 50% 18%, #16304f 0%, rgba(17,35,61,0) 62%),
+    linear-gradient(160deg,#0b1526 0%,#12233d 52%,#0a1526 100%);
+  overflow:hidden;
+  transition:opacity .55s ease, visibility 0s linear .55s;
+}
+.splash::before{
+  content:'';position:absolute;inset:-10%;
+  background-image:
+    linear-gradient(rgba(96,160,255,.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96,160,255,.075) 1px, transparent 1px),
+    linear-gradient(rgba(120,170,230,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120,170,230,.05) 1px, transparent 1px);
+  background-size:96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  mask-image:radial-gradient(72% 62% at 50% 45%, #000 0%, transparent 78%);
+  -webkit-mask-image:radial-gradient(72% 62% at 50% 45%, #000 0%, transparent 78%);
+  animation:gridDrift 18s linear infinite;
+}
+.splash::after{
+  content:'';position:absolute;left:50%;top:50%;width:min(88vw,520px);height:min(88vw,520px);
+  transform:translate(-50%,-54%);
+  background:radial-gradient(circle, rgba(96,160,255,.10) 0%, rgba(96,160,255,0) 62%);
+  pointer-events:none;
+}
+@keyframes gridDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(96px,96px,0)}}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.sp-inner{position:relative;z-index:2;text-align:center;padding:0 26px;width:100%;max-width:560px}
+.sp-mark{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:78px;height:78px;border-radius:22px;
+  border:1px solid rgba(96,160,255,.45);
+  background:linear-gradient(160deg, rgba(96,160,255,.18), rgba(96,160,255,.03));
+  box-shadow:0 18px 44px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.14);
+  animation:markIn .85s cubic-bezier(.2,.7,.2,1) both;
+}
+.sp-mark svg{width:52px;height:auto;opacity:.96}
+@keyframes markIn{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}
+.sp-eyebrow{
+  margin-top:26px;font-size:10.5px;font-weight:700;letter-spacing:.42em;
+  color:rgba(96,160,255,.82);text-transform:uppercase;
+  animation:fadeUp .8s .12s cubic-bezier(.2,.7,.2,1) both;
+}
+.sp-title{
+  margin:14px 0 0;font-size:clamp(30px,9.2vw,46px);line-height:1.16;
+  font-weight:800;letter-spacing:.14em;
+  background:linear-gradient(178deg,#ffffff 0%,#e2eeff 34%,#b8d6ff 55%,#5ea3ff 78%,#3b79e0 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 22px rgba(96,160,255,.22));
+  animation:titleIn 1s .2s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes titleIn{
+  from{opacity:0;letter-spacing:.34em;transform:translateY(8px)}
+  to{opacity:1;letter-spacing:.14em;transform:none}
+}
+.sp-rule{
+  width:min(72%,300px);height:1px;margin:20px auto 0;
+  background:linear-gradient(90deg,transparent,rgba(96,160,255,.75),transparent);
+  animation:fadeUp .8s .42s cubic-bezier(.2,.7,.2,1) both;
+}
+.sp-rule span{display:block;width:6px;height:6px;margin:-3px auto 0;transform:rotate(45deg);
+  background:var(--gold);box-shadow:0 0 12px rgba(96,160,255,.8)}
+.sp-sub{
+  margin-top:16px;font-size:12.5px;font-weight:600;letter-spacing:.16em;
+  color:#9fb0c9;
+  animation:fadeUp .8s .5s cubic-bezier(.2,.7,.2,1) both;
+}
+.sp-bar{
+  position:relative;width:min(62%,240px);height:2px;margin:34px auto 0;
+  border-radius:2px;background:rgba(255,255,255,.09);overflow:hidden;
+  animation:fadeUp .8s .58s cubic-bezier(.2,.7,.2,1) both;
+}
+.sp-bar i{
+  position:absolute;inset:0;width:0;border-radius:2px;
+  background:linear-gradient(90deg,rgba(96,160,255,.35),#b8d6ff);
+  box-shadow:0 0 14px rgba(184,214,255,.55);
+  animation:barFill 1.15s cubic-bezier(.4,.05,.2,1) .45s forwards;
+}
+@keyframes barFill{to{width:100%}}
+.sp-load{margin-top:12px;font-size:10.5px;letter-spacing:.3em;color:rgba(159,176,201,.6);font-weight:700;
+  animation:fadeUp .8s .62s cubic-bezier(.2,.7,.2,1) both}
+.sp-foot{
+  position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));
+  text-align:center;font-size:11.5px;font-weight:700;letter-spacing:.24em;
+  color:rgba(159,176,201,.78);
+  animation:fadeUp .9s .7s cubic-bezier(.2,.7,.2,1) both;z-index:2;
+}
+.sp-foot b{color:var(--gold);font-weight:800;letter-spacing:.18em}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ============ 헤더 ============ */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:linear-gradient(180deg, rgba(9,17,30,.96) 0%, rgba(9,17,30,.86) 70%, rgba(9,17,30,.55) 100%);
+  backdrop-filter:saturate(160%) blur(14px);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--gold-line-soft);
+  padding-top:env(safe-area-inset-top);
+}
+.topbar-in{
+  max-width:1000px;margin:0 auto;
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px 11px;
+}
+.monogram{
+  flex:0 0 auto;width:42px;height:42px;border-radius:13px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(96,160,255,.38);
+  background:linear-gradient(160deg, rgba(96,160,255,.16), rgba(96,160,255,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+}
+.monogram svg{width:28px;height:auto}
+.brand-title{
+  font-size:15.5px;font-weight:800;letter-spacing:.02em;
+  background:linear-gradient(180deg,#fff,#dbe7fa);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand-sub{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.09em;margin-top:2px}
+.topbar-spacer{flex:1}
+.year-chip{
+  font-size:10.5px;font-weight:800;color:var(--gold);
+  border:1px solid rgba(96,160,255,.34);background:rgba(96,160,255,.09);
+  border-radius:999px;padding:5px 10px;letter-spacing:.1em;
+}
+
+/* ============ 레이아웃 ============ */
+main{max-width:1000px;margin:0 auto;padding:18px 14px 26px}
+.panel{display:none;animation:fade .28s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.card{
+  position:relative;
+  background:linear-gradient(180deg, rgba(23,37,60,.94) 0%, rgba(16,27,46,.92) 100%);
+  border:1px solid var(--gold-line-soft);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px 16px 16px;
+  margin-bottom:14px;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.card::before{
+  content:'';position:absolute;left:16px;right:16px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(96,160,255,.35),transparent);
+}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+.card-head .num{
+  width:26px;height:26px;border-radius:9px;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11.5px;font-weight:800;color:#07152e;
+  background:linear-gradient(160deg,#b8d6ff,#5ea3ff);
+  box-shadow:0 4px 12px rgba(96,160,255,.22);
+}
+.card-head h2{font-size:14.5px;font-weight:800;letter-spacing:.01em;color:var(--text)}
+.card-head .hint{
+  font-size:10.5px;color:var(--muted);font-weight:700;margin-left:auto;
+  letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:3px 8px;
+}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:680px){.grid.two{grid-template-columns:1fr 1fr}}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field>label{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.05em}
+.field .req{color:var(--gold);margin-left:2px}
+.field input,.field select{
+  width:100%;height:48px;padding:0 13px;
+  border:1px solid rgba(255,255,255,.09);border-radius:var(--r-sm);
+  background:rgba(7,13,24,.62);outline:none;
+  font-weight:600;letter-spacing:.01em;
+  transition:border-color .18s,box-shadow .18s,background .18s;
+}
+.field input::placeholder{color:rgba(159,176,201,.42);font-weight:500}
+.field input:hover{border-color:rgba(255,255,255,.16)}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:rgba(96,160,255,.62);background:rgba(9,16,29,.9);
+  box-shadow:0 0 0 3.5px rgba(96,160,255,.13);
+}
+.field .sub{font-size:11px;color:rgba(159,176,201,.72);font-weight:600}
+.row-inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+.check{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:12.5px;font-weight:700;color:var(--text-2);
+  padding:10px 13px;border:1px solid rgba(255,255,255,.09);border-radius:var(--r-sm);
+  background:rgba(7,13,24,.55);cursor:pointer;transition:.18s;
+}
+.check input{width:17px;height:17px;accent-color:#5ea3ff;margin:0}
+.check.on{border-color:rgba(96,160,255,.5);background:rgba(96,160,255,.10);color:var(--gold-2)}
+
+.seg{display:flex;gap:5px;background:rgba(7,13,24,.62);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:5px}
+.seg label{
+  position:relative;flex:1;text-align:center;padding:10px 6px;border-radius:10px;
+  font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;transition:.18s;
+}
+.seg input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;margin:0}
+.seg label:has(input:checked){
+  background:linear-gradient(160deg,rgba(96,160,255,.20),rgba(96,160,255,.07));
+  color:var(--gold-2);border:1px solid rgba(96,160,255,.34);
+  box-shadow:0 4px 14px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* 최저임금 배지 */
+.wage-badge{
+  display:flex;gap:9px;align-items:flex-start;
+  margin-top:4px;padding:11px 12px;border-radius:12px;
+  font-size:12px;font-weight:700;line-height:1.45;
+  background:var(--eme-bg);color:#8ff0bf;border:1px solid rgba(62,207,142,.28);
+}
+.wage-badge u{text-decoration-color:rgba(143,240,191,.6)}
+.wage-badge.warn{background:var(--red-bg);color:#ffb1bc;border-color:rgba(224,87,106,.34)}
+.wage-badge .ico{
+  flex:0 0 auto;width:18px;height:18px;border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:900;background:rgba(62,207,142,.22);color:#bdf7d9;margin-top:1px;
+}
+.wage-badge.warn .ico{background:rgba(224,87,106,.24);color:#ffd0d6}
+.wage-badge small{display:block;font-weight:600;font-size:11px;opacity:.8;margin-top:3px;color:inherit}
+
+/* 버튼 */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:50px;padding:0 18px;border-radius:14px;
+  font-weight:800;font-size:14.5px;letter-spacing:-.005em;
+  transition:transform .12s,filter .18s,background .18s,border-color .18s,box-shadow .18s;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(.985)}
+.btn-primary{
+  background:linear-gradient(160deg,#c7dcff 0%,#a9c8f5 38%,#5ea3ff 72%,#5b8fd6 100%);
+  color:#07152e;box-shadow:0 10px 26px rgba(96,160,255,.24), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--text-2);border:1px solid rgba(255,255,255,.11)}
+.btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(96,160,255,.34);color:#fff}
+.btn-soft{background:rgba(96,160,255,.12);color:var(--gold-2);border:1px solid rgba(96,160,255,.28)}
+.btn-danger{background:rgba(224,87,106,.10);color:#ffb1bc;border:1px solid rgba(224,87,106,.3)}
+.btn svg{width:18px;height:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.actions .btn{flex:1 1 150px}
+
+/* ============ 미리보기 ============ */
+.pv-bar{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.pv-bar .btn{height:38px;padding:0 13px;font-size:12.5px;border-radius:11px;flex:0 0 auto}
+.pv-bar .spacer{flex:1}
+.pv-state{
+  font-size:10.5px;font-weight:800;letter-spacing:.08em;
+  padding:6px 11px;border-radius:999px;border:1px solid rgba(224,87,106,.34);
+  background:var(--red-bg);color:#ffb1bc;
+}
+.note-strip{
+  display:flex;gap:9px;align-items:flex-start;
+  font-size:11.5px;font-weight:600;color:#b9c7db;line-height:1.5;
+  background:linear-gradient(180deg,rgba(26,40,66,.7),rgba(16,27,46,.7));
+  border:1px solid var(--line);border-radius:14px;
+  padding:11px 13px;margin-bottom:13px;
+}
+.note-strip b{color:var(--gold-2);font-weight:800}
+
+.sig-card{
+  background:linear-gradient(180deg,rgba(23,37,60,.94),rgba(14,24,41,.92));
+  border:1px solid var(--gold-line-soft);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:16px;margin-bottom:14px;
+}
+.sig-card-head{display:flex;align-items:center;gap:9px;margin-bottom:2px}
+.sig-card-head h2{font-size:14px;font-weight:800;letter-spacing:.01em}
+.sig-card-head .hint{font-size:10.5px;color:var(--muted);font-weight:700;margin-left:auto;letter-spacing:.05em;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.pads{display:grid;grid-template-columns:1fr;gap:11px;margin-top:12px}
+@media(min-width:780px){.pads{grid-template-columns:1fr 1fr}}
+
+/* 성명 단계 */
+.name-step{
+  margin-top:12px;padding:12px 13px;border-radius:15px;
+  border:1px solid rgba(96,160,255,.24);background:rgba(96,160,255,.06);
+}
+.ns-head{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.ns-head .n{width:18px;height:18px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:#07152e;background:linear-gradient(160deg,#b8d6ff,#5ea3ff)}
+.ns-head .t{font-size:12px;font-weight:800;color:var(--text-2)}
+.ns-ok{margin-left:auto;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.ns-ok.on{color:#8ff0bf}
+.name-step input{
+  width:100%;height:46px;padding:0 13px;border-radius:12px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(7,13,24,.7);outline:none;font-weight:700;font-size:16px;letter-spacing:.02em;
+}
+.name-step input:focus{border-color:rgba(96,160,255,.62);box-shadow:0 0 0 3.5px rgba(96,160,255,.12)}
+.name-step input::placeholder{color:rgba(159,176,201,.45);font-weight:500}
+.ns-note{font-size:11px;color:rgba(159,176,201,.78);font-weight:600;line-height:1.6;margin-top:8px}
+.ns-note b{color:var(--gold-2)}
+
+/* 사본 수령함 입력 방식 */
+.rc-tabs{display:flex;gap:6px;padding:9px 10px 0}
+.rc-tab{
+  flex:1;height:36px;border-radius:10px;font-size:11.5px;font-weight:800;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--muted);
+}
+.rc-tab.on{background:linear-gradient(160deg,rgba(96,160,255,.2),rgba(96,160,255,.06));border-color:rgba(96,160,255,.4);color:var(--gold-2)}
+.rc-text-wrap{display:flex;gap:8px;padding:9px 10px 10px}
+.rc-text-wrap input{
+  flex:1;min-width:0;height:42px;padding:0 12px;border-radius:11px;
+  border:1px solid rgba(255,255,255,.12);background:rgba(7,13,24,.7);outline:none;font-weight:700;
+  font-family:var(--serif);font-size:15px;letter-spacing:.08em;
+}
+.rc-text-wrap input:focus{border-color:rgba(96,160,255,.6)}
+.rc-stamp{
+  flex:0 0 auto;height:42px;padding:0 13px;border-radius:11px;font-size:11.5px;font-weight:800;
+  border:1px solid rgba(96,160,255,.34);background:rgba(96,160,255,.12);color:var(--gold-2);
+}
+.rc-stamp:active{transform:scale(.98)}
+.receipt-pad.signed{border-color:rgba(62,207,142,.4)}
+
+/* 선택 · 대표이사 서명 */
+.opt-toggle{
+  width:100%;margin-top:11px;height:44px;border-radius:12px;
+  border:1px dashed rgba(96,160,255,.3);background:rgba(96,160,255,.05);
+  color:var(--gold-2);font-size:12px;font-weight:800;
+}
+.opt-pad{margin-top:10px}
+.pad{
+  border:1px solid rgba(96,160,255,.16);border-radius:15px;overflow:hidden;
+  background:rgba(9,17,30,.55);transition:border-color .2s,box-shadow .2s;
+}
+.pad.signed{border-color:rgba(62,207,142,.4);box-shadow:0 0 0 3px rgba(62,207,142,.07)}
+.pad-head{display:flex;align-items:center;gap:7px;padding:9px 11px;border-bottom:1px solid var(--line-2)}
+.pad-head .n{
+  width:18px;height:18px;border-radius:6px;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10.5px;font-weight:800;color:#07152e;
+  background:linear-gradient(160deg,#b8d6ff,#5ea3ff);
+}
+.pad-head .t{font-size:11.5px;font-weight:700;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pad-head .ok{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--eme);display:none}
+.pad.signed .ok{display:inline}
+.pad-clear{font-size:11px;font-weight:800;color:rgba(159,176,201,.8);padding:4px 8px;border-radius:8px;margin-left:auto}
+.pad.signed .pad-clear{margin-left:0}
+.pad-clear:hover{background:rgba(255,255,255,.07);color:#fff}
+.pad-paper{position:relative;padding:7px 7px 0;background:linear-gradient(180deg,#f6f8fc 0%,#eaeff7 100%)}
+.pad-paper::before,.pad-paper::after,
+.pad-paper .tick-b::before,.pad-paper .tick-b::after{
+  content:'';position:absolute;width:9px;height:9px;border:1.5px solid rgba(96,160,255,.85);
+}
+.pad-paper::before{top:5px;left:5px;border-right:0;border-bottom:0}
+.pad-paper::after{top:5px;right:5px;border-left:0;border-bottom:0}
+.pad-paper .tick-b::before{bottom:5px;left:5px;border-right:0;border-top:0}
+.pad-paper .tick-b::after{bottom:5px;right:5px;border-left:0;border-top:0}
+.pad canvas{
+  display:block;width:100%;height:112px;touch-action:none;cursor:crosshair;
+  background:transparent;
+  box-shadow:inset 0 0 0 1px rgba(11,21,38,.08);
+}
+.pad-baseline{
+  position:absolute;left:14px;right:14px;bottom:22px;height:1px;
+  background:repeating-linear-gradient(90deg, rgba(11,21,38,.28) 0 6px, transparent 6px 11px);
+  pointer-events:none;
+}
+.pad-hint{padding:8px 11px 10px;font-size:10.5px;color:rgba(159,176,201,.68);font-weight:600}
+
+/* 시트 래퍼 */
+.sheet-wrap{
+  position:relative;border-radius:16px;padding:12px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(12,21,36,.9),rgba(8,14,26,.9));
+  border:1px solid rgba(96,160,255,.18);
+  box-shadow:0 24px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.sheet-wrap.zoom{overflow-x:auto}
+.sheet-wrap.zoom .sheet{transform:none!important;margin:0 auto}
+
+/* ============ A4 계약서 (인쇄용 흰 종이) ============ */
+.sheet{
+  width:194mm;background:#fff;color:#000;
+  font-family:var(--font);font-size:8.5pt;line-height:1.5;letter-spacing:-.005em;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+  position:relative;transform-origin:top left;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.sheet-inner{
+  min-height:277mm;
+  border:2.4pt solid #000;padding:2.2pt;
+  display:flex;flex-direction:column;
+}
+.sheet-frame{border:0.6pt solid #000;flex:1;display:flex;flex-direction:column}
+.sh-head{
+  display:flex;align-items:center;gap:8mm;
+  padding:3.4mm 4mm 2.4mm 5mm;
+  border-bottom:1.1pt solid #000;
+}
+.sh-title{font-size:23pt;font-weight:900;letter-spacing:.14em;white-space:nowrap;line-height:1.1}
+.sh-logo{margin-left:auto;flex:0 0 auto;width:45mm;height:auto}
+.sh-preamble{
+  padding:1.1mm 4mm 1.2mm 3mm;font-size:7.9pt;font-weight:700;
+  border-bottom:0.6pt solid #000;
+}
+table.ct{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.2pt}
+table.ct td{border:0.6pt solid #000;padding:.8mm 1.8mm;vertical-align:middle;word-break:break-all;overflow-wrap:anywhere}
+table.ct td.lbl{text-align:center;font-weight:700;background:#fff;letter-spacing:-.01em;line-height:1.24}
+table.ct td.val{font-weight:700}
+table.ct tr.party td.val{font-weight:600}
+table.ct tr.party td.name{text-align:center;font-weight:700}
+.tbl-2{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.2pt}
+.tbl-2 td{border:0.6pt solid #000;padding:.85mm 1.8mm;vertical-align:top}
+.tbl-2 td.lbl{text-align:left;font-weight:700;padding-left:1.8mm;line-height:1.3}
+.tbl-2 td.body{padding:.9mm 1.9mm 1mm}
+.tbl-2 td.body.tight{padding-top:.6mm;padding-bottom:.6mm}
+.small-note{font-size:7.3pt;font-weight:500;line-height:1.36;letter-spacing:-.01em}
+.clause-line{line-height:1.38}
+.ol{margin:0;padding:0;list-style:none}
+.ol li{display:flex;gap:1.1mm;font-size:7.5pt;font-weight:500;line-height:1.42;padding:.12mm 0;letter-spacing:-.012em}
+.ol li .n{flex:0 0 auto;font-weight:600}
+.ol.tight li{line-height:1.38}
+.pay-line{display:flex;align-items:flex-end;gap:2mm;line-height:1.55}
+.pay-line .left{white-space:nowrap;font-weight:700}
+.pay-line .left b{font-size:10pt;font-weight:800;letter-spacing:.01em;padding:0 .6mm}
+.pay-line .right{margin-left:auto;white-space:nowrap;font-weight:700;display:flex;align-items:flex-end;gap:1mm}
+.sig-slot{display:inline-block;position:relative}
+.sig-slot img{display:block;object-fit:contain}
+.sig-slot.sm{width:19mm;height:6mm}
+.sig-slot.sm img{width:19mm;height:6mm;margin-bottom:-1mm}
+.sig-slot.ceo{width:17mm;height:7.4mm;margin:0 .6mm .3mm}
+.sig-slot.ceo img{width:17mm;height:7.4mm}
+.sig-slot.ceo:not(.has-ink){display:none}
+.sig-hint{color:#000;font-weight:700}
+.sh-date{
+  border-top:0.6pt solid #000;text-align:center;font-weight:700;font-size:9.4pt;letter-spacing:.04em;
+  padding:1.8mm 0 1.6mm;
+}
+.sh-sign{display:flex;align-items:center;gap:4mm;border-top:0.6pt solid #000;padding:1.5mm 6mm 1.7mm;position:relative}
+.sign-main{flex:1;min-width:0}
+.sign-stamp{flex:0 0 30mm;display:flex;flex-direction:column;align-items:center;gap:1mm}
+.sign-stamp .receipt-wrap{width:100%}
+.seal-box{width:16mm;height:16mm}
+.seal-box img{display:block;width:16mm;height:16mm;object-fit:contain;transform:rotate(-7deg);opacity:.93}
+.sign-line{display:flex;align-items:flex-end;gap:1.2mm;line-height:1.72;white-space:nowrap}
+.sign-line.first{margin-bottom:1.2mm}
+.sign-line .cap{font-weight:700;font-size:9.2pt;letter-spacing:.02em}
+.sign-name{display:inline-block;position:relative;min-width:19mm;text-align:center;font-weight:800;font-size:9.8pt;letter-spacing:.34em;padding-left:.34em}
+.sign-name .nm-type{display:block;width:100%;text-align:center}
+.sign-name .nm-ink{position:absolute;left:-1mm;right:-1mm;top:50%;transform:translateY(-50%);width:calc(100% + 2mm);height:7.8mm;object-fit:contain}
+.sign-name.blank{color:#fff}
+.sign-led{flex:0 1 auto;border-bottom:0.6pt solid #000;min-width:8mm;height:1px;margin:0 1mm 1.9mm}
+.sig-slot.md{width:23mm;height:8.4mm;margin-bottom:.4mm}
+.sig-slot.md img{width:23mm;height:8.4mm}
+.receipt{
+  color:#b9bdbc;font-weight:700;font-size:8.2pt;letter-spacing:.06em;
+  position:relative;height:8.4mm;min-width:28mm;width:100%;display:flex;align-items:flex-end;justify-content:center;white-space:nowrap;
+}
+.receipt .rc-guide{display:block}
+.receipt .rc-ink{position:absolute;left:0;right:0;top:0;height:5.6mm}
+.receipt .rc-ink img{width:100%;height:5.6mm;object-fit:contain}
+.receipt .rc-text{
+  position:absolute;left:0;right:0;top:0;height:5.6mm;display:flex;align-items:center;justify-content:center;
+  color:#12203a;font-family:var(--serif);font-weight:700;font-size:8.6pt;letter-spacing:.12em;
+  transform:rotate(-.9deg);
+}
+.receipt.text .rc-guide{opacity:0}
+.seal{position:absolute;right:9mm;top:-3.5mm;width:20mm;height:20mm;transform:rotate(-7deg);opacity:.93;pointer-events:none}
+.sh-foot{
+  border-top:0.6pt solid #000;text-align:center;font-weight:700;font-size:7.9pt;letter-spacing:-.01em;
+  padding:1.3mm 4mm 1.4mm;margin-top:auto;
+}
+.fill{display:inline-block;min-width:12mm;border-bottom:0.6pt solid #000;text-align:center;font-weight:700;padding:0 1mm}
+.fill.wide{min-width:34mm}
+.fill.blank{color:transparent;border-bottom-color:#000}
+
+/* ============ 보관함 ============ */
+.vault-tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.vault-tools input{
+  flex:1 1 190px;height:48px;padding:0 14px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.09);background:rgba(7,13,24,.62);outline:none;
+  font-weight:600;transition:border-color .18s,box-shadow .18s;
+}
+.vault-tools input::placeholder{color:rgba(159,176,201,.45)}
+.vault-tools input:focus{border-color:rgba(96,160,255,.55);box-shadow:0 0 0 3.5px rgba(96,160,255,.12)}
+.vault-tools .btn{height:48px;font-size:12.5px;padding:0 14px;border-radius:13px;flex:0 0 auto}
+.v-list{display:grid;gap:10px}
+.v-item{
+  background:linear-gradient(180deg,rgba(23,37,60,.9),rgba(14,24,41,.9));
+  border:1px solid var(--line);border-radius:16px;
+  padding:15px 15px;display:flex;gap:12px;align-items:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.28);
+  transition:border-color .18s,transform .18s;
+}
+.v-item:hover{border-color:rgba(96,160,255,.3)}
+.v-main{min-width:0;flex:1}
+.v-name{font-size:15px;font-weight:800;letter-spacing:.01em;display:flex;align-items:center;gap:8px;color:#fff}
+.v-name .pill{
+  font-size:10.5px;font-weight:800;color:var(--gold-2);
+  background:rgba(96,160,255,.12);border:1px solid rgba(96,160,255,.28);
+  border-radius:999px;padding:2px 8px;letter-spacing:.02em;
+}
+.v-meta{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:5px;display:flex;gap:7px;flex-wrap:wrap}
+.v-meta .sep{opacity:.4}
+.v-act{display:flex;gap:7px;flex:0 0 auto}
+.icon-btn{
+  width:40px;height:40px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);
+  display:flex;align-items:center;justify-content:center;color:var(--text-2);transition:.18s;
+}
+.icon-btn:hover{background:rgba(96,160,255,.12);border-color:rgba(96,160,255,.34);color:var(--gold-2)}
+.icon-btn.del{color:#ff9aa8;border-color:rgba(224,87,106,.28)}
+.icon-btn.del:hover{background:rgba(224,87,106,.14);border-color:rgba(224,87,106,.45)}
+.icon-btn svg{width:18px;height:18px}
+.empty{
+  text-align:center;padding:40px 20px;color:var(--muted);
+  border:1px dashed rgba(96,160,255,.22);border-radius:18px;
+  background:rgba(12,21,36,.5);
+}
+.empty .big{font-size:26px;margin-bottom:10px;opacity:.65}
+.empty b{display:block;color:var(--text-2);font-size:14px;margin-bottom:6px}
+.empty span{font-size:12px;line-height:1.6}
+.empty span b{display:inline;color:var(--gold-2)}
+
+/* 회사 설정 */
+.switch{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(7,13,24,.55)}
+.switch .txt{flex:1;min-width:0}
+.switch .txt b{display:block;font-size:13px;font-weight:800;color:var(--text)}
+.switch .txt span{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.5}
+.tgl{position:relative;width:52px;height:31px;border-radius:999px;background:rgba(255,255,255,.12);flex:0 0 auto;transition:background .2s;border:1px solid rgba(255,255,255,.1)}
+.tgl::after{content:'';position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#e9eef7;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .2s}
+.tgl[aria-checked="true"]{background:linear-gradient(160deg,#b8d6ff,#5ea3ff);border-color:transparent}
+.tgl[aria-checked="true"]::after{transform:translateX(21px);background:#16223a}
+.seal-preview{
+  display:flex;align-items:center;gap:15px;padding:15px;margin-top:4px;
+  border:1px dashed rgba(96,160,255,.28);border-radius:14px;background:rgba(9,17,30,.5);
+}
+.seal-preview .sp-txt{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.6}
+.seal-preview img{width:66px;height:66px;flex:0 0 auto;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(200,32,46,.22))}
+.seal-preview .sp-badge{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:10px;font-weight:800;letter-spacing:.04em;color:#5ea3ff}
+.fine{
+  margin:16px 4px 0;font-size:11px;color:rgba(159,176,201,.7);font-weight:600;line-height:1.7;
+}
+.fine b{color:var(--text-2)}
+
+/* ============ 하단 탭바 ============ */
+.nav-bottom{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg, rgba(10,18,32,.86) 0%, rgba(8,15,27,.98) 55%);
+  backdrop-filter:saturate(160%) blur(16px);
+  -webkit-backdrop-filter:saturate(160%) blur(16px);
+  border-top:1px solid rgba(96,160,255,.20);
+}
+.nav-in{max-width:600px;margin:0 auto;display:flex;gap:4px;align-items:stretch}
+.tab{
+  position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:8px 4px 7px;border-radius:13px;
+  font-size:10.5px;font-weight:700;color:rgba(159,176,201,.72);
+  letter-spacing:.02em;transition:color .18s,background .18s;white-space:nowrap;
+}
+.tab svg{width:21px;height:21px;stroke-width:1.8}
+.tab[aria-selected="true"]{color:var(--gold-2);background:linear-gradient(180deg,rgba(96,160,255,.14),rgba(96,160,255,.03))}
+.tab[aria-selected="true"]::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:22px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--gold-2),transparent);
+  box-shadow:0 0 10px rgba(184,214,255,.6);
+}
+.tab .dot{
+  position:absolute;top:5px;right:calc(50% - 20px);
+  min-width:15px;height:15px;border-radius:999px;background:var(--gold);color:#07152e;
+  font-size:9px;font-weight:900;display:none;align-items:center;justify-content:center;padding:0 4px;
+}
+.tab .dot.on{display:inline-flex}
+
+/* 도크 */
+.dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:55;
+  padding:10px 12px calc(88px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top, rgba(10,18,32,.98) 30%, rgba(10,18,32,.9) 62%, rgba(10,18,32,0) 100%);
+  display:none;
+}
+.dock.on{display:block}
+.dock-in{
+  max-width:600px;margin:0 auto;display:flex;gap:9px;
+  padding:9px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(24,38,62,.98),rgba(14,24,41,.98));
+  border:1px solid rgba(96,160,255,.22);
+  box-shadow:0 -8px 34px rgba(0,0,0,.5);
+}
+.dock-in .btn{flex:1;height:50px;font-size:14px}
+.dock-in .btn.save{flex:0 0 38%}
+
+/* 푸터 */
+.app-footer{
+  margin:26px auto 8px;max-width:1000px;padding:0 14px;
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  text-align:center;
+}
+.app-footer .fline{
+  width:min(220px,60%);height:1px;
+  background:linear-gradient(90deg,transparent,rgba(96,160,255,.35),transparent);
+}
+.app-footer .ftxt{
+  font-size:11px;font-weight:700;letter-spacing:.16em;color:rgba(159,176,201,.62);
+  text-transform:uppercase;
+}
+.app-footer .fmake{
+  font-size:12px;font-weight:800;letter-spacing:.12em;color:rgba(96,160,255,.85);
+}
+.app-footer .fmake b{color:var(--gold-2);font-weight:800;letter-spacing:.08em}
+
+/* 토스트 */
+#toast{
+  position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));
+  transform:translate(-50%,14px);z-index:90;
+  background:linear-gradient(180deg,#1b2a44,#111d31);color:#f3f6fb;
+  font-size:12.5px;font-weight:700;letter-spacing:.01em;
+  padding:12px 18px;border-radius:13px;
+  border:1px solid rgba(96,160,255,.3);
+  box-shadow:0 14px 38px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:88vw;text-align:center;
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.warnbar{
+  display:none;gap:9px;align-items:flex-start;
+  background:rgba(90,150,240,.10);border:1px solid rgba(90,150,240,.32);color:#ffd091;
+  border-radius:13px;padding:11px 13px;font-size:11.5px;font-weight:600;margin-bottom:13px;line-height:1.55;
+}
+.warnbar.on{display:flex}
+
+/* ============ 출력 양식 선택 ============ */
+.theme-pick{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:13px}
+@media(min-width:660px){.theme-pick{grid-template-columns:1fr 1fr}}
+.tp{
+  display:flex;gap:12px;align-items:center;padding:12px 13px;text-align:left;
+  border:1px solid rgba(255,255,255,.1);border-radius:15px;
+  background:linear-gradient(180deg,rgba(23,37,60,.82),rgba(14,24,41,.82));
+  transition:border-color .18s,background .18s,box-shadow .18s,transform .12s;
+}
+.tp:active{transform:scale(.99)}
+.tp[aria-checked="true"]{
+  border-color:rgba(96,160,255,.55);
+  background:linear-gradient(180deg,rgba(96,160,255,.15),rgba(96,160,255,.04));
+  box-shadow:0 10px 26px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.07);
+}
+.tp .sw{position:relative;width:36px;height:46px;border-radius:5px;flex:0 0 auto;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.tp .sw::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 4px,rgba(20,32,47,.35) 4px 4.8px);opacity:.5}
+.tp .sw.o{background:#fff;border:1px solid #c9d2de}
+.tp .sw.o::before{content:'';position:absolute;left:4px;right:4px;top:4px;height:7px;background:#111;opacity:.85}
+.tp .sw.p{background:linear-gradient(#0e1b2f 0 42%,#ffffff 42% 100%)}
+.tp .sw.p::before{content:'';position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(115deg,#0b1728,#16294a);border-bottom:1.5px solid #5ea3ff}
+.tp .tt{min-width:0;flex:1}
+.tp .tt b{display:block;font-size:12.5px;font-weight:800;color:var(--text);letter-spacing:.01em}
+.tp .tt i{display:block;font-style:normal;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:3px;line-height:1.4}
+.tp[aria-checked="true"] .tt b{color:var(--gold-2)}
+.tp .tick{
+  width:18px;height:18px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.18);color:transparent;font-size:10px;font-weight:900;
+}
+.tp[aria-checked="true"] .tick{background:linear-gradient(160deg,#b8d6ff,#5ea3ff);border-color:transparent;color:#07152e}
+
+/* ============ 프리미엄 A4 양식 ============ */
+.sheet.premium{background:#fff;font-size:7.4pt;color:#14202f}
+.pm{display:flex;flex-direction:column;min-height:277mm;background:#fff}
+.pm-band{
+  position:relative;color:#fff;
+  background:linear-gradient(115deg,#0b1728 0%,#16294a 62%,#0d1a2e 100%);
+  padding:4.8mm 8mm 4.4mm;
+}
+.pm-band::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:1.1mm;
+  background:linear-gradient(90deg,#3160a8 0%,#e6cd9a 34%,#3a6fc4 68%,#3160a8 100%);
+}
+.pm-band-top{display:flex;align-items:center;gap:4mm}
+.pm-brand{display:flex;align-items:center;gap:3mm;font-weight:800;letter-spacing:.06em;color:#e8d3a8;font-size:9pt}
+.pm-brand svg{width:17mm;height:auto;display:block}
+.pm-doc{margin-left:auto;font-size:6.2pt;letter-spacing:.18em;color:rgba(160,196,255,.7);text-align:right;line-height:1.5}
+.pm-doc b{display:block;color:#d3e4ff;font-size:7pt;letter-spacing:.1em;font-weight:700}
+.pm-rule{height:.6pt;background:linear-gradient(90deg,rgba(160,196,255,.95),rgba(160,196,255,.12));margin:2.4mm 0 2.6mm}
+.pm-band-bot{display:flex;align-items:flex-end;gap:4mm}
+.pm-band h1.sub{font-size:17.5pt;font-weight:800;letter-spacing:.15em;color:#fff;line-height:1.1;margin:0}
+.pm-en{font-size:5.8pt;letter-spacing:.24em;color:rgba(200,214,236,.6);margin-top:1.4mm}
+.pm-tag{
+  margin-left:auto;font-size:6.4pt;font-weight:800;letter-spacing:.14em;color:#d3e4ff;
+  border:.6pt solid rgba(160,196,255,.5);border-radius:10mm;padding:1.1mm 2.8mm;white-space:nowrap;
+}
+.pm-body{padding:3.4mm 8mm 2.8mm;display:flex;flex-direction:column;justify-content:space-between;flex:1}
+.pm-parties{display:grid;grid-template-columns:1fr 1.15fr;gap:3mm}
+.pm-card{border:.6pt solid #cfd8e6;border-radius:1.6mm;overflow:hidden;background:#fff}
+.pm-card-label{
+  background:#f4f1e9;color:#2b5599;font-size:6.5pt;font-weight:800;letter-spacing:.16em;
+  padding:1.15mm 2.6mm;border-bottom:.6pt solid #e3d9c5;
+}
+.pm-card-label span{color:#3a6fc4;margin-left:1mm}
+.pm-kv{display:flex;gap:2.2mm;padding:.9mm 2.5mm;border-bottom:.4pt solid #edf1f6;font-size:6.9pt}
+.pm-kv:last-child{border-bottom:0}
+.pm-kv .k{width:15mm;flex:0 0 auto;color:#6b7c94;font-weight:700;letter-spacing:.01em}
+.pm-kv .v{flex:1;font-weight:600;color:#14202f;word-break:break-all}
+.pm-kv .v.strong{font-weight:800}
+.pm-sec-title{
+  display:flex;align-items:center;gap:2.4mm;margin:3mm 0 1.1mm;
+  font-size:6.4pt;font-weight:800;letter-spacing:.18em;color:#2b5599;
+}
+.pm-sec-title::after{content:'';flex:1;height:.4pt;background:#e0d9c9}
+table.pm-t{width:100%;border-collapse:collapse;table-layout:fixed}
+table.pm-t td{padding:1mm 0;border-bottom:.4pt solid #e6ebf2;vertical-align:top}
+table.pm-t tr:first-child td{border-top:.6pt solid #cfd8e6}
+table.pm-t td.n{width:7.5mm;font-size:6.4pt;font-weight:800;color:#3a6fc4;padding-top:.8mm}
+table.pm-t td.h{width:24mm;font-size:6.9pt;font-weight:800;color:#22324b;padding-right:2mm}
+table.pm-t td.b{font-size:6.95pt;line-height:1.4;font-weight:500;color:#22324b}
+.pm-items{margin:0;padding:0;list-style:none}
+.pm-items .pi{display:flex;gap:1.3mm;padding:.05mm 0;line-height:1.37}
+.pm-items .pi i{flex:0 0 auto;font-style:normal;font-weight:700;color:#8d7443}
+.pm-pay{display:flex;align-items:flex-end;gap:2mm}
+.pm-pay .amount{font-size:11pt;font-weight:800;color:#0e1b2f;letter-spacing:.01em}
+.pm-pay .amount u{text-decoration:none;border-bottom:.8pt solid #5ea3ff;padding-bottom:.4mm}
+.pm-pay .agree{margin-left:auto;display:flex;align-items:flex-end;gap:1.4mm;font-weight:700;font-size:7.2pt}
+.pm-sign{margin-top:auto;border-top:1.1pt solid #0e1b2f;padding-top:2mm;position:relative}
+.pm-sign-head{display:flex;align-items:center;gap:2.4mm;font-size:6.2pt;font-weight:800;letter-spacing:.2em;color:#2b5599}
+.pm-sign-head::after{content:'';flex:1;height:.4pt;background:#e0d9c9}
+.pm-sign-body{display:flex;align-items:center;gap:5mm}
+.pm-sign-main{flex:1;min-width:0}
+.pm-sign-side{flex:0 0 30mm;display:flex;flex-direction:column;align-items:center;gap:.6mm}
+.pm-sign-side .pm-receipt-wrap{width:100%}
+.pm-seal-box{width:16mm;height:16mm}
+.pm-seal-box img{display:block;width:16mm;height:16mm;object-fit:contain;transform:rotate(-7deg);opacity:.92}
+.pm-date{text-align:center;font-size:8.6pt;font-weight:800;letter-spacing:.08em;margin:1.6mm 0 2mm;color:#0e1b2f}
+.pm-sign-row{display:flex;align-items:flex-end;gap:1.6mm;font-size:8.2pt;font-weight:700;margin-top:1.7mm;white-space:nowrap;color:#14202f}
+.pm-sign-row .cap{font-weight:800}
+.pm-sign-row .nm{min-width:17mm;text-align:center;letter-spacing:.3em;padding-left:.3em;font-weight:800}
+.pm-underline{flex:1;border-bottom:.6pt solid #9aa8bd;height:0;margin:0 2mm 2.4mm}
+.pm-receipt{position:relative;width:100%;height:8.6mm;display:flex;align-items:flex-end;justify-content:center;color:#b6bec9;font-weight:700;font-size:7.6pt;letter-spacing:.06em;white-space:nowrap}
+.pm-receipt .pm-rc-guide{display:block}
+.pm-receipt img{position:absolute;left:0;right:0;top:0;width:100%;height:5.8mm;object-fit:contain}
+.pm-receipt .pm-rc-text{
+  position:absolute;left:0;right:0;top:0;height:5.8mm;display:flex;align-items:center;justify-content:center;
+  color:#12203a;font-family:var(--serif);font-weight:700;font-size:8pt;letter-spacing:.1em;transform:rotate(-.9deg);
+}
+.pm-receipt.text .pm-rc-guide{opacity:0}
+.pm-sign-row .pm-nm-wrap{position:relative;min-width:17mm;text-align:center}
+.pm-sign-row .pm-nm-type{display:block;letter-spacing:.3em;padding-left:.3em;font-weight:800}
+.pm-sign-row .pm-nm-ink{position:absolute;left:-1mm;right:-1mm;top:50%;transform:translateY(-50%);width:calc(100% + 2mm);height:7mm;object-fit:contain}
+.pm-foot{
+  text-align:center;font-size:6.4pt;font-weight:600;color:#6b7c94;letter-spacing:.01em;
+  padding:1.8mm 8mm 1.6mm;border-top:.4pt solid #e6ebf2;margin:0 8mm;
+}
+
+/* ============ 무서버 서명 주고받기 (v1.1) ============ */
+.xbar{
+  display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;
+  border:1px solid rgba(96,160,255,.34);background:rgba(96,160,255,.10);
+  color:var(--gold-2);font-size:11.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap;
+  transition:background .18s,border-color .18s;
+}
+.xbar:hover{background:rgba(96,160,255,.18);border-color:rgba(96,160,255,.5)}
+.xbar .ic{font-size:13px;line-height:1}
+@media(max-width:470px){ .xbar{padding:0 10px} .xbar .lb{display:none} }
+
+.cta-card{
+  background:linear-gradient(158deg, rgba(96,160,255,.14) 0%, rgba(18,30,50,.94) 58%, rgba(14,24,41,.94) 100%);
+  border-color:rgba(96,160,255,.34);
+}
+.cta-card .card-head .num{font-size:13px;background:linear-gradient(160deg,#f7e6c4,#5ea3ff)}
+.cta-desc{font-size:12px;color:var(--muted);font-weight:600;line-height:1.65;margin:-5px 0 14px}
+.cta-row{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.cta-row{grid-template-columns:1fr 1fr}}
+.cta-row .btn{width:100%;height:48px;font-size:13.5px}
+.cta-note{margin-top:12px;font-size:11px;color:rgba(159,176,201,.78);font-weight:600;line-height:1.65}
+.cta-note b{color:var(--gold-2)}
+
+/* 근로자 서명 모드 배너 */
+.worker-banner{
+  display:none;gap:11px;align-items:flex-start;margin-bottom:14px;padding:14px 15px;border-radius:16px;
+  background:linear-gradient(160deg,rgba(62,207,142,.16),rgba(16,27,46,.92));
+  border:1px solid rgba(62,207,142,.34);box-shadow:0 12px 30px rgba(0,0,0,.28);
+}
+.worker-banner.on{display:flex}
+.worker-banner .wb-ic{font-size:19px;line-height:1.1}
+.worker-banner .wb-t{font-size:13px;font-weight:800;color:#bdffe0;letter-spacing:.01em}
+.worker-banner .wb-s{font-size:11.5px;color:#9fd7bd;font-weight:600;line-height:1.65;margin-top:4px}
+.worker-banner .wb-s b{color:#eafff6}
+.wb-x{margin-left:auto;flex:0 0 auto;width:30px;height:30px;border-radius:9px;border:1px solid rgba(62,207,142,.3);color:#bdffe0;background:rgba(62,207,142,.1);font-size:12px}
+
+/* 업주가 보낸 조건 잠금 */
+.ro-note{
+  display:flex;gap:8px;align-items:flex-start;margin:0 0 13px;padding:10px 12px;border-radius:12px;
+  font-size:11.5px;font-weight:700;line-height:1.6;
+  background:rgba(96,160,255,.09);border:1px solid rgba(96,160,255,.28);color:var(--gold-2);
+}
+.ro-note.fill{background:rgba(62,207,142,.09);border-color:rgba(62,207,142,.28);color:#a8f0cc}
+.locked input,.locked select{opacity:.72;cursor:not-allowed}
+.locked .seg label{pointer-events:none;opacity:.68}
+.locked .seg label:has(input:checked){opacity:1}
+.locked .field>label::after{content:' 🔒';font-size:10px;opacity:.8}
+
+/* 모달 */
+.modal{position:fixed;inset:0;z-index:120;display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.modal-back{position:absolute;inset:0;background:rgba(4,9,17,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.m-card{
+  position:relative;width:100%;max-width:560px;max-height:92vh;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#16243c 0%,#0e1a2d 100%);
+  border:1px solid rgba(96,160,255,.3);border-bottom:0;
+  border-radius:22px 22px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.62);
+  animation:mUp .28s cubic-bezier(.2,.75,.2,1) both;
+}
+@media(min-width:640px){.m-card{border-radius:22px;border-bottom:1px solid rgba(96,160,255,.3);margin:auto;max-height:86vh}}
+.m-card::before{content:'';position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(96,160,255,.45),transparent)}
+@keyframes mUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.m-head{display:flex;align-items:center;gap:10px;padding:18px 18px 12px;flex:0 0 auto}
+.m-head h2{font-size:15.5px;font-weight:800;letter-spacing:.01em}
+.m-x{margin-left:auto;width:34px;height:34px;border-radius:11px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text-2);font-size:13px;flex:0 0 auto}
+.m-body{padding:0 18px 8px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto}
+.m-foot{display:flex;gap:9px;padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line-2);background:rgba(9,16,28,.92);flex:0 0 auto}
+.m-foot .btn{flex:1;height:49px;font-size:13.5px;border-radius:13px}
+.m-sec{margin:13px 0 0}
+.m-lbl{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:rgba(96,160,255,.86);text-transform:uppercase;margin-bottom:7px}
+.m-kv{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed var(--line-2);font-size:12.5px}
+.m-kv:last-child{border-bottom:0}
+.m-kv .k{color:var(--muted);font-weight:700;flex:0 0 auto}
+.m-kv .v{color:var(--text);font-weight:700;text-align:right;min-width:0;word-break:break-all}
+.m-note{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.7;margin-top:11px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.m-note b{color:var(--gold-2)}
+.m-act-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.m-act-row .btn{flex:1 1 140px;height:45px;font-size:12.5px;border-radius:12px}
+.m-code{
+  width:100%;min-height:88px;max-height:150px;resize:vertical;border-radius:12px;
+  border:1px solid rgba(255,255,255,.12);background:rgba(5,10,20,.88);color:#cfe3ff;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:1.55;
+  padding:11px 12px;outline:none;word-break:break-all;
+}
+.m-code:focus{border-color:rgba(96,160,255,.5);box-shadow:0 0 0 3px rgba(96,160,255,.1)}
+.m-count{font-size:10.5px;color:var(--muted);font-weight:700;margin-top:6px;text-align:right}
+.m-count.warn{color:#ffcf9b}
+.drop{
+  display:flex;flex-direction:column;align-items:center;gap:5px;padding:22px 16px;border-radius:14px;cursor:pointer;
+  border:1.5px dashed rgba(96,160,255,.36);background:rgba(96,160,255,.06);text-align:center;transition:.18s;
+}
+.drop:hover,.drop.over{background:rgba(96,160,255,.15);border-color:rgba(96,160,255,.66)}
+.drop .big{font-size:22px;line-height:1.1}
+.drop b{font-size:13px;color:var(--gold-2);font-weight:800}
+.drop span{font-size:11.5px;color:var(--muted);font-weight:600}
+.m-step{display:flex;gap:9px;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.65;margin-top:9px}
+.m-step i{flex:0 0 auto;width:19px;height:19px;border-radius:6px;background:rgba(96,160,255,.16);color:var(--gold-2);font-style:normal;font-weight:800;font-size:10.5px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.m-step b{color:var(--text-2)}
+
+/* 보관함 배지 · 미리보기 완료 칩 */
+.pill.ok{color:#8ff0bf;background:rgba(62,207,142,.14);border-color:rgba(62,207,142,.34)}
+.pill.gray{color:var(--muted);background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.pv-chip{
+  display:none;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:6px 11px;border-radius:999px;
+  background:rgba(62,207,142,.12);border:1px solid rgba(62,207,142,.36);color:#8ff0bf;white-space:nowrap;
+}
+.pv-chip.on{display:inline-flex;align-items:center;gap:5px}
+
+/* ============ v2.0 서버 연동 · 단순화 ============ */
+.steps3{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 14px}
+@media(min-width:560px){.steps3{grid-template-columns:repeat(3,1fr)}}
+.steps3 .st{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border-radius:12px;background:rgba(7,13,24,.5);border:1px solid var(--line-2)}
+.steps3 .st i{flex:0 0 auto;width:18px;height:18px;border-radius:6px;background:rgba(96,160,255,.18);color:var(--gold-2);font-style:normal;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.steps3 .st b{display:block;font-size:11.5px;font-weight:800;color:var(--text-2)}
+.steps3 .st span{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.45}
+
+.link-box{
+  display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:14px;
+  background:rgba(7,13,24,.72);border:1px solid rgba(96,160,255,.34);
+}
+.link-box .lk{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:var(--gold-2);word-break:break-all;line-height:1.5;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.link-box .lk b{display:block;font-family:var(--font);font-size:10.5px;font-weight:800;letter-spacing:.08em;color:rgba(159,176,201,.8);margin-bottom:3px}
+
+.key-card{background:linear-gradient(180deg,rgba(24,38,62,.94),rgba(15,25,42,.94))}
+.key-box{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.key-val{
+  flex:1 1 190px;min-width:0;height:46px;display:flex;align-items:center;padding:0 13px;border-radius:12px;
+  background:rgba(5,10,20,.8);border:1px solid rgba(255,255,255,.12);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:700;color:var(--gold-2);
+  letter-spacing:.06em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.key-box .btn{height:46px;font-size:12.5px;padding:0 14px;border-radius:12px;flex:0 0 auto}
+.key-in{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.key-in input{flex:1 1 180px;height:44px;padding:0 12px;border-radius:11px;border:1px solid rgba(255,255,255,.1);background:rgba(7,13,24,.7);outline:none;font-weight:600;font-size:13px}
+.key-in input:focus{border-color:rgba(96,160,255,.55)}
+.key-in .btn{height:44px;font-size:12.5px;border-radius:11px;padding:0 14px}
+
+.vault-sum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.vault-sum .sm{font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.03)}
+.vault-sum .sm.wait{color:var(--gold-2);border-color:rgba(96,160,255,.3);background:rgba(96,160,255,.08)}
+.vault-sum .sm.done{color:#8ff0bf;border-color:rgba(62,207,142,.32);background:rgba(62,207,142,.09)}
+.vault-sum .sm.link{margin-left:auto;color:#cfe3ff;border-color:rgba(120,170,230,.3);background:rgba(120,170,230,.08);cursor:pointer}
+
+.done-hero{text-align:center;padding:34px 18px 26px;border-radius:20px;margin-bottom:14px;
+  background:linear-gradient(160deg,rgba(62,207,142,.16),rgba(16,27,46,.94));border:1px solid rgba(62,207,142,.34);box-shadow:var(--shadow)}
+.done-hero .dh-ic{font-size:40px;line-height:1;margin-bottom:12px}
+.done-hero h2{font-size:21px;font-weight:800;color:#d9ffec;letter-spacing:.01em}
+.done-hero p{font-size:12.5px;color:#9fd7bd;font-weight:600;line-height:1.75;margin-top:9px}
+.done-hero p b{color:#eafff6}
+.done-meta{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.done-meta .dm{font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(62,207,142,.14);border:1px solid rgba(62,207,142,.3);color:#bdffe0}
+
+body.worker-mode .nav-bottom .tab[data-tab="vault"],
+body.worker-mode .nav-bottom .tab[data-tab="company"]{display:none}
+body.worker-mode .nav-bottom{display:none}
+body.worker-mode{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+body.worker-mode.has-dock{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+body.worker-mode .cta-card{display:none}
+body.worker-mode .topbar .year-chip{display:none}
+body.worker-mode .mine-strip{display:flex}
+.mine-strip{display:none;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--muted);margin:-4px 2px 10px;line-height:1.5}
+.mine-strip b{color:var(--gold-2)}
+
+.sb-line{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:700;color:rgba(159,176,201,.62);margin:2px 4px 0}
+.sb-line .dotb{width:6px;height:6px;border-radius:50%;background:var(--eme);box-shadow:0 0 8px rgba(62,207,142,.7)}
+.sb-line.bad .dotb{background:var(--red);box-shadow:0 0 8px rgba(224,87,106,.7)}
+
+/* ============ 인쇄 ============ */
+@page{ size:A4 portrait; margin:8mm; }
+@media print{
+  html,body{background:#fff!important;padding:0!important;margin:0!important;min-height:0}
+  body::before{display:none!important}
+  body{color:#000;font-size:0}
+  .splash,.topbar,.nav-bottom,.dock,#dockWorker,#toast,.warnbar,.pv-bar,.sig-card,.note-strip,.theme-pick,
+  #modalWrap,.worker-banner,.cta-card,.app-footer,.panel:not(#panel-preview){display:none!important}
+  main{max-width:none;margin:0;padding:0}
+  #panel-preview{display:block!important;animation:none!important}
+  .sheet-wrap{
+    background:#fff!important;padding:0!important;border-radius:0!important;border:0!important;
+    box-shadow:none!important;overflow:visible!important;height:auto!important;
+  }
+  .sheet{
+    width:194mm!important;transform:none!important;box-shadow:none!important;margin:0!important;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .sheet-inner{min-height:0!important}
+  .sheet,.seal,.sig-slot img,.receipt img,.seal-box img,.pm-seal-box img,.pm-seal{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet.premium,.pm,.pm-band,.pm-card,.pm-card-label,.pm-tag,.pm-body{background-color:#fff}
+  .sheet.premium,.pm-band,.pm-card,.pm-card-label,.pm-tag,.pm-seal,.pm-body,
+  .pm-sign,.pm-sec-title,.pm-kv,table.pm-t,table.pm-t td{
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+  }
+  tr,td,.ol li,.pi{page-break-inside:avoid}
+}
+@media(max-width:520px){
+  .sh-title{letter-spacing:.1em}
+  .pad canvas{height:100px}
+  .pad-hint{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= 로딩(스플래시) ================= -->
+<div class="splash" id="splash" role="status" aria-label="불러오는 중">
+  <div class="sp-inner">
+    <div class="sp-mark">
+      <svg viewBox="0 0 100 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g fill="none" stroke="#9cc4ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="27" cy="31" r="16.2"/>
+        <path d="M27 8.2V12.6M46.2 15.6l-3.1 3.1M49.5 31h-4.4M15.9 42.8l3.1-3.1M8.6 31h4.4M15.9 19.2l3.1 3.1"/>
+        <path d="M50.5 50.5H81L74 71.8c-.7 2.3-2.6 3.7-5 3.7H57.5c-2.4 0-4.3-1.4-5-3.7Z"/>
+        <path d="M61.5 40.5H74V50.5"/>
+        <path d="M64.8 31.5h6.4v9"/>
+        <path d="M59.5 44v22"/>
+        <path d="M13 80.5c3.6-3.4 7.4-3.4 11 0s7.4 3.4 11 0 7.4-3.4 11 0 7.4 3.4 11 0 7.4-3.4 11 0"/>
+        <path d="M21.5 89.5c3.6-3.4 7.4-3.4 11 0s7.4 3.4 11 0 7.4-3.4 11 0 7.4 3.4 11 0"/>
+      </g>
+      </svg>
+    </div>
+    <div class="sp-eyebrow">Sewang ENG · Contract Suite</div>
+    <h1 class="sp-title">전자 근로계약서</h1>
+    <div class="sp-rule"><span></span></div>
+    <div class="sp-sub">현장직 모바일 계약 · 전자서명 · PDF</div>
+    <div class="sp-bar"><i></i></div>
+    <div class="sp-load">LOADING</div>
+  </div>
+  <div class="sp-foot">제작: <b>NJo Labs</b></div>
+</div>
+
+<!-- ================= 헤더 ================= -->
+<header class="topbar">
+  <div class="topbar-in">
+    <span class="monogram" id="brandMark"></span>
+    <div>
+      <div class="brand-title">세왕ENG 전자 근로계약서</div>
+      <div class="brand-sub">현장직 계약 · v1.0</div>
+    </div>
+    <span class="topbar-spacer"></span>
+    <span class="year-chip" id="yearChip">2026</span>
+  </div>
+</header>
+
+<main>
+  <div class="worker-banner" id="workerBanner" role="status"></div>
+
+  <div class="warnbar" id="warnbar">
+    <span>⚠️</span>
+    <span id="warnbarTxt">이 브라우저에서는 자동 저장이 제한됩니다. 계약서를 보관하려면 <b>설정 → 백업 내보내기</b>를 사용하세요.</span>
+  </div>
+
+  <!-- ================= 새 계약 ================= -->
+  <section class="panel active" id="panel-form" role="tabpanel">
+    <div class="card cta-card" id="ctaSign">
+      <div class="card-head">
+        <span class="num">📤</span><h2>서명 링크 하나로 끝</h2>
+        <span class="hint">자동 전달</span>
+      </div>
+      <p class="cta-desc">계약 조건만 적고 <b>서명 링크 만들기</b>를 누르세요. 근로자에게 보낼 링크가 만들어지고, 근로자가 서명하면 <b>보관함에 자동으로</b> 서명 완료로 표시됩니다. 파일이나 코드를 주고받지 않습니다.</p>
+      <div class="steps3">
+        <div class="st"><i>1</i><div><b>계약 조건 작성</b><span>아래 항목만 채우면 됩니다</span></div></div>
+        <div class="st"><i>2</i><div><b>링크 복사 · 카톡 전송</b><span>한 번 누르면 링크가 복사됩니다</span></div></div>
+        <div class="st"><i>3</i><div><b>서명 자동 수령</b><span>보관함에서 바로 확인 · PDF</span></div></div>
+      </div>
+      <button class="btn btn-primary" id="btnMakeLink" style="width:100%">📤 서명 링크 만들기</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="num">01</span><h2>근로자 (을)</h2>
+        <span class="hint">필수 2항목</span>
+      </div>
+      <div class="ro-note fill" id="workerFillNote" hidden>✍️ 업주가 보낸 요청입니다. <b>빈 항목(성명·주민번호·주소·연락처·계좌)</b>을 채워 주세요.</div>
+      <div class="grid two">
+        <div class="field">
+          <label for="wName">성명 <span class="req">*</span></label>
+          <input id="wName" type="text" autocomplete="name" placeholder="예) 홍길동" data-k="name">
+        </div>
+        <div class="field">
+          <label for="wRrn">주민등록번호</label>
+          <input id="wRrn" type="text" inputmode="numeric" placeholder="000000-0000000" data-k="rrn" data-mask="rrn">
+        </div>
+      </div>
+      <div class="grid" style="margin-top:12px">
+        <div class="field">
+          <label for="wAddr">소재지</label>
+          <input id="wAddr" type="text" autocomplete="street-address" placeholder="예) 경상남도 거제시 옥포로 12길 8, 201호" data-k="addr">
+        </div>
+      </div>
+      <div class="grid two" style="margin-top:12px">
+        <div class="field">
+          <label for="wPhone">휴대폰번호</label>
+          <input id="wPhone" type="tel" inputmode="tel" placeholder="010-0000-0000" data-k="phone" data-mask="phone">
+        </div>
+        <div class="field">
+          <label for="wEmail">이메일주소</label>
+          <input id="wEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" data-k="email">
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="cardTerms">
+      <div class="card-head">
+        <span class="num">02</span><h2>계약 조건 · 1~9항</h2>
+        <span class="hint">일당 필수</span>
+      </div>
+      <div class="ro-note" id="termLockNote" hidden>🔒 업주가 보낸 계약 조건입니다. 수정할 수 없으며, 변경이 필요하면 업주에게 요청하세요.</div>
+
+      <div class="grid two">
+        <div class="field">
+          <label for="cStart">계약 시작일</label>
+          <input id="cStart" type="date" data-k="start">
+        </div>
+        <div class="field">
+          <label for="cEnd">계약 종료일</label>
+          <input id="cEnd" type="date" data-k="end">
+        </div>
+      </div>
+      <div class="row-inline" style="margin-top:11px">
+        <label class="check" id="openEndLabel">
+          <input type="checkbox" id="cOpen" data-k="openEnded">
+          <span>기간 제한 없음</span>
+        </label>
+        <span id="periodHint" style="font-size:11.5px;color:var(--muted);font-weight:600">기간을 비우면 계약일만 표기됩니다.</span>
+      </div>
+
+      <div class="grid" style="margin-top:13px">
+        <div class="field">
+          <label for="cPlace">근무장소</label>
+          <input id="cPlace" type="text" placeholder="예) 거제시 삼성중공업 내" data-k="workplace">
+          <span class="sub">회사 소재지와 별도로 기재 · 비우면 “갑 소속 사업장”으로 표기</span>
+        </div>
+        <div class="field">
+          <label for="cDuty">담당직무 <span class="req">*</span></label>
+          <input id="cDuty" type="text" placeholder="예) 선박 구성품 조립·가공 (현장직)" data-k="duty" list="dutyList">
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:13px">
+        <label>근무형태</label>
+        <div class="seg" id="segType">
+          <label><input type="radio" name="wtype" value="전일제" data-k="workType" checked><span>전일제</span></label>
+          <label><input type="radio" name="wtype" value="2교대" data-k="workType"><span>2교대</span></label>
+          <label><input type="radio" name="wtype" value="기타" data-k="workType"><span>기타</span></label>
+        </div>
+      </div>
+
+      <div class="grid two" style="margin-top:13px">
+        <div class="field">
+          <label for="cWage">일당 (원) <span class="req">*</span></label>
+          <input id="cWage" type="text" inputmode="numeric" placeholder="예) 115,000" data-k="wage" data-mask="won">
+          <div class="wage-badge" id="wageBadge"></div>
+        </div>
+        <div class="field">
+          <label for="cDate">작성일</label>
+          <input id="cDate" type="date" data-k="date">
+          <span class="sub">오늘 날짜로 자동 입력됩니다.</span>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:13px">
+        <div class="field">
+          <label for="cPayDay">급여 지급일 <span style="font-size:10.5px;color:var(--muted);font-weight:700">(선택)</span></label>
+          <input id="cPayDay" type="text" placeholder="예) 매월 10일" data-k="payDay">
+          <span class="sub">급여일은 바뀔 수 있어 고정하지 않습니다 · 비워 두면 계약서에 <b>“별도로 정하는 날”</b>로 표기됩니다.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="num">03</span><h2>급여 계좌</h2>
+      </div>
+      <div class="grid two">
+        <div class="field">
+          <label for="cBank">은행</label>
+          <input id="cBank" type="text" placeholder="예) 국민은행" data-k="bank" list="bankList">
+          <datalist id="bankList">
+            <option value="국민은행"></option><option value="신한은행"></option><option value="우리은행"></option>
+            <option value="하나은행"></option><option value="농협은행"></option><option value="기업은행"></option>
+            <option value="부산은행"></option><option value="경남은행"></option><option value="카카오뱅크"></option>
+            <option value="토스뱅크"></option><option value="케이뱅크"></option><option value="새마을금고"></option>
+          </datalist>
+        </div>
+        <div class="field">
+          <label for="cAcct">계좌번호</label>
+          <input id="cAcct" type="text" inputmode="numeric" placeholder="000-000-000000" data-k="account">
+        </div>
+      </div>
+      <div class="grid" style="margin-top:12px">
+        <div class="field">
+          <label for="cHolder">예금주</label>
+          <input id="cHolder" type="text" placeholder="근로자와 동일하면 비워두세요" data-k="holder">
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-ghost" id="btnNewDraft">🆕 새로 쓰기</button>
+      <button class="btn btn-ghost" id="btnSample">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+        샘플 채우기
+      </button>
+      <button class="btn btn-primary" id="btnPreview">
+        <span id="btnPreviewLb">미리보기 · A4 확인</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= 미리보기 ================= -->
+  <section class="panel" id="panel-preview" role="tabpanel">
+    <div class="pv-bar">
+      <button class="btn btn-ghost" id="btnBack">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        입력
+      </button>
+      <button class="btn btn-ghost" id="btnZoom">실제 크기</button>
+      <button class="btn btn-ghost" id="btnClearSigs">서명 지우기</button>
+      <button class="btn btn-soft" id="btnRecLink" hidden>🔗 내 링크 다시 보기</button>
+      <span class="spacer"></span>
+      <span class="pv-chip" id="pvSigned"></span>
+      <span class="pv-state" id="pvState">미서명</span>
+    </div>
+    <div class="note-strip">
+      <span>💡</span>
+      <span><b>PDF 저장 / 인쇄</b> → 인쇄 대화상자에서 대상 <b>“PDF로 저장”</b>을 고르면 A4 한 장으로 저장됩니다.</span>
+    </div>
+
+    <div class="theme-pick" role="radiogroup" aria-label="출력 양식">
+      <button class="tp" role="radio" aria-checked="true" data-theme="official">
+        <span class="sw o"></span>
+        <span class="tt">
+          <b>공식 세왕ENG 원본 양식</b>
+          <i>흰 종이 · 검정 표 · 원본 그대로</i>
+        </span>
+        <span class="tick">✓</span>
+      </button>
+      <button class="tp" role="radio" aria-checked="false" data-theme="premium">
+        <span class="sw p"></span>
+        <span class="tt">
+          <b>고급 디자인 양식</b>
+          <i>네이비 · 블루 프리미엄 서식</i>
+        </span>
+        <span class="tick">✓</span>
+      </button>
+    </div>
+
+    <div class="sig-card" id="sigCard">
+      <div class="sig-card-head">
+        <h2>작성 · 이름과 서명</h2>
+        <span class="hint" id="sigCount">0/4</span>
+      </div>
+
+      <div class="name-step" id="nameStep">
+        <div class="ns-head"><span class="n">1</span><span class="t">성명 입력</span><span class="ns-ok" id="nsOk">표 인쇄</span></div>
+        <input id="pvName" type="text" autocomplete="name" placeholder="예) 홍길동">
+        <div class="ns-note">계약서 <b>상단 근로자 성명</b>에 이 이름이 인쇄됩니다. 하단 <b>(을) 근로자</b>에는 아래에서 <b>손글씨</b>로 직접 써 주세요.</div>
+      </div>
+
+      <div class="pads">
+        <div class="pad" data-pad="name">
+          <div class="pad-head"><span class="n">②</span><span class="t">자필 성명</span><span class="ok">✓</span><button class="pad-clear" data-clear="name">지우기</button></div>
+          <div class="pad-paper"><span class="tick-b"></span><canvas id="padName"></canvas><span class="pad-baseline"></span></div>
+          <div class="pad-hint">계약서 하단 <b>(을) 근로자 :</b> 자리에 손글씨 이름</div>
+        </div>
+        <div class="pad" data-pad="worker">
+          <div class="pad-head"><span class="n">③</span><span class="t">근로자 서명 (인/서명)</span><span class="ok">✓</span><button class="pad-clear" data-clear="worker">지우기</button></div>
+          <div class="pad-paper"><span class="tick-b"></span><canvas id="padWorker"></canvas><span class="pad-baseline"></span></div>
+          <div class="pad-hint">계약서 하단 <b>(인/서명)</b> 자리에 서명</div>
+        </div>
+        <div class="pad" data-pad="agree">
+          <div class="pad-head"><span class="n">①</span><span class="t">7항 임금 동의확인</span><span class="ok">✓</span><button class="pad-clear" data-clear="agree">지우기</button></div>
+          <div class="pad-paper"><span class="tick-b"></span><canvas id="padAgree"></canvas><span class="pad-baseline"></span></div>
+          <div class="pad-hint">7항 <b>동의확인 (인/서명)</b> 자리 · 일당 금액 확인 후</div>
+        </div>
+
+        <div class="pad receipt-pad" data-pad="receipt" id="receiptPad">
+          <div class="pad-head"><span class="n">④</span><span class="t">"사본 수령함" 기입</span><span class="ok">✓</span><button class="pad-clear" data-clear="receipt">지우기</button></div>
+          <div class="rc-tabs" role="tablist" aria-label="사본 수령함 입력 방식">
+            <button class="rc-tab on" data-rcmode="text" role="tab" aria-selected="true">✒️ 글자로 기입</button>
+            <button class="rc-tab" data-rcmode="ink" role="tab" aria-selected="false">✍️ 손글씨로 쓰기</button>
+          </div>
+          <div class="rc-text-wrap" id="rcTextWrap">
+            <input id="rcText" type="text" placeholder="직접 입력" aria-label="사본 수령함 기입 문구">
+            <button class="rc-stamp" id="rcStamp">사본 수령함</button>
+          </div>
+          <div class="pad-paper" id="rcPadPaper" hidden><span class="tick-b"></span><canvas id="padReceipt"></canvas><span class="pad-baseline"></span></div>
+          <div class="pad-hint">글자로 기입하거나 손글씨로 직접 쓰세요 · 계약서 하단 <b>"사본 수령함"</b> 칸에 찍힙니다.</div>
+        </div>
+      </div>
+
+      <button class="opt-toggle" id="ceoToggle">＋ (갑) 대표이사 서명 직접 쓰기 (선택)</button>
+      <div class="pad opt-pad" data-pad="ceo" id="ceoPadWrap" hidden>
+        <div class="pad-head"><span class="n">+</span><span class="t">(갑) 대표이사 서명</span><span class="ok">✓</span><button class="pad-clear" data-clear="ceo">지우기</button></div>
+        <div class="pad-paper"><span class="tick-b"></span><canvas id="padCeo"></canvas><span class="pad-baseline"></span></div>
+        <div class="pad-hint">직인과 함께 <b>대표이사 (인/서명)</b> 자리에 찍힙니다.</div>
+      </div>
+    </div>
+
+    <div class="sheet-wrap" id="sheetWrap">
+      <div class="sheet" id="sheet"></div>
+    </div>
+  </section>
+
+  <!-- ================= 제출 완료 (근로자) ================= -->
+  <section class="panel" id="panel-done" role="tabpanel">
+    <div class="done-hero">
+      <div class="dh-ic">✅</div>
+      <h2>제출 완료!</h2>
+      <p id="doneDesc">사장님께 자동 전달되었습니다.<br>따로 파일을 보내거나 확인을 기다릴 필요가 없습니다.</p>
+      <div class="done-meta" id="doneMeta"></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="btnDonePdf" style="flex:1 1 100%">🖨 내 사본 PDF 저장 / 인쇄</button>
+      <button class="btn btn-ghost" id="btnDoneSheet" style="flex:1 1 100%">📄 계약서 다시 보기</button>
+    </div>
+    <p class="fine" id="doneFine">서명한 계약서 사본은 언제든 다시 열어 저장할 수 있습니다. 화면을 닫아도 서명 내용은 사업주 보관함에 전달되어 있습니다.</p>
+  </section>
+
+  <!-- ================= 보관함 ================= -->
+  <section class="panel" id="panel-vault" role="tabpanel">
+    <div class="vault-tools">
+      <input type="search" id="vSearch" placeholder="근로자 이름 · 직무로 찾기">
+      <button class="btn btn-ghost" id="btnVaultReload">🔄 새로고침</button>
+    </div>
+    <div class="vault-sum" id="vaultSum"></div>
+    <div class="v-list" id="vList"></div>
+    <p class="fine">기기를 바꿀 때 쓰는 <b>사업주 코드</b>는 <b>설정</b> 탭에서 확인할 수 있습니다. 근로자가 서명하면 이 목록이 자동으로 갱신됩니다.</p>
+  </section>
+
+  <!-- ================= 회사 설정 ================= -->
+  <section class="panel" id="panel-company" role="tabpanel">
+    <div class="card">
+      <div class="card-head"><span class="num">A</span><h2>회사 정보</h2><span class="hint">자동 반영</span></div>
+      <div class="grid">
+        <div class="field">
+          <label for="coName">업체명</label>
+          <input id="coName" type="text" data-ck="name">
+        </div>
+        <div class="grid two">
+          <div class="field">
+            <label for="coCeo">대표자</label>
+            <input id="coCeo" type="text" data-ck="ceo">
+          </div>
+          <div class="field">
+            <label for="coBizNo">사업자 등록 번호</label>
+            <input id="coBizNo" type="text" data-ck="bizNo" data-mask="bizno">
+          </div>
+        </div>
+        <div class="field">
+          <label for="coAddr">소재지 (사업자등록)</label>
+          <input id="coAddr" type="text" data-ck="addr">
+        </div>
+        <div class="grid two">
+          <div class="field">
+            <label for="coPhone">연락처</label>
+            <input id="coPhone" type="tel" data-ck="phone" data-mask="phone">
+          </div>
+          <div class="field">
+            <label for="coFax">팩스</label>
+            <input id="coFax" type="tel" data-ck="fax">
+          </div>
+        </div>
+        <div class="field">
+          <label for="coWorkplace">기본 근무지 (취업장소)</label>
+          <input id="coWorkplace" type="text" data-ck="workplace">
+          <span class="sub">회사 소재지와 별도 항목입니다. 새 계약서의 ‘근무장소’에 기본값으로 들어갑니다.</span>
+        </div>
+        <div class="field">
+          <label for="coBizType">사업의 종류</label>
+          <input id="coBizType" type="text" data-ck="bizType">
+        </div>
+        <div class="field">
+          <label>대표이사 직인</label>
+          <span class="sub">등록된 법인 인감 · 수정 불가</span>
+        </div>
+      </div>
+      <div class="seal-preview">
+        <span id="sealPrev"></span>
+        <span class="sp-txt">계약서 (갑) 대표이사 서명란에<br>붉은 법인 직인으로 찍힙니다.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="num">B</span><h2>조항 문구</h2></div>
+      <div class="switch">
+        <div class="txt">
+          <b>표준(근로기준법 친화) 조항</b>
+          <span>연장근로 가산수당 · 퇴직금 지급기한 · 해고 절차 · 손해배상 한도를 법령에 맞게 다듬습니다.</span>
+        </div>
+        <button class="tgl" id="tglMode" role="switch" aria-checked="false" aria-label="표준 조항 사용"></button>
+      </div>
+      <div class="grid" style="margin-top:13px">
+        <div class="field">
+          <label>현재 모드</label>
+          <div id="modeText" style="font-size:12.5px;font-weight:700;color:var(--gold-2)">원문 조항 (세왕ENG 양식)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card key-card">
+      <div class="card-head"><span class="num">C</span><h2>내 사업주 코드</h2><span class="hint">기기 백업용</span></div>
+      <p class="cta-desc" style="margin:0 0 12px">이 코드가 내 보관함 열쇠입니다. 휴대폰을 바꿔도 이 코드를 입력하면 보관함이 그대로 복구됩니다. <b>다른 사람과 공유하지 마세요.</b></p>
+      <div class="key-box">
+        <span class="key-val" id="ownerKeyVal">—</span>
+        <button class="btn btn-ghost" id="btnKeyCopy">📋 복사</button>
+      </div>
+      <div class="key-in">
+        <input id="ownerKeyIn" type="text" placeholder="다른 기기의 사업주 코드 붙여넣기" autocomplete="off" spellcheck="false">
+        <button class="btn btn-ghost" id="btnKeyApply">이 코드로 복구</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="num">D</span><h2>백업 파일</h2><span class="hint">선택</span></div>
+      <p class="cta-desc" style="margin:0 0 4px">서버 보관과 별개로 내 기기에 계약서 목록을 파일로 저장할 수 있습니다.</p>
+      <div class="cta-row">
+        <button class="btn btn-ghost" id="btnExport">⬇️ 백업 내보내기</button>
+        <button class="btn btn-ghost" id="btnImport">⬆️ 백업 가져오기</button>
+      </div>
+      <input type="file" id="fileImport" accept="application/json,.json" hidden>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-ghost" id="btnCoReset">기본값으로</button>
+      <button class="btn btn-primary" id="btnCoSave">회사 설정 저장</button>
+    </div>
+    <p class="fine">
+      계약서는 서버에 안전하게 보관되며, 링크를 받은 근로자만 그 계약서 한 건을 열어볼 수 있습니다.
+      입력한 <b>주머니 정보 · 계좌 · 사업주 코드</b>는 이 기기 브라우저 저장소에도 함께 남습니다.
+      계약서는 <b>A4 한 장</b>으로 인쇄·저장되며, 흰 종이·검정 표·붉은 법인 직인 그대로 출력됩니다.
+    </p>
+  </section>
+
+  <footer class="app-footer">
+    <div class="fline"></div>
+    <div class="ftxt">세왕ENG 전자 근로계약서 · v1.0</div>
+    <div class="fmake">제작: <b>NJo Labs</b></div>
+    <div class="ftxt" style="letter-spacing:.06em;text-transform:none;font-weight:600">서명 링크 · 자동 전달 · 서버 보관</div>
+  </footer>
+</main>
+
+<!-- ================= 하단 탭바 ================= -->
+<nav class="nav-bottom" role="tablist" aria-label="메뉴">
+  <div class="nav-in">
+    <button class="tab" role="tab" data-tab="form" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span class="tlb">새 계약</span>
+    </button>
+    <button class="tab" role="tab" data-tab="preview" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+      <span class="tlb">미리보기</span>
+    </button>
+    <button class="tab" role="tab" data-tab="vault" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg>
+      <span class="tlb">보관함</span> <span class="dot" id="vaultDot">0</span>
+    </button>
+    <button class="tab" role="tab" data-tab="company" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7.5 19l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3 13.6H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 7.5l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9.3A1.6 1.6 0 0 0 10 3.6V3a2 2 0 1 1 4 0v.1A1.6 1.6 0 0 0 15.5 4.6l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1h.5a2 2 0 1 1 0 4H21a1.6 1.6 0 0 0-1.5 1Z"/></svg>
+      <span class="tlb">설정</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ================= 도크 ================= -->
+<div class="dock" id="dock">
+  <div class="dock-in">
+    <button class="btn btn-ghost save" id="btnPrint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+      PDF · 인쇄
+    </button>
+    <button class="btn btn-primary" id="btnMakeLink2">📤 서 명 링 크 만들 기</button>
+  </div>
+</div>
+
+<!-- ================= 근로자 모드 도크 ================= -->
+<div class="dock" id="dockWorker">
+  <div class="dock-in">
+    <button class="btn btn-ghost save" id="btnWorkerPrint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+      내 사본
+    </button>
+    <button class="btn btn-primary" id="btnWorkerSubmit">✅ 서명 완료 및 제출</button>
+  </div>
+</div>
+
+<!-- ================= 모달 ================= -->
+<div class="modal" id="modalWrap" aria-hidden="true">
+  <div class="modal-back" id="modalBack"></div>
+  <div class="m-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-head">
+      <h2 id="mTitle">서명 요청</h2>
+      <button class="m-x" id="mClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="m-body" id="mBody"></div>
+    <div class="m-foot" id="mFoot"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<datalist id="dutyList">
+  <option value="선박 구성품 조립·가공 (현장직)"></option>
+  <option value="선박 블록 용접"></option>
+  <option value="도장·표면처리"></option>
+  <option value="현장 자재 관리"></option>
+  <option value="생산 보조"></option>
+</datalist>
+
+<script>
+'use strict';
+/* =====================================================================
+   (주)세왕이엔지 전자 근로계약서 — 단일 파일 오프라인 앱
+   ===================================================================== */
+const KEY_COMPANY = 'sewang.company.v1';
+const KEY_LIST    = 'sewang.contracts.v1';
+const MIN_WAGE    = 10320;      // 2026년 적용 최저임금 (고용노동부 고시 제2025-47호)
+const GONGSU_H    = 9.5;        // 1공수 = 기본 8h + 연장 1h
+const MIN_DAY     = Math.round(MIN_WAGE * GONGSU_H);   // 98,040원
+
+const DEFAULT_COMPANY = {
+  name:'주식회사 세왕이엔지',
+  bizType:'선박 구성 부분품 제조업, 재생수지, 도소매',
+  addr:'경상남도 거제시 거제대로 3370(아주동, 한화오션)',
+  ceo:'이기철',
+  bizNo:'612-81-27039',
+  phone:'010-3599-8059',
+  fax:'055-687-4888',
+  workplace:'거제시 삼성중공업 내',   // 근무지(취업장소) — 회사 소재지와 별도 항목
+  mode:'original'          // original | standard
+};
+
+/* 대표이사 법인 인감 (투명 배경 PNG, 512×512, data URL) */
+const SEAL_SRC = 'data:image/png;base64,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';
+
+/* ---------- 저장소 (file:// 환경에서도 안전) ---------- */
+const Store = (function(){
+  let usable = true, mem = {};
+  try { localStorage.setItem('__sewang_t','1'); localStorage.removeItem('__sewang_t'); }
+  catch(e){ usable = false; }
+  return {
+    get(k, d){
+      if(!usable){ return (k in mem) ? JSON.parse(mem[k]) : d; }
+      try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; }
+    },
+    set(k, v){
+      const s = JSON.stringify(v);
+      if(!usable){ mem[k] = s; return false; }
+      try{ localStorage.setItem(k, s); return true; }
+      catch(e){ usable = false; mem[k] = s; return false; }
+    },
+    ok(){ return usable; }
+  };
+})();
+
+/* ---------- 유틸 ---------- */
+const $  = (s, root=document) => root.querySelector(s);
+const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
+const esc = (s) => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won = (n) => (n===''||n==null||isNaN(n)) ? '' : Number(n).toLocaleString('ko-KR');
+const num = (v) => { const n = Number(String(v).replace(/[^\d.-]/g,'')); return isFinite(n) ? n : 0; };
+const pad2 = (n) => String(n).padStart(2,'0');
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; };
+function parseISO(iso){ if(!iso) return null; const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso); if(!m) return null;
+  return {y:+m[1], m:+m[2], d:+m[3]}; }
+function daysBetween(a,b){ const p=parseISO(a), q=parseISO(b); if(!p||!q) return 0;
+  return Math.round((Date.UTC(q.y,q.m-1,q.d) - Date.UTC(p.y,p.m-1,p.d)) / 86400000); }
+function monthCount(a,b){ const d = daysBetween(a,b); if(!d || d < 0) return ''; return Math.max(1, Math.round(d/30.4375)); }
+function shortDate(iso){ const p = parseISO(iso); return p ? `${p.y}.${pad2(p.m)}.${pad2(p.d)}` : ''; }
+
+function toast(msg, ms=2100){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('on'), ms);
+}
+
+/* ---------- 상태 ---------- */
+let company = Object.assign({}, DEFAULT_COMPANY, Store.get(KEY_COMPANY, {}));
+let draft = blankDraft();
+let saved = Store.get(KEY_LIST, []);
+const sigs = { agree:null, name:null, worker:null, ceo:null, receipt:null };
+let receiptMode = 'text';      // text | ink
+let receiptText = '';          // 사본 수령함 글자 기입
+
+function blankDraft(){
+  return {
+    name:'', rrn:'', addr:'', phone:'', email:'',
+    start:'', end:'', openEnded:false,
+    workplace:(company && company.workplace) || '거제시 삼성중공업 내',
+    duty:'', workType:'전일제',
+    wage:'', payDay:'', bank:'', account:'', holder:'',
+    date: todayISO()
+  };
+}
+
+/* ---------- 세왕ENG 로고 / 직인 SVG ---------- */
+const SEWANG_MARK = (c) => `<g fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="27" cy="31" r="16.2"/>
+        <path d="M27 8.2V12.6M46.2 15.6l-3.1 3.1M49.5 31h-4.4M15.9 42.8l3.1-3.1M8.6 31h4.4M15.9 19.2l3.1 3.1"/>
+        <path d="M50.5 50.5H81L74 71.8c-.7 2.3-2.6 3.7-5 3.7H57.5c-2.4 0-4.3-1.4-5-3.7Z"/>
+        <path d="M61.5 40.5H74V50.5"/>
+        <path d="M64.8 31.5h6.4v9"/>
+        <path d="M59.5 44v22"/>
+        <path d="M13 80.5c3.6-3.4 7.4-3.4 11 0s7.4 3.4 11 0 7.4-3.4 11 0 7.4 3.4 11 0 7.4-3.4 11 0"/>
+        <path d="M21.5 89.5c3.6-3.4 7.4-3.4 11 0s7.4 3.4 11 0 7.4-3.4 11 0 7.4 3.4 11 0"/>
+      </g>`;
+
+function logoMark(color, cls){
+  return `<svg class="${cls || 'mono-mark'}" viewBox="0 0 100 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${SEWANG_MARK(color || '#8fbcff')}</svg>`;
+}
+
+function logoSVG(){
+  return `<svg class="sh-logo" viewBox="0 0 300 62" xmlns="http://www.w3.org/2000/svg" aria-label="주식회사 세왕이엔지">
+    <g transform="translate(0,1) scale(.6)">${SEWANG_MARK('#1f3f8f')}</g>
+    <text x="66" y="34" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="29"
+          font-weight="900" letter-spacing="-1.4" fill="#12235c">(주)세왕이엔지</text>
+    <text x="67" y="49" font-family="Arial,Helvetica,sans-serif" font-size="9.6"
+          font-weight="700" letter-spacing="3.1" fill="#5c6f8f">SEWANG ENG</text>
+  </svg>`;
+}
+
+function sealImg(size, cls){
+  const dim = size ? ` width="${size}" height="${size}"` : '';
+  return `<img class="seal-img${cls ? ' ' + cls : ''}" src="${SEAL_SRC}" alt="주식회사 세왕이엔지 대표이사 직인"${dim} draggable="false">`;
+}
+
+/* ---------- 조항 문구 ---------- */
+const CLAUSE_ORIGINAL = {
+  note7: '※본 계약의 일급은 매일 단위 근무(일용직)으로서 기본 일 8시간 외 1시간 추가연장을 기본 1공수로 산정하여 지급하며, 기본급 및 기타 법정 제수당을 모두 포함하여 상호 합의하에 책정하였음에 동의한다.',
+  pay2: '※임금 지급일이 휴일인 경우에는 전일 지급하며, 퇴직 시 급여는 근로기준법이 정한 기한(14일) 내에 지급한다.',
+  fireLead: '"을"이 다음 각 호 및 취업규칙 제 67조에 해당하는 경우 "갑"은 "을"을 해고할 수 있다.',
+  fire: [
+    '정기 또는 수시 검진 결과 취업 부적격자로 판단되었을 때.',
+    '상사의 정당한 지시를 불이행하거나 도박, 폭행, 선동, 작업거부, 작업장 무단이탈 및 업무상 비밀을 누설하여 회사에 손해를 끼쳤을 때.',
+    '"을"의 고의 또는 중대한 과실로 회사의 경영이나 작업에 막대한 지장을 초래하거나 재산상의 손해를 입혔을 때.',
+    '근로계약기간 만료 시 또는 현장의 작업량 감소로 회사 운영상 부득이 감원이 필요할 때.',
+    '정당한 사유 없이 월간 7일 이상 또는 연속 4일 이상 무단 결근을 하였을 시.',
+    '취업규칙 제67조(해고) 해당자 및 기타 사회 통념상 근로를 계속할 수가 없다고 인정이 되는 경우.',
+    '입사 시 학력, 경력, 건강진단(대리)을 속이거나 숨기고 입사한 자.'
+  ],
+  damage: '"을"의 고의 또는 중대한 과실로 "갑"에 손해가 발생하였을 때 "을"은 이를 배상하여야 한다.',
+  etc: [
+    '퇴사 시 피복/안전화 등의 최종 수령일이 6개월 미만 시 급여에서 공제한다.',
+    '지급받은 개인 공구 및 회사 비품을 분실 시에는 전액 배상을 원칙으로 한다.',
+    '근무 중 사용하였던 모든 회사 자산을 퇴사 시에는 일괄 반납하여야 하며, 손망실 물품에 대해서는 확인 후 급여에서 공제함을 원칙으로 한다.',
+    '"갑"이 "을"의 명의로 가입한 상해 보험에 대한 일체의 권한은 "갑"에게 있으며, "을"은 이 보험과 관련하여 민·형사상 및 노동법상의 어떠한 이의나 소송을 제기하지 아니한다.',
+    '"갑"과 "을"의 형편과 사정이 계약 시와 현저한 차이가 발생되면, 당사 간 합의에 의해 근로기준법에 위배되지 않는 범위 내에서 근로계약을 조정할 수 있다.',
+    '이 계약에 명시되지 않은 사항은 노동관계법령과 "갑"의 취업규칙 및 회사의 제규정이 정하는 바에 따른다.'
+  ]
+};
+
+const CLAUSE_STANDARD = {
+  note7: '※본 계약의 일급은 1일 소정근로 8시간과 평일 연장근로 1시간(1공수 9.5시간)을 기준으로 산정하며, 연장근로에 대하여는 근로기준법 제56조에 따른 가산수당을 포함하여 지급한다. 기본급 및 기타 법정 제수당을 포함한 금액임에 동의한다.',
+  pay2: '※임금 지급일이 휴일인 경우에는 그 전일에 지급하며, 퇴직 시 급여는 퇴직일로부터 14일 이내에 지급한다.(근로기준법 제36조)',
+  fireLead: '"을"이 다음 각 호에 해당하는 경우 "갑"은 근로기준법 제26조·제27조에 따른 해고의 정당한 이유와 절차를 갖추어 해고할 수 있다.',
+  fire: [
+    '정기 또는 수시 검진 결과 취업 부적격자로 판단되었을 때.',
+    '상사의 정당한 지시를 불이행하거나 업무상 비밀을 누설하여 회사에 손해를 끼쳤을 때.',
+    '"을"의 고의 또는 중대한 과실로 회사의 경영이나 작업에 막대한 지장을 초래하거나 재산상의 손해를 입혔을 때.',
+    '근로계약기간 만료 시 또는 현장의 작업량 감소로 회사 운영상 부득이 감원이 필요할 때.',
+    '정당한 사유 없이 계속하여 4일 이상 무단 결근하였을 때.',
+    '취업규칙상 해고 사유에 해당하고 사회 통념상 근로관계를 계속하기 어렵다고 인정되는 경우.',
+    '입사 시 학력, 경력, 건강진단을 속이거나 숨기고 입사한 자.'
+  ],
+  damage: '"을"의 고의 또는 중대한 과실로 "갑"에 손해가 발생한 경우 "을"은 그 손해를 배상한다. 다만 근로기준법 제20조에 따라 손해배상액을 미리 정한 경우에는 그 금액을 초과하지 않는다.',
+  etc: [
+    '퇴사 시 피복/안전화 등은 반납을 원칙으로 하며, 급여에서 일방적으로 공제하지 않는다.',
+    '지급받은 개인 공구 및 회사 비품을 분실 시에는 전액 배상을 원칙으로 한다.',
+    '근무 중 사용하였던 모든 회사 자산을 퇴사 시에는 일괄 반납하여야 하며, 손망실 물품에 대해서는 확인 후 급여에서 공제함을 원칙으로 한다.',
+    '"갑"이 "을"의 명의로 가입한 상해 보험의 보험금은 근로기준법 제43조에 따라 전액 "을"에게 지급한다.',
+    '"갑"과 "을"의 형편과 사정이 계약 시와 현저한 차이가 발생되면, 당사 간 합의에 의해 근로기준법에 위배되지 않는 범위 내에서 근로계약을 조정할 수 있다.',
+    '이 계약에 명시되지 않은 사항은 노동관계법령과 "갑"의 취업규칙 및 회사의 제규정이 정하는 바에 따른다.'
+  ]
+};
+const clauseSet = () => (company.mode === 'standard' ? CLAUSE_STANDARD : CLAUSE_ORIGINAL);
+
+/* ---------- 계약서 렌더 ---------- */
+function sigImg(key, cls){
+  const src = sigs[key];
+  return `<span class="sig-slot ${cls||''}" data-sig="${key}"><img alt="" src="${src || BLANK_IMG}"${src?'':' style="opacity:0"'}></span>`;
+}
+const BLANK_IMG = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+
+/* 사본 수령함: 글자 기입 또는 손글씨 */
+function receiptModel(){
+  if(receiptMode === 'ink' && sigs.receipt) return {kind:'ink', img:sigs.receipt, text:''};
+  const t = String(receiptText||'').trim();
+  if(t) return {kind:'text', img:null, text:t};
+  if(sigs.receipt) return {kind:'ink', img:sigs.receipt, text:''};
+  return {kind:'none', img:null, text:''};
+}
+function receiptBlock(){
+  const r = receiptModel();
+  return `<div class="receipt ${r.kind}">
+    <span class="rc-guide">사본 수령함</span>
+    ${r.kind === 'ink' ? `<span class="rc-ink"><img alt="" src="${r.img}"></span>` : ''}
+    ${r.kind === 'text' ? `<span class="rc-text">${esc(r.text)}</span>` : ''}
+  </div>`;
+}
+function pmReceiptBlock(){
+  const r = receiptModel();
+  return `<div class="pm-receipt ${r.kind}">
+    <span class="pm-rc-guide">사본 수령함</span>
+    ${r.kind === 'ink' ? `<img alt="" src="${r.img}">` : ''}
+    ${r.kind === 'text' ? `<span class="pm-rc-text">${esc(r.text)}</span>` : ''}
+  </div>`;
+}
+
+let theme = Store.get('sewang.theme.v1','official');
+if(theme !== 'premium') theme = 'official';
+
+function buildModel(){
+  const c = draft, co = company, C = clauseSet();
+  const wageN = num(c.wage);
+  const p = parseISO(c.start), e = parseISO(c.end);
+  const months = (!c.openEnded && p && e) ? monthCount(c.start, c.end) : '';
+
+  const periodStart = p ? `${p.y}년 ${p.m}월 ${p.d}일` : '년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;월&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일';
+  let periodEnd;
+  if(c.openEnded){
+    periodEnd = `<span style="font-weight:700">기간의 정함 없음</span>`;
+  }else if(e){
+    periodEnd = `${e.y}년 ${e.m}월 ${e.d}일`;
+  }else{
+    periodEnd = '년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;월&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일';
+  }
+  const monthsCell = months !== '' ? `${months}` : '&nbsp;&nbsp;&nbsp;&nbsp;';
+
+  const wp = (c.workplace||'').trim();
+  const placeCell = `취업장소는 "갑" 소속 사업장${wp ? ` (${esc(wp)})` : ''}으로 하되 사용자의 명에 의해 조정할 수 있다.`;
+
+  const type = c.workType || '전일제';
+  const mark = (v) => type === v ? '■' : '□';
+
+  const duty = (c.duty||'').trim();
+  const payDay = (c.payDay||'').trim();
+  const payLine = payDay
+    ? `매월 1일부터 말일까지의 임금을 ${esc(payDay)}에 지급한다.`
+    : '매월 1일부터 말일까지의 임금을 근로자와 별도로 정하는 날에 지급한다.';
+  const name = (c.name||'').trim();
+  const rrn = (c.rrn||'').trim();
+  const addr = (c.addr||'').trim();
+  const phone = (c.phone||'').trim();
+  const email = (c.email||'').trim();
+  const bank = (c.bank||'').trim();
+  const acct = (c.account||'').trim();
+  const holder = (c.holder||'').trim() || name;
+  const dp = parseISO(c.date);
+
+  const contractDate = dp ? `${dp.y}년&nbsp;&nbsp;${dp.m}월&nbsp;&nbsp;${dp.d}일` : '년&nbsp;&nbsp;&nbsp;&nbsp;월&nbsp;&nbsp;&nbsp;&nbsp;일';
+
+  return { co, C, wageN, periodStart, periodEnd, monthsCell, placeCell, type, mark,
+           duty, payDay, payLine, name, rrn, addr, phone, email, bank, acct, holder, contractDate,
+           contractDateKo: dp ? `${dp.y}년 ${dp.m}월 ${dp.d}일` : '' };
+}
+
+function renderSheet(){
+  const m = buildModel();
+  const el = $('#sheet');
+  el.className = 'sheet ' + theme;
+  el.innerHTML = (theme === 'premium') ? sheetPremium(m) : sheetOfficial(m);
+  fitSheet();
+  paintSignatures();
+}
+
+/* ---------- ① 공식 세왕ENG 원본 양식 ---------- */
+function sheetOfficial(m){
+  const {co, C, wageN, periodStart, periodEnd, monthsCell, placeCell, type, mark,
+         duty, payLine, name, rrn, addr, phone, email, bank, acct, holder, contractDate} = m;
+  const blank = (w='') => `<span class="fill blank${w}">&nbsp;</span>`;
+
+  return `
+  <div class="sheet-inner"><div class="sheet-frame">
+
+    <div class="sh-head">
+      <h1 class="sh-title">현 장 직 근 로 계 약 서</h1>
+      ${logoSVG()}
+    </div>
+
+    <div class="sh-preamble">아래와 같이 당사자간의 자유의사로 근로계약을 체결하고 이를 성실히 준수하여 이행하기로 서약한다.</div>
+
+    <table class="ct">
+      <colgroup><col style="width:8.5%"><col style="width:15%"><col style="width:30%"><col style="width:17%"><col style="width:29.5%"></colgroup>
+      <tr class="party">
+        <td class="lbl" rowspan="3">사용자<br>(갑)</td>
+        <td class="lbl">업체명</td>
+        <td class="name">${esc(co.name)}</td>
+        <td class="lbl">사업의 종류</td>
+        <td class="val" style="text-align:center">${esc(co.bizType)}</td>
+      </tr>
+      <tr class="party">
+        <td class="lbl">소재지</td>
+        <td class="val" colspan="3">${esc(co.addr)}${co.phone ? ` <span style="font-size:6.9pt;font-weight:600;color:#2b3a55">&nbsp;TEL ${esc(co.phone)}${co.fax ? ` · FAX ${esc(co.fax)}` : ''}</span>` : ''}</td>
+      </tr>
+      <tr class="party">
+        <td class="lbl">대표자</td>
+        <td class="name">${esc(co.ceo)}</td>
+        <td class="lbl">사업자 등록 번호</td>
+        <td class="val" style="text-align:center">${esc(co.bizNo)}</td>
+      </tr>
+      <tr class="party">
+        <td class="lbl" rowspan="3">근로자<br>(을)</td>
+        <td class="lbl">성명</td>
+        <td class="name">${name ? esc(name) : '&nbsp;'}</td>
+        <td class="lbl">주민등록번호</td>
+        <td class="val" style="text-align:center;font-weight:600">${rrn ? esc(rrn) : '&nbsp;'}</td>
+      </tr>
+      <tr class="party">
+        <td class="lbl">소재지</td>
+        <td class="val" colspan="3" style="font-weight:600">${addr ? esc(addr) : '&nbsp;'}</td>
+      </tr>
+      <tr class="party">
+        <td class="lbl">휴대폰번호</td>
+        <td class="val" style="text-align:center;font-weight:600">${phone ? esc(phone) : '&nbsp;'}</td>
+        <td class="lbl">이메일주소</td>
+        <td class="val" style="text-align:center;font-weight:600">${email ? esc(email) : '&nbsp;'}</td>
+      </tr>
+    </table>
+
+    <table class="tbl-2" style="margin-top:-0.6pt">
+      <colgroup><col style="width:19.5%"><col style="width:80.5%"></colgroup>
+
+      <tr>
+        <td class="lbl">1. 근로계약기간</td>
+        <td class="body tight">
+          <div style="line-height:1.65">${periodStart} 부터&nbsp;&nbsp;<span style="font-weight:700">${periodEnd}</span> 까지&nbsp;&nbsp;(&nbsp;${monthsCell}&nbsp;)개월&nbsp;&nbsp;<span style="font-size:7.2pt;font-weight:500">-기간 제한 없을 시 계약일만 기재</span></div>
+        </td>
+      </tr>
+
+      <tr><td class="lbl">2. 근무장소</td><td class="body tight clause-line">${placeCell}</td></tr>
+
+      <tr><td class="lbl">3. 담당직무</td><td class="body tight" style="font-weight:700">${duty ? esc(duty) : '&nbsp;'}</td></tr>
+
+      <tr>
+        <td class="lbl">4. 근무형태 및 근무시간</td>
+        <td class="body tight">
+          <div class="clause-line">1) 근무형태:&nbsp;&nbsp;&nbsp;${mark('전일제')} 전일제,&nbsp;&nbsp;&nbsp;${mark('2교대')} 2교대,&nbsp;&nbsp;&nbsp;${mark('기타')} 기타</div>
+          <div class="clause-line">2) 근무시간: 1일 기본 8시간(08:00~17:00)과 평일 연장근로 1시간을 1일 기본 근로시간으로 하고 "갑"과 "을" 쌍방 합의하에 체결한다.</div>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="lbl">5. 식사 및 휴게시간</td>
+        <td class="body tight">
+          <div class="clause-line">1) 식사시간: △중식 12:00~13:00 △석식 18:00~19:00 △야식 24:00~01:00</div>
+          <div class="clause-line">2) 휴게시간: △주간: 10:00~10:10, 15:00~15:10 △야간: 22:00~22:10, 03:00~03:10 (2교대 시 03:30~04:30)</div>
+        </td>
+      </tr>
+
+      <tr><td class="lbl">6. 휴일 및 휴가</td><td class="body tight clause-line">1) 휴일 및 휴가는 당사 취업규칙에 정한 바에 따른다.</td></tr>
+
+      <tr>
+        <td class="lbl">7. 임금</td>
+        <td class="body">
+          <div class="pay-line">
+            <span class="left">급여형태: 일당 ( <b>${wageN ? won(wageN) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</b> 원)</span>
+            <span class="right">동의확인: ${sigImg('agree','sm')}(인/서명)</span>
+          </div>
+          <div class="small-note" style="margin-top:.5mm">${C.note7}</div>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="lbl">8. 임금 산정기간 및 지급일</td>
+        <td class="body tight">
+          <div class="clause-line">${payLine}</div>
+          <div class="small-note">${C.pay2}</div>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="lbl">9. 임금지급 방법</td>
+        <td class="body tight">
+          <div class="clause-line">"을"의 명의로 된 예금통장에 입금</div>
+          <div class="clause-line" style="display:flex;gap:2mm;flex-wrap:nowrap">
+            <span>은행:&nbsp;${bank ? `<b>${esc(bank)}</b>` : blank('')}</span>
+            <span style="margin-left:2mm">계좌번호:&nbsp;${acct ? `<b>${esc(acct)}</b>` : blank('wide')}</span>
+            <span style="margin-left:auto">예금주:&nbsp;${holder ? `<b>${esc(holder)}</b>` : blank('')}</span>
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="lbl">10. 안전관리</td>
+        <td class="body tight clause-line">"을"은 현장 안전수칙과 안전관리자 및 안전 담당자의 지시 사항을 필히 준수해야 하며, 제반 안전수칙을 이행하지 않음으로써 발생하는 재해는 "을"의 귀책 사유로 본다.</td>
+      </tr>
+
+      <tr><td class="lbl">11. 해고사유</td><td class="body tight clause-line">${C.fireLead}</td></tr>
+      <tr>
+        <td colspan="2" style="padding:.9mm 1.9mm 1.1mm">
+          <ol class="ol">${C.fire.map((t,i)=>`<li><span class="n">${'①②③④⑤⑥⑦'[i]}</span><span>${esc(t)}</span></li>`).join('')}</ol>
+        </td>
+      </tr>
+
+      <tr><td class="lbl">12. 손해배상</td><td class="body tight clause-line">${C.damage}</td></tr>
+
+      <tr>
+        <td class="lbl">13. 기타</td>
+        <td class="body tight">
+          <ol class="ol tight">${C.etc.map((t,i)=>`<li><span class="n">${'①②③④⑤⑥'[i]}</span><span>${esc(t)}</span></li>`).join('')}</ol>
+        </td>
+      </tr>
+    </table>
+
+    <div class="sh-date">${contractDate}</div>
+
+    <div class="sh-sign">
+      <div class="sign-main">
+        <div class="sign-line first">
+          <span class="cap">(갑) ${esc(co.name)}</span>
+          <span class="sign-led" style="min-width:6mm"></span>
+          <span class="cap">대표이사 : ${ceoSpaced(co.ceo)}</span>
+          ${sigImg('ceo','ceo')}
+          <span class="sig-hint">(인/서명)</span>
+        </div>
+        <div class="sign-line">
+          <span class="cap">(을) 근&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;로&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;자 :</span>
+          <span class="sign-name${name?'':' blank'}" data-sig="name">
+            <span class="nm-type"${sigs.name?' style="display:none"':''}>${name ? esc(name) : '&nbsp;&nbsp;&nbsp;&nbsp;'}</span>
+            <img alt="" class="nm-ink" src="${sigs.name || BLANK_IMG}"${sigs.name?'':' style="opacity:0"'}>
+          </span>
+          ${sigImg('worker','md')}
+          <span class="sig-hint">(인/서명)</span>
+        </div>
+      </div>
+      <div class="sign-stamp">
+        <div class="seal-box">${sealImg()}</div>
+        <div class="receipt-wrap">${receiptBlock()}</div>
+      </div>
+    </div>
+
+    <div class="sh-foot">상기 사항을 인지하였으며, 1부를 교부 받았으므로 "사본 수령함"을 위에 기입함.</div>
+
+  </div></div>`;
+}
+
+/* ---------- ② 고급 디자인 양식 ---------- */
+function sheetPremium(m){
+  const {co, C, wageN, periodStart, periodEnd, monthsCell, placeCell, type, mark,
+         duty, payLine, name, rrn, addr, phone, email, bank, acct, holder, contractDateKo} = m;
+  const d = (v, ph='—') => v ? esc(v) : `<span style="color:#a8b3c2;font-weight:600">${ph}</span>`;
+  const items = (arr) => `<div class="pm-items">${arr.map((t,i)=>`<div class="pi"><i>${'①②③④⑤⑥⑦'[i]}</i><span>${esc(t)}</span></div>`).join('')}</div>`;
+
+  return `
+  <div class="pm">
+    <div class="pm-band">
+      <div class="pm-band-top">
+        <div class="pm-brand">${logoGold()}<span>세왕이엔지</span></div>
+        <div class="pm-doc">DOCUMENT<b>SEWANG-EC · ${new Date().getFullYear()}</b></div>
+      </div>
+      <div class="pm-rule"></div>
+      <div class="pm-band-bot">
+        <div>
+          <h1 class="sub">현장직 근로계약서</h1>
+          <div class="pm-en">STANDARD EMPLOYMENT CONTRACT · FIELD WORK</div>
+        </div>
+        <span class="pm-tag">${esc(co.name)}</span>
+      </div>
+    </div>
+
+    <div class="pm-body">
+      <div class="pm-parties">
+        <div class="pm-card">
+          <div class="pm-card-label">사용자 <span>(갑)</span></div>
+          <div class="pm-kv"><span class="k">업체명</span><span class="v strong">${esc(co.name)}</span></div>
+          <div class="pm-kv"><span class="k">대표자</span><span class="v strong">${esc(co.ceo)}</span></div>
+          <div class="pm-kv"><span class="k">사업자번호</span><span class="v">${esc(co.bizNo)}</span></div>
+          <div class="pm-kv"><span class="k">업종</span><span class="v">${esc(co.bizType)}</span></div>
+          <div class="pm-kv"><span class="k">소재지</span><span class="v">${esc(co.addr)}</span></div>
+          <div class="pm-kv"><span class="k">연락처</span><span class="v">${esc(co.phone || '—')}${co.fax ? ` · ${esc(co.fax)}` : ''}</span></div>
+        </div>
+        <div class="pm-card">
+          <div class="pm-card-label">근로자 <span>(을)</span></div>
+          <div class="pm-kv"><span class="k">성명</span><span class="v strong" style="font-size:8.2pt;letter-spacing:.06em">${d(name)}</span></div>
+          <div class="pm-kv"><span class="k">주민번호</span><span class="v">${d(rrn)}</span></div>
+          <div class="pm-kv"><span class="k">소재지</span><span class="v">${d(addr)}</span></div>
+          <div class="pm-kv"><span class="k">연락처</span><span class="v">${d(phone)}</span></div>
+          <div class="pm-kv"><span class="k">이메일</span><span class="v">${d(email)}</span></div>
+        </div>
+      </div>
+
+      <div class="pm-sec-title">계약 조건 · TERMS</div>
+      <table class="pm-t">
+        <colgroup><col style="width:7.5mm"><col style="width:25mm"><col></colgroup>
+        <tr>
+          <td class="n">01</td><td class="h">근로계약기간</td>
+          <td class="b">${periodStart} ~ ${periodEnd} &nbsp;<span style="color:#6b7c94">( ${monthsCell.trim() ? monthsCell+'개월' : '기간 제한 없음' } )</span></td>
+        </tr>
+        <tr><td class="n">02</td><td class="h">근무장소</td><td class="b">${placeCell}</td></tr>
+        <tr><td class="n">03</td><td class="h">담당직무</td><td class="b">${d(duty)}</td></tr>
+        <tr>
+          <td class="n">04</td><td class="h">근무형태·시간</td>
+          <td class="b">${mark('전일제')} 전일제 &nbsp; ${mark('2교대')} 2교대 &nbsp; ${mark('기타')} 기타 &nbsp;·&nbsp; 1일 기본 8시간(08:00~17:00) + 평일 연장 1시간</td>
+        </tr>
+        <tr>
+          <td class="n">05</td><td class="h">식사·휴게시간</td>
+          <td class="b">중식 12:00~13:00 · 석식 18:00~19:00 · 야식 24:00~01:00<br>주간 10:00~10:10, 15:00~15:10 · 야간 22:00~22:10, 03:00~03:10</td>
+        </tr>
+        <tr><td class="n">06</td><td class="h">휴일 및 휴가</td><td class="b">휴일 및 휴가는 당사 취업규칙에 정한 바에 따른다.</td></tr>
+        <tr>
+          <td class="n">07</td><td class="h">임금</td>
+          <td class="b">
+            <div class="pm-pay">
+              <span>급여형태 <b>일당</b> &nbsp;<span class="amount"><u>${wageN ? won(wageN) : '　　　　　'} 원</u></span></span>
+              <span class="agree">동의확인 ${sigImg('agree','sm')}(인/서명)</span>
+            </div>
+            <div style="font-size:6.6pt;color:#5b6b82;line-height:1.45;margin-top:.6mm">${C.note7}</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="n">08</td><td class="h">산정기간·지급일</td>
+          <td class="b">${payLine}<br><span style="font-size:6.6pt;color:#5b6b82">${C.pay2}</span></td>
+        </tr>
+        <tr>
+          <td class="n">09</td><td class="h">임금지급 방법</td>
+          <td class="b">"을"의 명의로 된 예금통장에 입금 &nbsp;·&nbsp; 은행 <b>${d(bank)}</b> &nbsp;·&nbsp; 계좌 <b>${d(acct)}</b> &nbsp;·&nbsp; 예금주 <b>${d(holder)}</b></td>
+        </tr>
+        <tr><td class="n">10</td><td class="h">안전관리</td><td class="b">"을"은 현장 안전수칙과 안전관리자 및 안전 담당자의 지시 사항을 필히 준수해야 하며, 제반 안전수칙을 이행하지 않음으로써 발생하는 재해는 "을"의 귀책 사유로 본다.</td></tr>
+        <tr><td class="n">11</td><td class="h">해고사유</td><td class="b">${C.fireLead}${items(C.fire)}</td></tr>
+        <tr><td class="n">12</td><td class="h">손해배상</td><td class="b">${C.damage}</td></tr>
+        <tr><td class="n">13</td><td class="h">기타</td><td class="b">${items(C.etc)}</td></tr>
+      </table>
+
+      <div class="pm-sign">
+        <div class="pm-sign-head">서명 및 날인 · SIGNATURE</div>
+        <div class="pm-sign-body">
+          <div class="pm-sign-main">
+            <div class="pm-date">${contractDateKo || '년　월　일'}</div>
+            <div class="pm-sign-row">
+              <span class="cap">(갑) ${esc(co.name)}</span>
+              <span class="pm-underline" style="max-width:16mm"></span>
+              <span class="cap">대표이사 ${ceoSpaced(co.ceo)}</span>
+              ${sigImg('ceo','ceo')}
+              <span>(인/서명)</span>
+            </div>
+            <div class="pm-sign-row">
+              <span class="cap">(을) 근로자</span>
+              <span class="pm-nm-wrap" data-sig="name">
+                <span class="pm-nm-type"${sigs.name?' style="display:none"':''}>${name ? esc(name) : '　'}</span>
+                <img alt="" class="pm-nm-ink" src="${sigs.name || BLANK_IMG}"${sigs.name?'':' style="opacity:0"'}>
+              </span>
+              ${sigImg('worker','md')}
+              <span>(인/서명)</span>
+            </div>
+          </div>
+          <div class="pm-sign-side">
+            <div class="pm-seal-box">${sealImg()}</div>
+            <div class="pm-receipt-wrap">${pmReceiptBlock()}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pm-foot">상기 사항을 인지하였으며, 1부를 교부 받았으므로 "사본 수령함"을 위에 기입함.</div>
+  </div>`;
+}
+
+function logoGold(){
+  return `<svg viewBox="0 0 100 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${SEWANG_MARK('#bcd7ff')}</svg>`;
+}
+
+function ceoSpaced(n){
+  const s = String(n||'').trim();
+  if(!s) return '&nbsp;&nbsp;&nbsp;';
+  if(s.length <= 3) return s.split('').join('&nbsp;&nbsp;');
+  return s.split('').join(' ');
+}
+
+/* ---------- 시트 크기 맞춤 ---------- */
+let zoomed = false;
+function fitSheet(){
+  const wrap = $('#sheetWrap'), sheet = $('#sheet');
+  if(!wrap || !sheet) return;
+  const avail = wrap.clientWidth - 24;
+  const w = sheet.offsetWidth, h = sheet.offsetHeight;
+  if(!avail || !w || !h){
+    if((fitSheet._t = (fitSheet._t || 0) + 1) < 6){ requestAnimationFrame(fitSheet); }
+    return;
+  }
+  fitSheet._t = 0;
+  if(zoomed){ wrap.style.height = 'auto'; sheet.style.marginLeft = '0'; return; }
+  const s = Math.min(1, avail / w);
+  sheet.style.transform = `scale(${s})`;
+  sheet.style.transformOrigin = 'top left';
+  sheet.style.marginLeft = Math.max(0, (avail - w * s) / 2) + 'px';
+  wrap.style.height = (h * s + 24) + 'px';
+}
+
+/* ---------- 서명 패드 ---------- */
+const pads = {};
+function setupPad(canvas, key){
+  const ctx = canvas.getContext('2d');
+  const INK = '#12203a';
+  const MIN_W = 3.4, MAX_W = 5.1;            // CSS px — 기존(0.9~3.0)보다 확실히 굵게
+  let drawing = false, last = null, lastMid = null, lastT = 0, lastW = 4.4;
+  const dpr = () => Math.min(window.devicePixelRatio || 1, 2);
+
+  function resize(){
+    const r = canvas.getBoundingClientRect();
+    const d = dpr();
+    const w = Math.max(1, Math.round(r.width * d));
+    const h = Math.max(1, Math.round(r.height * d));
+    if(canvas.width === w && canvas.height === h) return;
+    canvas.width = w; canvas.height = h;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = INK; ctx.fillStyle = INK;
+  }
+  resize();
+  if(window.ResizeObserver){ new ResizeObserver(()=>resize()).observe(canvas); }
+
+  const pos = (ev) => {
+    const r = canvas.getBoundingClientRect();
+    const t = (ev && typeof ev.timeStamp === 'number' && ev.timeStamp > 0) ? ev.timeStamp : performance.now();
+    return { x: ev.clientX - r.left, y: ev.clientY - r.top, t };
+  };
+
+  /* 굵기: 천천히 그으면 두껍게, 빠르게 그으면 살짝 얇게 (3.4~5.1 CSS px) */
+  function widthFor(p){
+    const dt = Math.max(1, p.t - lastT);
+    const dist = Math.hypot(p.x - last.x, p.y - last.y);
+    const speed = Math.min(6, dist / dt);            // CSS px / ms
+    const target = Math.max(MIN_W, Math.min(MAX_W, 4.85 - speed * 0.42));
+    lastW = lastW * 0.55 + target * 0.45;
+    return lastW;
+  }
+
+  function start(ev){
+    ev.preventDefault();
+    canvas.setPointerCapture && canvas.setPointerCapture(ev.pointerId);
+    drawing = true;
+    last = pos(ev); lastT = last.t; lastW = 4.4;
+    lastMid = { x: last.x, y: last.y };
+    /* 처음 닿은 점도 굵게 찍어 획 시작이 가늘게 끊기지 않게 */
+    ctx.lineWidth = lastW; ctx.strokeStyle = INK;
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(last.x + 0.01, last.y); ctx.stroke();
+  }
+
+  function move(ev){
+    if(!drawing) return;
+    ev.preventDefault();
+    const co = ev.getCoalescedEvents ? ev.getCoalescedEvents() : null;
+    const pts = (co && co.length) ? co : [ev];
+    for(const e of pts){
+      const p = pos(e);
+      const w = widthFor(p);
+      const mid = { x: (last.x + p.x) / 2, y: (last.y + p.y) / 2 };
+      /* 이전 중간점 → 현재 점 → 현재 중간점 : 구간이 모두 이어져 점으로 끊기지 않는다 */
+      ctx.lineWidth = w; ctx.strokeStyle = INK;
+      ctx.beginPath();
+      ctx.moveTo(lastMid.x, lastMid.y);
+      ctx.quadraticCurveTo(last.x, last.y, mid.x, mid.y);
+      ctx.stroke();
+      lastMid = mid; last = p; lastT = p.t;
+    }
+  }
+
+  function end(ev){
+    if(!drawing) return;
+    drawing = false;
+    /* 마지막 중간점 → 실제 끝점까지 마저 그어 획 끝이 잘리지 않게 */
+    try{
+      ctx.lineWidth = lastW; ctx.strokeStyle = INK;
+      ctx.beginPath(); ctx.moveTo(lastMid.x, lastMid.y); ctx.lineTo(last.x, last.y); ctx.stroke();
+      ctx.beginPath(); ctx.arc(last.x, last.y, lastW / 2, 0, Math.PI * 2);
+      ctx.fillStyle = INK; ctx.fill();
+    }catch(_){}
+    try{ canvas.releasePointerCapture(ev.pointerId); }catch(_){}
+    sigs[key] = canvas.toDataURL('image/png');
+    paintSignatures();
+    const pad = $(`.pad[data-pad="${key}"]`);
+    if(pad) pad.classList.add('signed');
+  }
+
+  canvas.addEventListener('pointerdown', start);
+  canvas.addEventListener('pointermove', move);
+  canvas.addEventListener('pointerup', end);
+  canvas.addEventListener('pointercancel', end);
+  canvas.addEventListener('touchstart', e=>e.preventDefault(), {passive:false});
+  canvas.addEventListener('touchmove', e=>{ if(drawing) e.preventDefault(); }, {passive:false});
+
+  pads[key] = {
+    clear(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      sigs[key] = null;
+      const pad = $(`.pad[data-pad="${key}"]`);
+      if(pad) pad.classList.remove('signed');
+      paintSignatures();
+    },
+    canvas
+  };
+}
+
+function paintSignatures(){
+  $$('[data-sig]').forEach(el=>{
+    const key = el.dataset.sig;
+    const src = sigs[key] || null;
+    const img = el.tagName === 'IMG' ? el : el.querySelector('img');
+    if(img){ img.src = src || BLANK_IMG; img.style.opacity = src ? '1' : '0'; }
+    const typed = el.querySelector('.nm-type, .pm-nm-type');
+    if(typed) typed.style.display = src ? 'none' : '';
+    el.classList.toggle('has-ink', !!src);
+  });
+  paintReceipt();
+  updateSigCount();
+  updatePvState();
+}
+
+function paintReceipt(){
+  const r = receiptModel();
+  const rc = $('.receipt');
+  if(rc){
+    rc.className = 'receipt ' + r.kind;
+    rc.innerHTML = `<span class="rc-guide">사본 수령함</span>`
+      + (r.kind === 'ink' ? `<span class="rc-ink"><img alt="" src="${r.img}"></span>` : '')
+      + (r.kind === 'text' ? `<span class="rc-text">${esc(r.text)}</span>` : '');
+  }
+  const prc = $('.pm-receipt');
+  if(prc){
+    prc.className = 'pm-receipt ' + r.kind;
+    prc.innerHTML = `<span class="pm-rc-guide">사본 수령함</span>`
+      + (r.kind === 'ink' ? `<span class="pm-rc-ink"><img alt="" src="${r.img}"></span>` : '')
+      + (r.kind === 'text' ? `<span class="pm-rc-text">${esc(r.text)}</span>` : '');
+  }
+}
+
+function fillCount(){
+  let n = ['agree','name','worker'].filter(k=>!!sigs[k]).length;
+  if(receiptModel().kind !== 'none') n++;
+  return n;
+}
+function updateSigCount(){
+  const el = $('#sigCount');
+  if(!el) return;
+  const n = fillCount();
+  el.textContent = `${n}/4`;
+  el.style.color = n === 4 ? '#8ff0bf' : '';
+}
+
+function syncReceiptUI(){
+  const ta = $('#rcText');
+  if(ta) ta.value = receiptText;
+  $$('.rc-tab').forEach(b=>{
+    const on = b.dataset.rcmode === receiptMode;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', String(on));
+  });
+  const wrap = $('#rcTextWrap'); if(wrap) wrap.hidden = receiptMode !== 'text';
+  const paper = $('#rcPadPaper'); if(paper) paper.hidden = receiptMode !== 'ink';
+  const pad = $('#receiptPad');
+  if(pad) pad.classList.toggle('signed', receiptMode === 'ink' ? !!sigs.receipt : !!String(receiptText||'').trim());
+}
+
+function updatePvState(){
+  const n = fillCount();
+  const chip = $('#pvSigned');
+  if(chip){
+    if(signedInfo && signedInfo.at){ chip.textContent = `✅ 서명 완료본 · ${fmtDT(signedInfo.at)}`; chip.classList.add('on'); }
+    else { chip.textContent = ''; chip.classList.remove('on'); }
+  }
+  const el = $('#pvState');
+  if(!el) return;
+  if(n === 0){ el.textContent = '미작성'; el.style.background='rgba(224,87,106,.12)'; el.style.borderColor='rgba(224,87,106,.34)'; el.style.color='#ffb1bc'; }
+  else if(n < 4){ el.textContent = `작성 ${n}/4`; el.style.background='rgba(96,160,255,.12)'; el.style.borderColor='rgba(96,160,255,.35)'; el.style.color='#b8d6ff'; }
+  else { el.textContent = '이름 · 서명 완료'; el.style.background='rgba(62,207,142,.12)'; el.style.borderColor='rgba(62,207,142,.35)'; el.style.color='#8ff0bf'; }
+}
+
+/* ---------- 폼 바인딩 ---------- */
+function bindForm(){
+  $$('[data-k]').forEach(el=>{
+    const k = el.dataset.k;
+    if(el.type === 'radio'){
+      el.addEventListener('change', ()=>{ if(el.checked){ draft[k] = el.value; renderSheet(); } });
+    }else if(el.type === 'checkbox'){
+      el.addEventListener('change', ()=>{ draft[k] = el.checked; syncPeriodUI(); renderSheet(); });
+    }else{
+      el.addEventListener('input', ()=>{
+        let v = el.value;
+        if(el.dataset.mask === 'won'){
+          const digits = v.replace(/[^\d]/g,'');
+          v = digits ? Number(digits).toLocaleString('ko-KR') : '';
+          if(v !== el.value) el.value = v;
+        }
+        if(el.dataset.mask === 'rrn'){
+          const d = v.replace(/[^\d]/g,'').slice(0,13);
+          v = d.length > 6 ? d.slice(0,6) + '-' + d.slice(6) : d;
+          if(v !== el.value) el.value = v;
+        }
+        if(el.dataset.mask === 'phone'){
+          const d = v.replace(/[^\d]/g,'').slice(0,11);
+          v = d.length > 7 ? `${d.slice(0,3)}-${d.slice(3,d.length-4)}-${d.slice(-4)}`
+            : d.length > 3 ? `${d.slice(0,3)}-${d.slice(3)}` : d;
+          if(v !== el.value) el.value = v;
+        }
+        if(el.dataset.mask === 'bizno'){
+          const d = v.replace(/[^\d]/g,'').slice(0,10);
+          v = d.length > 5 ? `${d.slice(0,3)}-${d.slice(3,5)}-${d.slice(5)}` : d;
+          if(v !== el.value) el.value = v;
+        }
+        draft[k] = v;
+        if(k === 'name'){
+          const pn = $('#pvName');
+          if(pn && pn.value !== v) pn.value = v;
+          const ok = $('#nsOk'); if(ok){ ok.textContent = v.trim() ? '표 인쇄 ✓' : '표 인쇄'; ok.classList.toggle('on', !!v.trim()); }
+        }
+        if(k === 'wage') updateWageBadge();
+        if(k === 'start' || k === 'end') updatePeriodHint();
+        renderSheet();
+      });
+    }
+  });
+}
+
+function syncPeriodUI(){
+  const open = $('#cOpen');
+  const endEl = $('#cEnd');
+  open.checked = !!draft.openEnded;
+  $('#openEndLabel').classList.toggle('on', !!draft.openEnded);
+  endEl.disabled = !!draft.openEnded || uiMode === 'worker';
+  endEl.style.opacity = draft.openEnded ? .4 : 1;
+  updatePeriodHint();
+}
+function updatePeriodHint(){
+  const h = $('#periodHint');
+  if(draft.openEnded){ h.textContent = '기간의 정함이 없는 계약으로 표기됩니다.'; h.style.color = 'var(--gold-2)'; return; }
+  if(draft.start && draft.end){
+    const m = monthCount(draft.start, draft.end);
+    h.textContent = m ? `총 ${m}개월 · ${shortDate(draft.start)} ~ ${shortDate(draft.end)}` : '종료일이 시작일보다 빠릅니다.';
+    h.style.color = m ? 'var(--gold-2)' : '#ffb1bc';
+  }else{
+    h.textContent = '기간을 비우면 계약일만 표기됩니다.';
+    h.style.color = 'var(--muted)';
+  }
+}
+function updateWageBadge(){
+  const el = $('#wageBadge');
+  const w = num(draft.wage);
+  const base = `2026년 최저임금 ${won(MIN_WAGE)}원/h × 1공수 ${GONGSU_H}h = <u>${won(MIN_DAY)}원</u>`;
+  if(!w){
+    el.className = 'wage-badge';
+    el.innerHTML = `<span class="ico">₩</span><span>최저임금 참고<small>${base}</small></span>`;
+    return;
+  }
+  if(w < MIN_DAY){
+    const gap = MIN_DAY - w;
+    el.className = 'wage-badge warn';
+    el.innerHTML = `<span class="ico">!</span><span>최저임금 미달 — ${won(gap)}원 부족<small>${base}</small></span>`;
+  }else{
+    const gap = w - MIN_DAY;
+    const pct = (gap / MIN_DAY * 100).toFixed(1);
+    el.className = 'wage-badge';
+    el.innerHTML = `<span class="ico">✓</span><span>최저임금 충족 · +${won(gap)}원 (+${pct}%)<small>${base} · 시급 환산 ${won(Math.round(w / GONGSU_H))}원</small></span>`;
+  }
+}
+
+function fillForm(){
+  const set = (sel, v) => { const el = $(sel); if(el) el.value = v; };
+  set('#wName', draft.name); set('#wRrn', draft.rrn); set('#wAddr', draft.addr);
+  set('#pvName', draft.name);
+  { const ok = $('#nsOk'); if(ok){ const has = !!(draft.name||'').trim(); ok.textContent = has ? '표 인쇄 ✓' : '표 인쇄'; ok.classList.toggle('on', has); } }
+  set('#wPhone', draft.phone); set('#wEmail', draft.email);
+  set('#cStart', draft.start); set('#cEnd', draft.end);
+  set('#cPlace', draft.workplace); set('#cDuty', draft.duty);
+  set('#cPayDay', draft.payDay);
+  set('#cWage', draft.wage ? won(num(draft.wage)) : '');
+  set('#cBank', draft.bank); set('#cAcct', draft.account); set('#cHolder', draft.holder);
+  set('#cDate', draft.date);
+  const r = $(`input[name="wtype"][value="${draft.workType}"]`); if(r) r.checked = true;
+  syncPeriodUI(); updateWageBadge();
+}
+
+/* ---------- 샘플 ---------- */
+function sampleData(){
+  const t = todayISO();
+  const oneYear = (()=>{ const d = new Date(); d.setFullYear(d.getFullYear()+1); d.setDate(d.getDate()-1);
+    return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; })();
+  return {
+    name:'홍길동', rrn:'850315-1234567',
+    addr:'경상남도 거제시 옥포로 12길 8, 201호',
+    phone:'010-2345-6789', email:'hyeonsu.kim@example.com',
+    start:t, end:oneYear, openEnded:false,
+    workplace: (company.workplace || '거제시 삼성중공업 내'),
+    payDay:'',
+    duty:'선박 구성품 조립·가공 (현장직)',
+    workType:'전일제', wage:'115000',
+    bank:'국민은행', account:'123-45-6789012', holder:'홍길동',
+    date:t
+  };
+}
+
+/* =====================================================================
+   세왕ENG 전자 근로계약서 v1.0 — 서명 링크 · 서버 자동 전달
+   ===================================================================== */
+/* Supabase 프로젝트 (공개 anon 키 — 쓰기/조회는 RPC 함수로만 허용) */
+const SB_URL  = 'https://hjjecidahdzubmguaqge.supabase.co';
+const SB_KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhqamVjaWRhaGR6dWJtZ3VhcWdlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4NTU5NjAsImV4cCI6MjExMDQzMTk2MH0.fCVNOzYBKm90ZbSfcBhqaje70ofESLDyiG0knqPOQIk';
+/* 서명 링크의 기준 주소 — 이 파일이 놓인 경로에서 자동 계산
+   (/xtower/ → https://…/xtower/, /xtower/sewang/ → https://…/xtower/sewang/) */
+const SITE_BASE = (() => {
+  const u = new URL(location.href);
+  let p = u.pathname || '/';
+  if (/\/[^/]*\.html?$/i.test(p)) p = p.replace(/[^/]*$/, '');
+  if (!p.endsWith('/')) p += '/';
+  if (u.protocol === 'http:' || u.protocol === 'https:') return u.origin + p;
+  return 'file://' + p;
+})();
+const KEY_OWNER = 'sewang.owner.v1';
+
+let uiMode = 'employer';        // employer | worker
+let signedInfo = null;          // 열려 있는 완료본 { at, id }
+let currentId = null;           // 지금 화면의 계약 id
+let workerId = '';              // 근로자 모드 링크 id
+let workerSigned = false;
+let workerEmployer = null;      // 근로자 모드의 사업주 데이터
+let vaultLoading = false;
+
+/* ---------- 공통 유틸 ---------- */
+const clone = (o) => JSON.parse(JSON.stringify(o == null ? null : o));
+const ID_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789abcdefghijkmnopqrstuvwxyz';
+function randToken(n){
+  const a = new Uint8Array(n);
+  if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+  else for(let i=0;i<n;i++) a[i] = Math.floor(Math.random()*256);
+  let s = '';
+  for(let i=0;i<n;i++) s += ID_ALPHABET[a[i] % ID_ALPHABET.length];
+  return s;
+}
+function getOwnerKey(){
+  let k = String(Store.get(KEY_OWNER, '') || '');
+  if(k.length < 12){ k = 'ok' + randToken(18); Store.set(KEY_OWNER, k); }
+  return k;
+}
+function fmtDT(iso){
+  if(!iso) return '';
+  const d = new Date(iso);
+  if(isNaN(d.getTime())) return '';
+  return `${d.getFullYear()}.${pad2(d.getMonth()+1)}.${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+const linkFor = (id) => SITE_BASE + '?id=' + encodeURIComponent(id);
+
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }catch(e){}
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    let ok = false; try{ ok = document.execCommand('copy'); }catch(_){}
+    ta.remove(); return ok;
+  }catch(e){ return false; }
+}
+
+/* 서명 이미지 경량화 */
+function compactSig(dataURL, maxW=300){
+  return new Promise(resolve => {
+    if(!dataURL){ resolve(null); return; }
+    const img = new Image();
+    img.onload = () => {
+      try{
+        const scale = Math.min(1, maxW / (img.width || maxW));
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.width * scale));
+        c.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        let out = '';
+        try{ out = c.toDataURL('image/webp', 0.7); }catch(e){}
+        if(!out || out.indexOf('data:image/webp') !== 0) out = c.toDataURL('image/png');
+        resolve(out.length < dataURL.length ? out : dataURL);
+      }catch(e){ resolve(dataURL); }
+    };
+    img.onerror = () => resolve(dataURL);
+    img.src = dataURL;
+  });
+}
+
+/* ---------- 서버 (Supabase RPC) ---------- */
+async function sbRpc(fn, args){
+  let res;
+  try{
+    res = await fetch(SB_URL + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(args || {})
+    });
+  }catch(e){
+    throw new Error('인터넷 연결을 확인해 주세요');
+  }
+  const txt = await res.text();
+  let data = null;
+  try{ data = txt ? JSON.parse(txt) : null; }catch(e){ data = null; }
+  if(!res.ok){
+    const msg = (data && (data.message || data.hint || data.details)) || ('서버 오류 ' + res.status);
+    throw new Error(msg);
+  }
+  return data;
+}
+
+/* ---------- 서버 기록 <-> 화면 ---------- */
+function recordFromServer(row){
+  const E = row.employer_data || {};
+  const W = row.worker_data || null;
+  const data = Object.assign({}, E.data || {}, (W && W.data) || {});
+  const rc = (W && W.receipt) || E.receipt || { mode: 'text', text: '' };
+  return {
+    id: row.id,
+    status: row.status === 'signed' ? 'signed' : 'pending',
+    worker: row.worker_name || data.name || '',
+    savedAt: row.created_at || '',
+    signedAt: row.signed_at || null,
+    companySnapshot: E.company || null,
+    theme: (W && W.theme) || E.theme || 'official',
+    receipt: { mode: rc.mode === 'ink' ? 'ink' : 'text', text: String(rc.text == null ? '' : rc.text) },
+    data: data,
+    sigs: (W && W.sigs) || {},
+    wage: num(data.wage), duty: data.duty || '',
+    start: data.start || '', end: data.end || '', openEnded: !!data.openEnded
+  };
+}
+
+/* ---------- 보관함 ---------- */
+function showOfflineBar(){
+  const el = $('#warnbar');
+  el.classList.add('on');
+  $('#warnbarTxt').innerHTML = '서버에 연결하지 못했습니다. <b>인터넷 연결</b>을 확인한 뒤 보관함에서 <b>🔄 새로고침</b>을 눌러 주세요.';
+}
+function hideOfflineBar(){ $('#warnbar').classList.remove('on'); }
+
+async function refreshVault(silent){
+  if(uiMode === 'worker' || vaultLoading) return saved;
+  vaultLoading = true;
+  try{
+    const rows = await sbRpc('list_employer_contracts', { p_owner_key: getOwnerKey() });
+    saved = Array.isArray(rows) ? rows.map(recordFromServer) : [];
+    Store.set(KEY_LIST, saved);
+    hideOfflineBar();
+    renderVault();
+    if(!silent) toast(saved.length ? `보관함 ${saved.length}건을 불러왔습니다` : '보관함이 비어 있습니다');
+  }catch(e){
+    renderVault();
+    showOfflineBar();
+    if(!silent) toast('서버에 연결하지 못했습니다 · 저장된 목록을 보여드립니다', 3200);
+  }finally{
+    vaultLoading = false;
+  }
+  return saved;
+}
+
+function renderVault(){
+  const box = $('#vList'); if(!box) return;
+  const q = ($('#vSearch') ? $('#vSearch').value : '').trim().toLowerCase();
+  const list = saved.filter(r=>{
+    if(!q) return true;
+    const hay = `${r.worker} ${r.duty} ${shortDate(r.start)} ${fmtDT(r.savedAt)} ${r.status === 'signed' ? '서명완료' : '서명대기'}`.toLowerCase();
+    return hay.includes(q);
+  });
+  const nWait = saved.filter(r=>r.status !== 'signed').length;
+  const nDone = saved.filter(r=>r.status === 'signed').length;
+  const dot = $('#vaultDot');
+  if(dot){ dot.textContent = saved.length; dot.classList.toggle('on', saved.length > 0); }
+  const sum = $('#vaultSum');
+  if(sum){
+    sum.innerHTML = `<span class="sm wait">⏳ 서명 대기 ${nWait}</span>
+      <span class="sm done">✅ 서명 완료 ${nDone}</span>
+      <span class="sm">전체 ${saved.length}</span>`;
+  }
+
+  if(!list.length){
+    box.innerHTML = `<div class="empty">
+      <div class="big">🗂</div>
+      <b>${saved.length ? '검색 결과가 없습니다' : '아직 보낸 계약서가 없습니다'}</b>
+      <span>${saved.length ? '다른 이름이나 직무로 찾아보세요.' : '<b>새 계약</b>에서 조건을 적고 <b>📤 서명 링크 만들기</b>를 누르면 이곳에 표시됩니다. 근로자가 서명하면 자동으로 <b>✅ 서명 완료</b>로 바뀝니다.'}</span>
+    </div>`;
+    return;
+  }
+
+  box.innerHTML = list.map(r=>{
+    const done = r.status === 'signed';
+    return `<div class="v-item" data-id="${esc(r.id)}">
+      <div class="v-main">
+        <div class="v-name">${esc(r.worker || '이름 미기재')}
+          ${done ? '<span class="pill ok">✅ 서명 완료</span>' : '<span class="pill gray">⏳ 서명 대기</span>'}
+          ${r.wage ? `<span class="pill">${won(r.wage)}원</span>` : ''}</div>
+        <div class="v-meta">
+          <span>${r.openEnded ? '기간 제한 없음' : `${shortDate(r.start) || '—'} ~ ${shortDate(r.end) || '—'}`}</span>
+          <span class="sep">·</span>
+          <span>${esc(r.duty || '직무 미기재')}</span>
+          <span class="sep">·</span>
+          <span>${done ? `서명 ${fmtDT(r.signedAt)}` : `링크 ${fmtDT(r.savedAt)}`}</span>
+        </div>
+      </div>
+      <div class="v-act">
+        ${done ? '' : `<button class="icon-btn" data-link="${esc(r.id)}" title="링크 복사" aria-label="링크 복사">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+        </button>`}
+        <button class="icon-btn" data-open="${esc(r.id)}" title="열기" aria-label="열기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+        </button>
+        <button class="icon-btn del" data-del="${esc(r.id)}" title="삭제" aria-label="삭제">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/></svg>
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- 서명 패드 다시 그리기 ---------- */
+function drawSigIntoPad(key, dataURL){
+  const c = pads[key] && pads[key].canvas;
+  if(!c) return;
+  const img = new Image();
+  img.onload = ()=>{
+    const ctx = c.getContext('2d');
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    ctx.save(); ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,c.width,c.height);
+    const scale = Math.min((c.width/d)/img.width, (c.height/d)/img.height);
+    const w = img.width*scale, h = img.height*scale;
+    ctx.drawImage(img, ((c.width/d)-w)/2, ((c.height/d)-h)/2, w, h);
+    ctx.restore();
+  };
+  img.src = dataURL;
+}
+
+function clearPads(){
+  Object.keys(pads).forEach(k=>{ if(pads[k]) pads[k].clear(); });
+  Object.keys(sigs).forEach(k=>{ sigs[k] = null; });
+  $$('.pad').forEach(p=>p.classList.remove('signed'));
+  receiptMode = 'text'; receiptText = '';
+  syncReceiptUI();
+}
+
+/* ---------- 기록 열기 ---------- */
+function applyRecord(rec){
+  currentId = rec.id;
+  draft = Object.assign(blankDraft(), rec.data || {});
+  company = Object.assign({}, DEFAULT_COMPANY, rec.companySnapshot || {});
+  theme = rec.theme === 'premium' ? 'premium' : 'official';
+  Store.set('sewang.theme.v1', theme);
+  $$('.tp').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.theme === theme)));
+  clearPads();
+  receiptMode = rec.receipt.mode === 'ink' ? 'ink' : 'text';
+  receiptText = rec.receipt.text || '';
+  Object.keys(sigs).forEach(k=>{ sigs[k] = (rec.sigs && rec.sigs[k]) || null; });
+  Object.keys(pads).forEach(k=>{
+    if(!sigs[k]) return;
+    const pad = $(`.pad[data-pad="${k}"]`);
+    if(pad) pad.classList.add('signed');
+    drawSigIntoPad(k, sigs[k]);
+  });
+  signedInfo = rec.status === 'signed' ? { at: rec.signedAt || rec.savedAt, id: rec.id } : null;
+  syncReceiptUI(); fillForm(); syncCompanyFields(); renderSheet(); paintSignatures();
+  const rl = $('#btnRecLink');
+  if(rl) rl.hidden = rec.status === 'signed';
+}
+
+function openRecord(id){
+  const rec = saved.find(r=>r.id === id);
+  if(!rec){ toast('계약서를 찾지 못했습니다 · 새로고침해 주세요'); return; }
+  setWorkerMode(false);
+  applyRecord(rec);
+  goTab('preview');
+  toast(rec.status === 'signed' ? '서명 완료본 · PDF 저장/인쇄로 보관하세요' : '서명 대기 중인 계약서입니다 · 링크를 다시 보낼 수 있습니다', 2800);
+}
+
+/* ---------- 설정 ---------- */
+function syncCompanyFields(){
+  $$('[data-ck]').forEach(el=>{ el.value = company[el.dataset.ck] == null ? '' : company[el.dataset.ck]; });
+  const sp = $('#sealPrev'); if(sp) sp.innerHTML = sealImg(66);
+  const std = company.mode === 'standard';
+  if($('#tglMode')) $('#tglMode').setAttribute('aria-checked', String(std));
+  if($('#modeText')) $('#modeText').textContent = std ? '표준(근로기준법 친화) 조항' : '원문 조항 (세왕ENG 양식)';
+}
+function refreshKeyUI(){
+  const k = getOwnerKey();
+  const el = $('#ownerKeyVal'); if(el) el.textContent = k;
+}
+
+/* ---------- 탭 ---------- */
+const LOCK_SEL = '#cStart,#cEnd,#cOpen,#cPlace,#cDuty,#cWage,#cDate';
+function syncDock(){
+  const b = $('#btnMakeLink2'); if(!b) return;
+  const rec = saved.find(r=>r.id === currentId);
+  const pending = !!(rec && rec.status === 'pending');
+  b.dataset.mode = pending ? 'copy' : 'new';
+  b.textContent = pending ? '🔗 링크 복사' : '📤 서명 링크 만들기';
+}
+function goTab(name){
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+  $$('.panel').forEach(p=>p.classList.toggle('active', p.id === 'panel-' + name));
+  const inPv = name === 'preview';
+  const employer = uiMode !== 'worker';
+  $('#dock').classList.toggle('on', inPv && employer);
+  const showWorkerDock = inPv && !employer && !workerSigned;
+  $('#dockWorker').classList.toggle('on', showWorkerDock);
+  document.body.classList.toggle('has-dock', inPv && (employer || !workerSigned));
+  const sc = $('#sigCard'); if(sc) sc.hidden = employer;
+  const ps = $('#pvState'); if(ps) ps.style.display = employer ? 'none' : '';
+  if(name === 'preview'){ syncDock(); requestAnimationFrame(()=>{ renderSheet(); fitSheet(); }); }
+  if(name === 'vault'){ renderVault(); refreshVault(true); }
+  if(name === 'company') refreshKeyUI();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ---------- 스플래시 ---------- */
+function runSplash(){
+  const sp = $('#splash'); if(!sp) return;
+  const hold = /splash=(hold|1)/.test(location.search) || /splash=hold/.test(location.hash);
+  const done = () => { sp.classList.add('hide'); setTimeout(()=>{ sp.style.display='none'; }, 650); };
+  if(hold) return;
+  setTimeout(done, 1150);
+  window.addEventListener('load', ()=>{ setTimeout(done, 350); }, {once:true});
+  window.__sewangSplash = { done, el: sp };
+}
+
+/* ---------- 모달 ---------- */
+function openModal(title, bodyHTML, footHTML){
+  $('#mTitle').textContent = title;
+  $('#mBody').innerHTML = bodyHTML;
+  $('#mFoot').innerHTML = footHTML || '';
+  $('#modalWrap').classList.add('on');
+  $('#modalWrap').setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+  if($('#mClose2')) $('#mClose2').addEventListener('click', closeModal);
+}
+function closeModal(){
+  $('#modalWrap').classList.remove('on');
+  $('#modalWrap').setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+}
+
+/* =====================================================================
+   사업주 — 서명 링크 만들기
+   ===================================================================== */
+function validateForLink(){
+  if(!(draft.name || '').trim()){ toast('근로자 성명을 먼저 입력해 주세요'); goTab('form'); $('#wName').focus(); return false; }
+  if(!num(draft.wage)){ toast('일당을 먼저 입력해 주세요'); goTab('form'); $('#cWage').focus(); return false; }
+  if(!(draft.duty || '').trim()){ toast('담당직무를 먼저 입력해 주세요'); goTab('form'); $('#cDuty').focus(); return false; }
+  return true;
+}
+
+async function makeLink(){
+  if(!validateForLink()) return;
+  const btns = [$('#btnMakeLink'), $('#btnMakeLink2')].filter(Boolean);
+  btns.forEach(b=>{ b.dataset.t = b.dataset.t || b.textContent.trim(); b.disabled = true; b.textContent = '⏳ 만드는 중…'; });
+  try{
+    const id = randToken(16);
+    const employerData = {
+      company: clone(company),
+      theme: theme,
+      data: clone(draft),
+      receipt: { mode: receiptMode, text: receiptText },
+      sigs: { ceo: sigs.ceo || null },
+      createdAt: new Date().toISOString()
+    };
+    const res = await sbRpc('create_contract', {
+      p_id: id,
+      p_owner_key: getOwnerKey(),
+      p_worker_name: (draft.name || '').trim() || null,
+      p_employer_data: employerData
+    });
+    if(!res || !res.ok) throw new Error('링크를 저장하지 못했습니다');
+    currentId = id;
+    signedInfo = null;
+    const rl = $('#btnRecLink'); if(rl) rl.hidden = false;
+    showLinkModal(id);
+    refreshVault(true);
+  }catch(e){
+    toast('링크를 만들지 못했습니다 · ' + ((e && e.message) || e), 4000);
+  }finally{
+    btns.forEach(b=>{ b.disabled = false; b.textContent = b.dataset.t || '📤 서명 링크 만들기'; });
+  }
+}
+
+function showLinkModal(id){
+  const url = linkFor(id);
+  const name = (draft.name || '').trim() || '근로자';
+  openModal('📤 서명 링크가 만들어졌습니다',
+    `<div class="m-sec">
+       <div class="m-lbl">근로자에게 보낼 링크</div>
+       <div class="link-box"><span class="lk">${esc(url)}</span></div>
+       <div class="m-act-row" style="margin-top:10px">
+         <button class="btn btn-primary" id="mCopyLink">📋 링크 복사</button>
+         <button class="btn btn-ghost" id="mShareLink">💬 카톡·공유</button>
+         <button class="btn btn-ghost" id="mOpenLink">↗ 열어 보기</button>
+       </div>
+     </div>
+     <div class="m-sec">
+       <div class="m-kv"><span class="k">근로자</span><span class="v">${esc(name)}</span></div>
+       <div class="m-kv"><span class="k">계약</span><span class="v">${esc(company.name)} · ${esc(draft.duty || '')}</span></div>
+       <div class="m-kv"><span class="k">일당</span><span class="v">${won(num(draft.wage))}원</span></div>
+       <div class="m-kv"><span class="k">기간</span><span class="v">${draft.openEnded ? '기간 제한 없음' : `${shortDate(draft.start) || '—'} ~ ${shortDate(draft.end) || '—'}`}</span></div>
+     </div>
+     <div class="m-sec">
+       <div class="m-note">링크를 받은 <b>${esc(name)}</b> 님이 이름과 서명을 넣어 <b>서명 완료 및 제출</b>을 누르면, 이 계약서가 <b>보관함에 자동으로 ✅ 서명 완료</b>로 표시됩니다.<br>파일이나 코드를 다시 받을 필요가 없습니다.</div>
+     </div>`,
+    `<button class="btn btn-ghost" id="mClose2">닫기</button>
+     <button class="btn btn-primary" id="mGoVault">보관함에서 보기</button>`);
+
+  $('#mCopyLink').addEventListener('click', async ()=>{
+    const ok = await copyText(url);
+    toast(ok ? '링크를 복사했습니다 · 카톡에 붙여넣으세요' : '복사하지 못했습니다 · 링크를 길게 눌러 복사하세요', 2600);
+  });
+  $('#mShareLink').addEventListener('click', async ()=>{
+    const text = `[${company.name}] 근로계약 서명 요청\n${name} 님, 아래 링크를 열어 서명해 주세요.\n${url}`;
+    if(navigator.share){
+      try{ await navigator.share({ title:'근로계약 서명 요청', text }); return; }
+      catch(e){ if(e && e.name === 'AbortError') return; }
+    }
+    const ok = await copyText(text);
+    toast(ok ? '링크를 복사했습니다 · 카톡에 붙여넣으세요' : '공유를 지원하지 않는 브라우저입니다', 2800);
+  });
+  $('#mOpenLink').addEventListener('click', ()=>window.open(url, '_blank'));
+  $('#mGoVault').addEventListener('click', ()=>{ closeModal(); goTab('vault'); });
+}
+
+async function copyRecordLink(id){
+  const url = linkFor(id);
+  const ok = await copyText(url);
+  if(ok) toast('서명 링크를 복사했습니다 · 근로자에게 보내세요', 2600);
+  else toast('복사하지 못했습니다', 2200);
+}
+
+/* =====================================================================
+   근로자 — 링크로 열기 · 서명 · 제출
+   ===================================================================== */
+function readTargetId(){
+  let id = '';
+  try{
+    const qs = new URLSearchParams(location.search);
+    id = qs.get('id') || qs.get('contract') || '';
+  }catch(e){}
+  if(!id){
+    const h = String(location.hash || '').replace(/^#/, '');
+    if(h && !/^req=/.test(h)){
+      try{
+        const p = new URLSearchParams(h);
+        id = p.get('id') || p.get('contract') || (/^id=/.test(h) ? h.slice(3) : '');
+      }catch(e){ if(/^id=/.test(h)) id = h.slice(3); }
+    }
+  }
+  id = decodeURIComponent(String(id || '')).trim();
+  return /^[A-Za-z0-9_-]{8,40}$/.test(id) ? id : '';
+}
+const legacyRequest = () => /#req=([^&]+)/.test(location.hash || '');
+
+function setWorkerMode(on){
+  uiMode = on ? 'worker' : 'employer';
+  document.body.classList.toggle('worker-mode', !!on);
+  $$(LOCK_SEL).forEach(el=>{ el.disabled = !!on; });
+  $$('input[name="wtype"]').forEach(el=>{ el.disabled = !!on; });
+  $('#cardTerms').classList.toggle('locked', !!on);
+  $('#termLockNote').hidden = !on;
+  $('#workerFillNote').hidden = !on;
+  $('#ctaSign').hidden = !!on;
+  if($('#btnSample')) $('#btnSample').hidden = !!on;
+  if($('#btnMakeLink')) $('#btnMakeLink').hidden = !!on;
+  if($('#btnNewDraft')) $('#btnNewDraft').hidden = !!on;
+  if($('#btnPrint') && !on){ /* employer dock 유지 */ }
+  $$('.tp').forEach(b=>{ b.disabled = !!on; b.style.opacity = on ? '.5' : '1'; });
+  if($('#btnPreviewLb')) $('#btnPreviewLb').textContent = on ? '계속 · 서명하기' : '미리보기 · A4 확인';
+  const tl = (k,v)=>{ const el = $(`.tab[data-tab="${k}"] .tlb`); if(el) el.textContent = v; };
+  tl('form', on ? '내 정보' : '새 계약');
+  tl('preview', on ? '서명' : '미리보기');
+  tl('vault', '보관함');
+  tl('company', '설정');
+  if(!on){ const b = $('#workerBanner'); b.classList.remove('on'); b.innerHTML = ''; }
+}
+
+function showWorkerBanner(E, signed){
+  const b = $('#workerBanner');
+  const co = (E && E.company) || {};
+  const who = esc(co.name || '사업주');
+  b.innerHTML = `
+    <div class="wb-ic">${signed ? '✅' : '🖊'}</div>
+    <div style="min-width:0">
+      <div class="wb-t">${who} 근로계약 ${signed ? '서명 완료본' : '서명 요청'}</div>
+      <div class="wb-s">${signed
+        ? '이미 서명이 완료된 계약서입니다. 내 사본을 저장하거나 인쇄할 수 있습니다.'
+        : '<b>1) 성명 확인 → 2) 자필 성명 · 서명 2곳 · 동의확인 → 3) 사본 수령함</b>을 작성하고 <b>✅ 서명 완료 및 제출</b>을 누르세요. 계약 조건은 사업주가 정한 그대로이며 수정할 수 없습니다.'}</div>
+    </div>`;
+  b.classList.add('on');
+}
+
+function openWorkerContract(row){
+  const E = row.employer_data || {};
+  const W = row.worker_data || null;
+  workerSigned = row.status === 'signed';
+  workerEmployer = E;
+  company = Object.assign({}, DEFAULT_COMPANY, E.company || {});
+  theme = ((W && W.theme) || E.theme) === 'premium' ? 'premium' : 'official';
+  draft = Object.assign(blankDraft(), E.data || {}, (W && W.data) || {});
+  if(!draft.date) draft.date = todayISO();
+  clearPads();
+  if(W && W.sigs){
+    Object.keys(sigs).forEach(k=>{ sigs[k] = W.sigs[k] || null; });
+    Object.keys(sigs).forEach(k=>{
+      if(!sigs[k]) return;
+      const pad = $(`.pad[data-pad="${k}"]`);
+      if(pad) pad.classList.add('signed');
+      drawSigIntoPad(k, sigs[k]);
+    });
+  }
+  const rcm = (W && W.receipt) || E.receipt || { mode:'text', text:'' };
+  receiptMode = (rcm.mode === 'ink' && sigs.receipt) ? 'ink' : 'text';
+  receiptText = String(rcm.text == null ? '' : rcm.text).trim() || '사본 수령함';
+  signedInfo = workerSigned ? { at: row.signed_at, id: row.id } : null;
+  setWorkerMode(true);
+  fillForm(); syncCompanyFields(); syncReceiptUI(); renderSheet(); paintSignatures();
+  showWorkerBanner(E, workerSigned);
+
+  if(workerSigned){
+    showDone({ signedAt: row.signed_at, already: true });
+  }else{
+    goTab('form');
+    toast('서명 요청을 열었습니다 · 이름 확인 후 서명해 주세요', 3200);
+  }
+}
+
+async function bootWorker(){
+  const id = readTargetId();
+  const legacy = legacyRequest();
+  document.body.classList.add('worker-mode');
+  setWorkerMode(true);
+  if(!id){
+    if(legacy){
+      showWorkerError('옛 방식 링크입니다', '이 링크는 이전 버전(파일·코드 전송)용입니다.<br>사업주에게 <b>새 서명 링크</b>를 다시 보내 달라고 해주세요.');
+    }else{
+      showWorkerError('서명 링크가 아닙니다', '사업주에게 받은 <b>서명 링크</b>를 그대로 열어 주세요.<br>주소가 <b>?id=…</b> 형태여야 합니다.');
+    }
+    return;
+  }
+  workerId = id;
+  document.body.classList.remove('no-nav');
+  try{
+    const row = await sbRpc('get_contract_for_worker', { p_id: id });
+    if(!row){
+      showWorkerError('계약서를 찾을 수 없습니다', '링크가 만료되었거나 주소가 잘못되었습니다.<br>사업주에게 <b>새 링크</b>를 요청해 주세요.');
+      return;
+    }
+    openWorkerContract(row);
+  }catch(e){
+    showWorkerError('계약서를 불러오지 못했습니다', '인터넷 연결을 확인한 뒤 새로고침해 주세요.<br><span style="opacity:.65">' + esc((e && e.message) || e) + '</span>');
+  }
+}
+
+function showWorkerError(title, msg){
+  document.body.classList.add('worker-mode', 'no-nav');
+  uiMode = 'worker';
+  const hero = $('.done-hero');
+  if(hero) hero.querySelector('.dh-ic').textContent = '⚠️';
+  const h2 = hero && hero.querySelector('h2'); if(h2) h2.textContent = title;
+  $('#doneDesc').innerHTML = msg;
+  $('#doneMeta').innerHTML = '';
+  $('#btnDonePdf').hidden = true;
+  $('#btnDoneSheet').hidden = true;
+  $('#doneFine').innerHTML = '세왕ENG 전자 근로계약서 · 서명 링크';
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected','false'));
+  $$('.panel').forEach(p=>p.classList.toggle('active', p.id === 'panel-done'));
+  $('#dock').classList.remove('on');
+  $('#dockWorker').classList.remove('on');
+  document.body.classList.remove('has-dock');
+  window.scrollTo({top:0});
+}
+
+function showDone(info){
+  const when = fmtDT((info && info.signedAt) || new Date().toISOString());
+  const already = !!(info && info.already);
+  const hero = $('.done-hero');
+  if(hero) hero.querySelector('.dh-ic').textContent = '✅';
+  const h2 = hero && hero.querySelector('h2'); if(h2) h2.textContent = already ? '서명 완료된 계약서' : '제출 완료!';
+  $('#doneDesc').innerHTML = already
+    ? '이미 서명이 완료된 계약서입니다.<br>아래에서 내 사본을 저장하거나 인쇄할 수 있습니다.'
+    : '사장님께 자동 전달되었습니다.<br>따로 파일을 보내거나 확인을 기다릴 필요가 없습니다.';
+  $('#doneMeta').innerHTML = `<span class="dm">✅ 서명 완료</span>` +
+    (company.name ? `<span class="dm">${esc(company.name)}</span>` : '') +
+    (when ? `<span class="dm">${when}</span>` : '');
+  $('#btnDonePdf').hidden = false;
+  $('#btnDoneSheet').hidden = false;
+  $('#doneFine').innerHTML = '서명한 계약서 사본은 언제든 다시 열어 저장할 수 있습니다. 사업주 보관함에도 같은 내용이 전달되어 있습니다.';
+  if(uiMode === 'worker') showWorkerBanner(workerEmployer, true);
+  document.body.classList.remove('no-nav');
+  goTab('done');
+  window.scrollTo({top:0});
+}
+
+async function submitWorker(){
+  if(!(draft.name || '').trim()){ toast('성명을 먼저 입력해 주세요'); goTab('form'); $('#wName').focus(); return; }
+  const n = fillCount();
+  if(n < 4){
+    const miss = [];
+    if(!sigs.agree) miss.push('7항 동의확인');
+    if(!sigs.name) miss.push('자필 성명');
+    if(!sigs.worker) miss.push('근로자 서명');
+    if(receiptModel().kind === 'none') miss.push('사본 수령함');
+    toast(`빠진 항목: ${miss.join(' · ')}`, 3200);
+    goTab('preview');
+    setTimeout(()=>{ const sc = $('#sigCard'); if(sc) sc.scrollIntoView({behavior:'smooth', block:'center'}); }, 220);
+    return;
+  }
+  if(!workerId){ toast('서명 링크 정보가 없습니다 · 링크를 다시 열어 주세요', 3000); return; }
+  const btn = $('#btnWorkerSubmit');
+  const t0 = btn.textContent;
+  btn.disabled = true; btn.textContent = '⏳ 제출 중…';
+  try{
+    const sigsOut = {};
+    for(const k of ['agree','name','worker','ceo','receipt']) sigsOut[k] = await compactSig(sigs[k]);
+    const payload = {
+      data: clone(draft),
+      sigs: sigsOut,
+      receipt: { mode: receiptMode, text: receiptText },
+      theme: theme,
+      signedAt: new Date().toISOString()
+    };
+    const res = await sbRpc('submit_worker_signature', {
+      p_id: workerId,
+      p_worker_name: (draft.name || '').trim(),
+      p_worker_data: payload
+    });
+    if(!res || !res.ok){
+      if(res && res.reason === 'missing_or_already_signed'){
+        workerSigned = true;
+        toast('이미 서명이 완료된 계약서입니다', 3000);
+        try{
+          const row = await sbRpc('get_contract_for_worker', { p_id: workerId });
+          if(row){ openWorkerContract(row); return; }
+        }catch(e){}
+        showDone({ signedAt: null, already: true });
+        return;
+      }
+      throw new Error('제출하지 못했습니다');
+    }
+    Object.keys(sigs).forEach(k=>{ if(sigsOut[k]) sigs[k] = sigsOut[k]; });
+    workerSigned = true;
+    signedInfo = { at: res.signed_at || new Date().toISOString(), id: workerId };
+    renderSheet(); paintSignatures();
+    showDone({ signedAt: signedInfo.at });
+    toast('제출 완료 · 사장님께 전달되었습니다', 3200);
+  }catch(e){
+    toast('제출하지 못했습니다 · ' + ((e && e.message) || e) + ' — 잠시 뒤 다시 눌러 주세요', 4200);
+  }finally{
+    btn.disabled = false; btn.textContent = t0;
+  }
+}
+
+/* ---------- 새 계약 비우기 ---------- */
+function newDraft(){
+  currentId = null; signedInfo = null;
+  draft = blankDraft();
+  clearPads();
+  fillForm(); renderSheet(); paintSignatures();
+  const rl = $('#btnRecLink'); if(rl) rl.hidden = true;
+  setWorkerMode(false);
+  goTab('form');
+  toast('새 계약서를 시작합니다');
+}
+
+/* ---------- 백업 ---------- */
+function exportBackup(){
+  if(!saved.length){ toast('내보낼 계약서가 없습니다'); return; }
+  const blob = new Blob([JSON.stringify({
+    app:'Sewang_전자근로계약서', version:1, exportedAt:new Date().toISOString(),
+    ownerKey: getOwnerKey(), company, contracts: saved
+  }, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `세왕ENG_계약서백업_${todayISO()}.json`;
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+  toast('백업 파일을 내려받았습니다');
+}
+
+/* =====================================================================
+   초기화
+   ===================================================================== */
+function init(){
+  $('#brandMark').innerHTML = logoMark('#8fbcff', 'mono-mark');
+  $('#yearChip').textContent = new Date().getFullYear();
+
+  $$('.tab').forEach(t=>t.addEventListener('click', ()=>goTab(t.dataset.tab)));
+
+  /* 출력 양식 */
+  $$('.tp').forEach(btn=>{
+    btn.setAttribute('aria-checked', String(btn.dataset.theme === theme));
+    btn.addEventListener('click', ()=>{
+      const next = btn.dataset.theme;
+      if(next === theme || uiMode === 'worker') return;
+      theme = next;
+      Store.set('sewang.theme.v1', theme);
+      $$('.tp').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.theme === theme)));
+      renderSheet(); fitSheet();
+      toast(theme === 'premium' ? '고급 디자인 양식으로 전환했습니다' : '공식 세왕ENG 원본 양식으로 전환했습니다');
+    });
+  });
+
+  $('#btnBack').addEventListener('click', ()=>goTab('form'));
+  $('#btnPreview').addEventListener('click', ()=>{
+    if(!(draft.name || '').trim()){ toast('근로자 성명을 먼저 입력해 주세요'); goTab('form'); $('#wName').focus(); return; }
+    if(!num(draft.wage)){ toast('일당을 먼저 입력해 주세요'); goTab('form'); $('#cWage').focus(); return; }
+    renderSheet(); goTab('preview');
+  });
+  $('#btnSample').addEventListener('click', ()=>{
+    if(uiMode === 'worker') return;
+    draft = sampleData();
+    clearPads();
+    fillForm(); renderSheet(); paintSignatures();
+    toast('샘플 데이터를 채웠습니다');
+  });
+  if($('#btnNewDraft')) $('#btnNewDraft').addEventListener('click', ()=>{
+    if(uiMode === 'worker') return;
+    if((draft.name || '').trim() && !confirm('지금 작성 중인 내용을 지우고 새 계약서를 시작할까요?')) return;
+    newDraft();
+  });
+  $('#btnPrint').addEventListener('click', ()=>{ renderSheet(); setTimeout(()=>window.print(), 60); });
+  $('#btnClearSigs').addEventListener('click', ()=>{
+    clearPads(); renderSheet(); paintSignatures();
+    toast('서명과 사본 수령함을 지웠습니다', 2200);
+  });
+  $('#btnZoom').addEventListener('click', (e)=>{
+    zoomed = !zoomed;
+    $('#sheetWrap').classList.toggle('zoom', zoomed);
+    e.currentTarget.textContent = zoomed ? '화면에 맞춤' : '실제 크기';
+    fitSheet();
+  });
+  $$('.pad-clear').forEach(b=>b.addEventListener('click', ()=>{
+    if(uiMode === 'worker' && workerSigned) return;
+    if(pads[b.dataset.clear]) pads[b.dataset.clear].clear();
+  }));
+
+  bindForm();
+  draft.date = todayISO();
+  $('#cDate').value = draft.date;
+  updateWageBadge(); syncPeriodUI();
+
+  /* 서명 링크 만들기 */
+  $('#btnMakeLink').addEventListener('click', makeLink);
+  const mk2 = $('#btnMakeLink2'); if(mk2) mk2.addEventListener('click', ()=>{
+    if(mk2.dataset.mode === 'copy' && currentId) copyRecordLink(currentId);
+    else makeLink();
+  });
+  const rl = $('#btnRecLink');
+  if(rl) rl.addEventListener('click', ()=>{ if(currentId) showLinkModal(currentId); });
+
+  /* 보관함 */
+  $('#vSearch').addEventListener('input', renderVault);
+  $('#vList').addEventListener('click', async (e)=>{
+    const openBtn = e.target.closest('[data-open]');
+    const linkBtn = e.target.closest('[data-link]');
+    const delBtn  = e.target.closest('[data-del]');
+    if(openBtn) openRecord(openBtn.dataset.open);
+    if(linkBtn) copyRecordLink(linkBtn.dataset.link);
+    if(delBtn){
+      const id = delBtn.dataset.del;
+      const rec = saved.find(r=>r.id === id);
+      if(!confirm(`"${rec ? rec.worker : '이'} 님" 계약서를 삭제할까요?\n삭제하면 링크도 더 이상 열 수 없습니다.`)) return;
+      try{
+        await sbRpc('delete_employer_contract', { p_id: id, p_owner_key: getOwnerKey() });
+        saved = saved.filter(r=>r.id !== id);
+        Store.set(KEY_LIST, saved);
+        renderVault();
+        toast('삭제했습니다');
+      }catch(err){ toast('삭제하지 못했습니다 · ' + ((err && err.message) || err), 3200); }
+    }
+  });
+  $('#btnVaultReload').addEventListener('click', ()=>refreshVault(false));
+
+  /* 설정: 사업주 코드 · 백업 */
+  $('#btnKeyCopy').addEventListener('click', async ()=>{
+    const ok = await copyText(getOwnerKey());
+    toast(ok ? '사업주 코드를 복사했습니다 · 안전한 곳에 보관하세요' : '복사하지 못했습니다', 2800);
+  });
+  $('#btnKeyApply').addEventListener('click', async ()=>{
+    const v = ($('#ownerKeyIn').value || '').trim();
+    if(v.length < 12){ toast('사업주 코드가 너무 짧습니다 · 전체 코드를 붙여넣어 주세요'); return; }
+    if(!/^[A-Za-z0-9_-]{12,80}$/.test(v)){ toast('사업주 코드 형식이 올바르지 않습니다'); return; }
+    if(!confirm('이 기기의 보관함을 입력한 코드의 보관함으로 바꿉니다.\n계속할까요?')) return;
+    Store.set(KEY_OWNER, v);
+    $('#ownerKeyIn').value = '';
+    refreshKeyUI();
+    await refreshVault(false);
+    toast('사업주 코드를 적용했습니다');
+  });
+
+  $$('[data-ck]').forEach(el=>{
+    el.addEventListener('input', ()=>{
+      let v = el.value;
+      if(el.dataset.mask === 'bizno'){
+        const d = v.replace(/[^\d]/g,'').slice(0,10);
+        v = d.length > 5 ? `${d.slice(0,3)}-${d.slice(3,5)}-${d.slice(5)}` : d;
+        if(v !== el.value) el.value = v;
+      }
+      company[el.dataset.ck] = v;
+      $('#sealPrev').innerHTML = sealImg(66);
+    });
+  });
+  $('#tglMode').addEventListener('click', ()=>{
+    company.mode = company.mode === 'standard' ? 'original' : 'standard';
+    syncCompanyFields(); renderSheet();
+  });
+  $('#btnCoSave').addEventListener('click', ()=>{
+    Store.set(KEY_COMPANY, company);
+    renderSheet();
+    toast('회사 설정을 저장했습니다');
+  });
+  $('#btnCoReset').addEventListener('click', ()=>{
+    if(!confirm('회사 정보를 기본값(주식회사 세왕이엔지)으로 되돌릴까요?')) return;
+    company = Object.assign({}, DEFAULT_COMPANY);
+    Store.set(KEY_COMPANY, company);
+    syncCompanyFields(); renderSheet();
+    toast('기본값으로 되돌렸습니다');
+  });
+  $('#btnExport').addEventListener('click', exportBackup);
+  $('#btnImport').addEventListener('click', ()=>$('#fileImport').click());
+  $('#fileImport').addEventListener('change', (e)=>{
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    const rd = new FileReader();
+    rd.onload = ()=>{
+      try{
+        const obj = JSON.parse(rd.result);
+        const incoming = Array.isArray(obj) ? obj : (obj.contracts || []);
+        if(!incoming.length){ toast('가져올 계약서가 없습니다'); return; }
+        const ids = new Set(saved.map(r=>r.id));
+        let added = 0;
+        incoming.forEach(r=>{ if(r && r.id && !ids.has(r.id)){ saved.push(r); added++; } });
+        saved.sort((a,b)=> String(b.savedAt || '').localeCompare(String(a.savedAt || '')));
+        Store.set(KEY_LIST, saved); renderVault();
+        toast(added ? `${added}건을 가져왔습니다` : '이미 모두 가져온 계약서입니다');
+      }catch(err){ toast('백업 파일을 읽을 수 없습니다'); }
+    };
+    rd.readAsText(f);
+    e.target.value = '';
+  });
+
+  setupPad($('#padAgree'), 'agree');
+  setupPad($('#padWorker'), 'worker');
+  setupPad($('#padName'), 'name');
+  setupPad($('#padReceipt'), 'receipt');
+  setupPad($('#padCeo'), 'ceo');
+
+  /* 이름 · 사본 수령함 */
+  $('#pvName').addEventListener('input', (e)=>{
+    if(uiMode === 'worker' && workerSigned) return;
+    const v = e.target.value;
+    draft.name = v;
+    const wn = $('#wName'); if(wn && wn.value !== v) wn.value = v;
+    const ok = $('#nsOk'); if(ok){ ok.textContent = v.trim() ? '표 인쇄 ✓' : '표 인쇄'; ok.classList.toggle('on', !!v.trim()); }
+    updatePvState(); renderSheet();
+  });
+  $$('.rc-tab').forEach(btn=>btn.addEventListener('click', ()=>{
+    if(uiMode === 'worker' && workerSigned) return;
+    receiptMode = btn.dataset.rcmode === 'ink' ? 'ink' : 'text';
+    syncReceiptUI(); renderSheet(); paintSignatures();
+  }));
+  $('#rcText').addEventListener('input', (e)=>{
+    if(uiMode === 'worker' && workerSigned) return;
+    receiptText = e.target.value;
+    syncReceiptUI(); renderSheet(); updatePvState();
+  });
+  $('#rcStamp').addEventListener('click', ()=>{
+    if(uiMode === 'worker' && workerSigned) return;
+    receiptText = '사본 수령함';
+    syncReceiptUI(); renderSheet(); paintSignatures();
+  });
+  $('#ceoToggle').addEventListener('click', ()=>{
+    const w = $('#ceoPadWrap');
+    const show = w.hidden;
+    w.hidden = !show;
+    $('#ceoToggle').textContent = show ? '－ (갑) 대표이사 서명 접기' : '＋ (갑) 대표이사 서명 직접 쓰기 (선택)';
+    if(show) setTimeout(()=>{ w.scrollIntoView({behavior:'smooth', block:'center'}); }, 80);
+  });
+  syncReceiptUI();
+
+  /* 모달 · 도크 */
+  $('#mClose').addEventListener('click', closeModal);
+  $('#modalBack').addEventListener('click', closeModal);
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && $('#modalWrap').classList.contains('on')) closeModal(); });
+  $('#btnWorkerPrint').addEventListener('click', ()=>{ renderSheet(); setTimeout(()=>window.print(), 60); });
+  const wsub = $('#btnWorkerSubmit'); if(wsub) wsub.addEventListener('click', submitWorker);
+  $('#btnDonePdf').addEventListener('click', ()=>{ renderSheet(); setTimeout(()=>window.print(), 80); });
+  $('#btnDoneSheet').addEventListener('click', ()=>goTab('preview'));
+
+  $('#sheet').addEventListener('click', (e)=>{
+    if(!e.target.closest('.sig-slot, .receipt')) return;
+    if(uiMode === 'worker' && !workerSigned){ goTab('preview'); const sc = $('#sigCard'); if(sc) sc.scrollIntoView({behavior:'smooth', block:'center'}); }
+  });
+
+  if(!Store.ok()){
+    $('#warnbar').classList.add('on');
+    $('#warnbarTxt').innerHTML = '이 브라우저에서는 자동 저장이 제한됩니다. 계약서 백업은 <b>설정 → 백업 내보내기</b>를 사용하세요.';
+  }
+
+  refreshKeyUI();
+  fillForm(); syncCompanyFields(); renderSheet(); renderVault(); paintSignatures();
+  refreshVault(true);
+
+  window.addEventListener('resize', fitSheet);
+  window.addEventListener('orientationchange', ()=>setTimeout(fitSheet, 250));
+  window.addEventListener('beforeprint', ()=>{ zoomed = false; $('#sheetWrap').classList.remove('zoom'); fitSheet(); });
+  window.addEventListener('afterprint', ()=>setTimeout(fitSheet, 100));
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'visible' && uiMode !== 'worker') refreshVault(true); });
+
+  runSplash();
+
+  window.SEWANG = {
+    get draft(){return draft;}, get company(){return company;}, get sigs(){return sigs;},
+    get saved(){return saved;}, get theme(){return theme;}, get uiMode(){return uiMode;},
+    get signedInfo(){return signedInfo;}, get currentId(){return currentId;}, get workerId(){return workerId;},
+    get ownerKey(){return getOwnerKey();},
+    renderSheet, fitSheet, goTab, pads, sampleData, makeLink, submitWorker, refreshVault, openRecord, setWorkerMode, closeModal,
+    sbRpc, recordFromServer, showLinkModal, newDraft,
+    splashDone: ()=>{ const s=$('#splash'); s.classList.add('hide'); setTimeout(()=>{ s.style.display='none'; }, 650); }
+  };
+
+  /* 서명 링크로 들어왔는가 */
+  if(readTargetId() || legacyRequest() || /[?&]id=/.test(location.search)) bootWorker();
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</body>
+</html>
