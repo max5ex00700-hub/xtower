@@ -1597,6 +1597,11 @@ function toast(msg, ms=2100){
 
 /* ---------- 상태 ---------- */
 let company = Object.assign({}, DEFAULT_COMPANY, Store.get(KEY_COMPANY, {}));
+/* 이전 기본 소재지가 그대로 저장돼 있으면 새 소재지로 옮긴다 (2026-12-09 옥포로 7길 3) */
+if(company.addr === '경상남도 거제시 거제대로 3370(아주동, 한화오션)'){
+  company.addr = DEFAULT_COMPANY.addr;
+  Store.set(KEY_COMPANY, company);
+}
 let draft = blankDraft();
 let saved = Store.get(KEY_LIST, []);
 const sigs = { agree:null, name:null, worker:null, ceo:null, receipt:null };
