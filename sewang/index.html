@@ -1381,6 +1381,7 @@ body.worker-mode .mine-strip{display:flex}
           <div class="field">
             <label for="coFax">팩스</label>
             <input id="coFax" type="tel" data-ck="fax">
+            <span class="sub">비워 두면 연락처 칸의 (FAX 055-687-4888) 표기가 그대로 쓰입니다.</span>
           </div>
         </div>
         <div class="field">
@@ -1531,6 +1532,7 @@ body.worker-mode .mine-strip{display:flex}
 
 <script>
 'use strict';
+/* build 2026-12-09 · 연락처 FAX 표기 수정 */
 /* =====================================================================
    (주)세왕이엔지 전자 근로계약서 — 단일 파일 오프라인 앱
    ===================================================================== */
@@ -1540,14 +1542,19 @@ const MIN_WAGE    = 10320;      // 2026년 적용 최저임금 (고용노동부 
 const GONGSU_H    = 9.5;        // 1공수 = 기본 8h + 연장 1h
 const MIN_DAY     = Math.round(MIN_WAGE * GONGSU_H);   // 98,040원
 
+/* 회사 연락처 — 전화와 팩스는 한 칸(phone)에 '(FAX …)'로 함께 표기한다 */
+const TEL_MAIN = '010-3599-8059';
+const TEL_FAX  = '055-687-4888';
+const TEL_DEFAULT = `${TEL_MAIN} (FAX ${TEL_FAX})`;
+
 const DEFAULT_COMPANY = {
   name:'주식회사 세왕이엔지',
   bizType:'선박 구성 부분품 제조업, 재생수지, 도소매',
   addr:'경상남도 거제시 옥포로 7길 3 신성아트빌 206호',
   ceo:'이기철',
   bizNo:'612-81-27039',
-  phone:'010-3599-8059',
-  fax:'055-687-4888',
+  phone:TEL_DEFAULT,       // 010-3599-8059 (FAX 055-687-4888)
+  fax:'',                  // 팩스는 phone 안에 함께 표기 (따로 넣어도 계약서에는 한 번만 나온다)
   workplace:'거제시 삼성중공업 내',   // 근무지(취업장소) — 회사 소재지와 별도 항목
   mode:'original'          // original | standard
 };
@@ -1579,6 +1586,28 @@ const Store = (function(){
 const $  = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
 const esc = (s) => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- 연락처(전화·팩스) 표기 ----------
+   전화 한 칸에 '010-3599-8059 · 055-687-4888'처럼 팩스가 함께 저장된 경우(구버전)까지
+   '010-3599-8059 (FAX 055-687-4888)' 한 가지 형태로 통일한다. */
+function splitContact(phone, fax){
+  let p = String(phone == null ? '' : phone).trim();
+  let f = String(fax == null ? '' : fax).trim();
+  if(!p) return { phone:'', fax:f };
+  const m = p.match(/^([+\d][\d\-()\s]{6,}?)\s*(?:\(\s*FAX\s*([0-9][0-9\-]*)\s*\)|[·,ㆍ\/|]\s*(?:FAX\s*)?([0-9][0-9\-]*)|\s+(?:FAX\s*)?([0-9][0-9\-]{6,}))\s*$/i);
+  if(m){
+    p = m[1].replace(/[\s()]+$/,'').trim();
+    const fx = String(m[2] || m[3] || m[4] || '').trim();
+    if(fx && !f) f = fx;
+  }
+  return { phone:p, fax:f };
+}
+function contactText(co){
+  if(!co) return '';
+  const s = splitContact(co.phone, co.fax);
+  if(!s.phone) return s.fax ? `FAX ${s.fax}` : '';
+  return s.fax ? `${s.phone} (FAX ${s.fax})` : s.phone;
+}
 const won = (n) => (n===''||n==null||isNaN(n)) ? '' : Number(n).toLocaleString('ko-KR');
 const num = (v) => { const n = Number(String(v).replace(/[^\d.-]/g,'')); return isFinite(n) ? n : 0; };
 const pad2 = (n) => String(n).padStart(2,'0');
@@ -1602,6 +1631,21 @@ if(company.addr === '경상남도 거제시 거제대로 3370(아주동, 한화�
   company.addr = DEFAULT_COMPANY.addr;
   Store.set(KEY_COMPANY, company);
 }
+/* 전화 칸에 팩스까지 함께 저장된 구버전 값도 새로고침만 하면 '(FAX …)' 표기로 바뀐다 */
+(function migrateCompanyContact(){
+  const s = splitContact(company.phone, company.fax);
+  const rawP = String(company.phone == null ? '' : company.phone).trim();
+  const rawF = String(company.fax == null ? '' : company.fax).trim();
+  if(s.phone === TEL_MAIN && s.fax === TEL_FAX){
+    company.phone = TEL_DEFAULT;
+    company.fax = '';
+    Store.set(KEY_COMPANY, company);
+  }else if(s.phone !== rawP || s.fax !== rawF){
+    company.phone = s.phone;
+    company.fax = s.fax;
+    Store.set(KEY_COMPANY, company);
+  }
+})();
 let draft = blankDraft();
 let saved = Store.get(KEY_LIST, []);
 const sigs = { agree:null, name:null, worker:null, ceo:null, receipt:null };
@@ -1832,7 +1876,7 @@ function sheetOfficial(m){
       </tr>
       <tr class="party">
         <td class="lbl">소재지</td>
-        <td class="val" colspan="3">${esc(co.addr)}${co.phone ? ` <span style="font-size:6.9pt;font-weight:600;color:#2b3a55">&nbsp;TEL ${esc(co.phone)}${co.fax ? ` · FAX ${esc(co.fax)}` : ''}</span>` : ''}</td>
+        <td class="val" colspan="3">${esc(co.addr)}${contactText(co) ? ` <span style="font-size:6.9pt;font-weight:600;color:#2b3a55">&nbsp;TEL ${esc(contactText(co))}</span>` : ''}</td>
       </tr>
       <tr class="party">
         <td class="lbl">대표자</td>
@@ -2009,7 +2053,7 @@ function sheetPremium(m){
           <div class="pm-kv"><span class="k">사업자번호</span><span class="v">${esc(co.bizNo)}</span></div>
           <div class="pm-kv"><span class="k">업종</span><span class="v">${esc(co.bizType)}</span></div>
           <div class="pm-kv"><span class="k">소재지</span><span class="v">${esc(co.addr)}</span></div>
-          <div class="pm-kv"><span class="k">연락처</span><span class="v">${esc(co.phone || '—')}${co.fax ? ` · ${esc(co.fax)}` : ''}</span></div>
+          <div class="pm-kv"><span class="k">연락처</span><span class="v">${esc(contactText(co) || '—')}</span></div>
         </div>
         <div class="pm-card">
           <div class="pm-card-label">근로자 <span>(을)</span></div>
