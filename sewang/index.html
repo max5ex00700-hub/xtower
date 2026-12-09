@@ -939,7 +939,7 @@ body.worker-mode .mine-strip{display:flex}
   background:linear-gradient(180deg,rgba(23,36,60,.985),rgba(12,22,38,.985));
   border:1px solid rgba(96,160,255,.45);
   box-shadow:0 18px 42px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);
-  max-height:min(52vh,300px);overflow-y:auto;-webkit-overflow-scrolling:touch;
+  max-height:min(46vh,264px);overflow-y:auto;-webkit-overflow-scrolling:touch;
   opacity:0;transition:opacity .12s ease;
 }
 .recent-pop.on{opacity:1}
@@ -2225,7 +2225,7 @@ function saveRecent(){
 }
 
 /* 드롭다운 (한 개를 만들어 재사용) */
-let recentPop = null, recentTarget = null, recentTimer = 0, recentHold = 0, recentTyping = false;
+let recentPop = null, recentTarget = null, recentTimer = 0, recentHold = 0;
 const recentExtra = {};        // 기존 datalist(담당직무·은행) 추천값
 
 function ensureRecentPop(){
@@ -2246,7 +2246,6 @@ function ensureRecentPop(){
 function hideRecent(){
   clearTimeout(recentTimer);
   recentTarget = null;
-  recentTyping = false;
   if(!recentPop) return;
   recentPop.classList.remove('on');
   recentPop.hidden = true;
@@ -2256,10 +2255,9 @@ function renderRecent(){
   const pop = recentPop, el = recentTarget;
   if(!pop || !el) return false;
   const k = el.dataset.k;
-  const q = recentTyping ? String(el.value == null ? '' : el.value).trim().toLowerCase() : '';
   const all = recentFor(k);
-  const hits = q ? all.filter(v => v.toLowerCase().includes(q)) : all.slice();
-  const sugg = (recentExtra[k] || []).filter(v => !all.includes(v) && (!q || v.toLowerCase().includes(q)));
+  const hits = all.slice();
+  const sugg = (recentExtra[k] || []).filter(v => !all.includes(v));
   if(!hits.length && !sugg.length) return false;
 
   pop.textContent = '';
@@ -2312,7 +2310,6 @@ function showRecent(el){
   clearTimeout(recentTimer);
   ensureRecentPop();
   recentTarget = el;
-  recentTyping = false;
   if(!renderRecent()){ hideRecent(); return; }
   recentPop.hidden = false;
   recentPop.classList.add('on');
@@ -2364,10 +2361,8 @@ function initRecent(){
     el.addEventListener('focus', ()=> setTimeout(()=>{ if(document.activeElement === el) showRecent(el); }, 40));
     el.addEventListener('click', ()=> showRecent(el));
     el.addEventListener('input', ()=>{
-      if(recentTarget !== el) return;
-      recentTyping = true;
-      if(!renderRecent()){ hideRecent(); return; }
-      placeRecent(el);
+      // 손으로 치기 시작하면 목록을 접는다 (목록이 다음 칸을 가려 오탭하는 것을 막는다)
+      if(recentTarget === el) hideRecent();
     });
     el.addEventListener('change', saveRecent);
     el.addEventListener('blur', ()=>{
